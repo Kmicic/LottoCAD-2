@@ -1,3 +1,25 @@
+## Spis treści
+
+- [Dla kogo jest LottoCAD2](#dla-kogo-jest-lottocad2)
+- [Co daje użytkownikowi LottoCAD2](#co-daje-użytkownikowi-lottocad2)
+- [Dwa panele robocze: master i slave](#dwa-panele-robocze-master-i-slave)
+- [Nowoczesny edytor Scintilla](#nowoczesny-edytor-scintilla)
+- [Praca z AppApi](#praca-z-appapi)
+- [Jak rozpocząć pracę](#jak-rozpocząć-pracę)
+- [Przykład: raport częstości liczbowych](#przykład-raport-częstości-liczbowych)
+- [Asystent AI](#asystent-ai)
+- [Analizy i prognozy](#analizy-i-prognozy)
+- [Filtry, generatory i systemy skrócone](#filtry-generatory-i-systemy-skrócone)
+- [Tabele i prezentacja wyników](#tabele-i-prezentacja-wyników)
+- [Projektowanie i drukowanie kuponów](#projektowanie-i-drukowanie-kuponów)
+- [Bezpieczeństwo skryptów](#bezpieczeństwo-skryptów)
+- [Obsługa błędów](#obsługa-błędów)
+- [Ważne zasady pracy z danymi](#ważne-zasady-pracy-z-danymi)
+- [Najczęstsze pytania](#najczęstsze-pytania)
+- [Spróbuj LottoCAD2](#spróbuj-lottocad2)
+
+
+
 # LottoCAD2
 
 ## Kreatywność bez barier: Twój pomysł + AppApi + AI
@@ -21,6 +43,8 @@ Wystarczy pomysł. Użytkownik opisuje, co chce otrzymać, przekazuje agentowi A
 <!-- ZRZUT 01: główne okno programu, polski interfejs, oba panele i otwarta konsola -->
 
 ![LottoCAD2 — główne okno programu](screenshots/01-glowne-okno.png)
+
+[↑ Wróć na górę](#spis-treści)
 
 ## Dla kogo jest LottoCAD2
 
@@ -56,6 +80,7 @@ LottoCAD2 łączy gotowe funkcje analityczne z możliwością samodzielnego rozs
 
 Skrypty mogą pobierać aktywną grę, zakres historyczny i wybrane losowania. Wyniki mogą trafić do nowego dokumentu, tabeli lub innego aktywnego edytora. Zapytania SQL wykonywane przez AppApi działają w trybie tylko do odczytu.
 
+[↑ Wróć na górę](#spis-treści)
 ## Dwa panele robocze: master i slave
 
 Główny układ LottoCAD2 składa się z dwóch obszarów pracy:
@@ -80,6 +105,9 @@ W każdym panelu można otworzyć wiele zadokowanych dokumentów. Układ przypom
 | dokumentacja AppApi   | wynik działania skryptu  |
 
 > Nazwa panelu jest celem organizacyjnym. Skrypt nie powinien zakładać, że wynik zawsze trafi do konkretnego panelu; przed zapisem warto wskazać docelowy dokument lub panel przez AppApi.
+
+[↑ Wróć na górę](#spis-treści)
+
 
 ## Nowoczesny edytor Scintilla
 
@@ -157,6 +185,8 @@ Informacje pomocnicze, m.in. katalog dostępnych metod.
 
 ![Przewodnik AppApi w LottoCAD2](screenshots/04-appapi.png)
 
+[↑ Wróć na górę](#spis-treści)
+
 ## Jak rozpocząć pracę
 
 ### Krok 1. Określ cel
@@ -207,6 +237,8 @@ Po uruchomieniu skryptu sprawdź:
 <!-- ZRZUT 05: wybór aktywnej gry i zakresu analizy -->
 
 ![Wybór danych do analizy](screenshots/05-wybor-gry-i-zakresu.png)
+
+[↑ Wróć na górę](#spis-treści)
 
 ## Przykład: raport częstości liczbowych
 
@@ -287,6 +319,8 @@ Metoda AMS oraz raporty paczek pozwalają budować zestawienia dla zadanych para
 <!-- ZRZUT 08: raport AMS z kolorowaniem i podsumowaniem -->
 
 ![Raport analizy AMS](screenshots/08-raport-ams.png)
+
+[↑ Wróć na górę](#spis-treści)
 
 ### ExpGen, odstępy i wskaźniki
 
@@ -391,6 +425,7 @@ appapi.call(
 
 ![Tabela danych w LottoCAD2](screenshots/10-tabela-wynikow.png)
 
+[↑ Wróć na górę](#spis-treści)
 
 ## Projektowanie i drukowanie kuponów
 
@@ -523,3 +558,5 @@ Dokument opracowano na podstawie chronologicznych podsumowań prac budowlanych p
 
 
 Materiał odróżnia działające mechanizmy od prototypów i historycznych planów. Stan konkretnych funkcji powinien zostać porównany z wydaniem programu używanym przy nagrywaniu zrzutów ekranu.
+
+[↑ Wróć na górę](#spis-treści)
