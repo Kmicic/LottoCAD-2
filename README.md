@@ -13,6 +13,9 @@ W programie można uruchamiać skrypty:
 
 Wystarczy pomysł. Użytkownik opisuje, co chce otrzymać, przekazuje agentowi AI dokumentację **AppApi** i sprawdza przygotowany kod. AppApi wyjaśnia, jak skrypt może komunikować się z LottoCAD2: pobierać historię, uruchamiać analizy, korzystać z dokumentów, wyświetlać okna oraz zapisywać wyniki.
 
+(#spis-treści)
+
+
 > LottoCAD2 nie wymusza znajomości programowania. Praca z AI może ułatwić stworzenie pierwszego skryptu, ale użytkownik nadal powinien przeczytać wygenerowany kod i świadomie uruchomić rozwiązanie.
 
 <!-- ZRZUT 01: główne okno programu, polski interfejs, oba panele i otwarta konsola -->
@@ -255,7 +258,7 @@ Wykonana walidacja nie uruchamia skryptu i nie zastępuje testu logicznego. Mode
 
 ![Asystent AI w LottoCAD2](screenshots/07-asystent-ai.png)
 
-Nawet podczas pisania na żywo prezentacji, asystent-AI mnie zaskoczył, wybrał prezentację w uniwersalnej tabeli html w oknie wywoływanym przez skrypt aby w sposób komunikatywny wyświetlić histogram par. Zaznaczając w oknie wybrane pary mozna je pobrać do dalszej edycji...
+Asystent AI mnie zaskoczył — wybrał prezentację w uniwersalnej tabeli HTML w oknie wywoływanym przez skrypt, aby w sposób komunikatywny wyświetlić histogram par. Zaznaczając w oknie wybrane pary, można je pobrać...
 
 ![Asystent (wynik) AI w LottoCAD2](screenshots/071-wynik-asystent-ai.png)
 
@@ -279,7 +282,7 @@ Analiza kolejności i przejść może wskazywać, które wartości były częśc
 
 ### AMS
 
-Metoda AMS oraz raporty paczek pozwalają budować zestawienia dla zadanych parametrów i prezentować je w kolorowanym raporcie. Wyniki mogą być przekazywane do edytora i dalej analizowane. Nazwę metody (Analiza Mocno Słabych) wymyślił Pan Mieczysław niestety ze starej gwardii już grającej w lotto w niebie...
+Metoda AMS oraz raporty paczek pozwalają budować zestawienia dla zadanych parametrów i prezentować je w kolorowanym raporcie. Wyniki mogą być przekazywane do edytora i dalej analizowane. Nazwę metody (Analiza Mocno Słabych) wymyślił Pan Mieczysław — niestety ze starej gwardii, grającej już w lotto w niebie...
 
 <!-- ZRZUT 08: raport AMS z kolorowaniem i podsumowaniem -->
 
@@ -315,8 +318,7 @@ Własny skrypt może łączyć dane programu z dodatkowymi regułami, biblioteka
 
 ![Generator kombinacji i filtry](screenshots/09-generator-filtry.png)
 
-Wybrany jest sposób generacji "wykładnicza" tzn szansa na wylosowanie liczby, jest wykładniczo proporcjonalna być wylosowaną odpowiednio do wykładnika potęgi tu: [ 5]. 
-Potęga równa zero to jest generacja w pełni losowa bo zawsze każda liczba do potegi zero równa się jeden. Potęgi dodatnie faworyzują liczby gorące, ujemne wybierają częściej liczby zimne. Widać to w oknie "wyniki generacji".Przy potędze 5 podświetlenia się czerwienią...
+Wybrany jest sposób generacji "wykładnicza" tzn szansa na wylosowanie liczby, jest wykładniczo proporcjonalna do wykładnika potęgi (tu: 5). Potęga równa zero daje generację w pełni losową, ponieważ każda liczba podniesiona do potęgi zerowej równa się jeden. Potęgi dodatnie faworyzują liczby gorące, a ujemne wybierają częściej liczby zimne. Widać to w oknie „Wyniki generacji” — przy potędze 5 podświetlenia stają się czerwone...
 
 ## Tabele i prezentacja wyników
 
@@ -382,9 +384,6 @@ appapi.call(
     title="Top 500 najczęstszych par (ostatnie 1000 losowań)",
     format="objects"
 )
-# Kopiuj kod
-# Wstaw do aktywnego edytora
-# Utwórz nowy dokument
 
 ```
 
