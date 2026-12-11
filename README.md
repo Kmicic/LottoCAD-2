@@ -12,6 +12,7 @@
 - [Filtry, generatory i systemy skrócone](#filtry-generatory-i-systemy-skrócone)
 - [Tabele i prezentacja wyników](#tabele-i-prezentacja-wyników)
 - [Projektowanie i drukowanie kuponów](#projektowanie-i-drukowanie-kuponów)
+- [Okna narzędziowe HTML/JavaScript](#okna-narzędziowe-htmljavascript)
 - [Bezpieczeństwo skryptów](#bezpieczeństwo-skryptów)
 - [Obsługa błędów](#obsługa-błędów)
 - [Ważne zasady pracy z danymi](#ważne-zasady-pracy-z-danymi)
@@ -460,6 +461,10 @@ Przed drukiem na rzeczywistym kuponie należy sprawdzić:
 
 Każda drukarka może pracować z innymi tolerancjami mechanicznymi. Pomyślny podgląd nie zastępuje próby na papierze ani sprawdzenia zgodności z kuponem.
 
+## Okna narzędziowe HTML/JavaScript
+
+Wiele okien LottoCAD2 (filtry, prognozy, tabele, generator kombinacji, asystent AI, projektant kuponów i inne) to strony HTML/JavaScript osadzone w WebView2, które wymieniają z programem komunikaty JSON. Mechanizm komunikacji i opis każdego okna znajdziesz w osobnych stronach: [Okna narzędziowe – przegląd](okna-narzedziowe/README.md).
+
 ## Bezpieczeństwo skryptów
 
 LottoCAD2 nie działa jako piaskownica ani izolowane środowisko skryptowe. Kod uruchamiany w Pythonie lub PHP może wykonywać operacje dostępne procesowi programu.
@@ -555,6 +560,7 @@ Dokument opracowano na podstawie chronologicznych podsumowań prac budowlanych p
 - [`wiedza/AppApi.md`](wiedza/AppApi.md)
 - [`wiedza/AppApi_compact.md`](wiedza/AppApi_compact.md)
 - [`wiedza/szablon_appapi.md`](wiedza/szablon_appapi.md)
+- [`okna-narzedziowe/README.md`](okna-narzedziowe/README.md)
 
 
 Materiał odróżnia działające mechanizmy od prototypów i historycznych planów. Stan konkretnych funkcji powinien zostać porównany z wydaniem programu używanym przy nagrywaniu zrzutów ekranu.
