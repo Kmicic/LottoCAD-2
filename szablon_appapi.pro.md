@@ -144,7 +144,26 @@ def demo_analysis_engines(pool_size, drawn_count):
     # 2.9. Pobranie ścieżek roboczych aplikacji (katalog główny, skrypty, dane)
     folders = appapi.call("Analysis.GetFolders")
 
-    return {
+    # 2.10. Okno Filtra Gaussa (parametry płaskie; bez nich: aktywna gra i edytor)
+    draw_rows = [r["numbers"] for r in records]
+    gauss = appapi.call("Analysis.ShowGaussFilter", draws=draw_rows, matrix=parsed_tickets["tickets"], pool=49, modal=False)
+
+    # 2.11. Filtr Gaussa dla własnych statystyk (double); drawValues = jedna wartość na losowanie,
+    # matrixValues = jedna wartość na wiersz matrixRows
+    even_draw = [sum(1 for n in d if n % 2 == 0) for d in draw_rows]
+    even_matrix = [sum(1 for n in t if n % 2 == 0) for t in parsed_tickets["tickets"]]
+    multi = appapi.call(
+        "Analysis.MultiFilter",
+        matrixRows=parsed_tickets["tickets"],
+        stats=[{"id": "even", "name": "Parzyste", "isBinary": False,
+                "drawValues": even_draw, "matrixValues": even_matrix,
+                "defaultMin": 0, "defaultMax": 6, "enabled": False}],
+        pool=49,
+        modal=False
+    )
+
+    # 2.12. System La Jolla C(n,k,q); nums opcjonalne, docId opcjonalny (dopisanie do dokumentu)
+    short_system = appapi.call("Analysis.ShortSystem", n=12, k=6, q=3)
         "records": records,
         "draws": draws,
         "gaps_matrix": gaps_matrix,
@@ -153,7 +172,10 @@ def demo_analysis_engines(pool_size, drawn_count):
         "ams_result": ams_result,
         "pack_report": pack_report,
         "parsed_tickets": parsed_tickets,
-        "folders": folders
+        "folders": folders,
+        "gauss": gauss,
+        "multi": multi,
+        "short_system": short_system
     }
 
 
