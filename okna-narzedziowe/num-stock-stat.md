@@ -63,11 +63,11 @@ Kształt `draws` w żądaniu: `{"id": 123, "numbers": [5, 12, 23, 31, 40, 47]}`.
 
 ## Zrzuty ekranu
 
-![📷 Co pokazać: całe okno po otwarciu dla wybranej gry – sekcje parametrów analizy, sortowania i filtrów oraz macierz ...](../screenshots/num-stock-stat_L66.png)
+![📷 Co pokazać: całe okno po otwarciu dla wybranej gry – sekcje parametrów analizy, sortowania i filtrów oraz macierz ...](../website/assets/screens/num-stock-stat-l66.png)
 
-![📷 Co pokazać: macierz z oznaczonymi trafieniami, wyróżnioną zmiennością (np. „Najwyższa”, top 5) i podpowiedzią po n...](../screenshots/num-stock-stat_L68.png)
+![📷 Co pokazać: macierz z oznaczonymi trafieniami, wyróżnioną zmiennością (np. „Najwyższa”, top 5) i podpowiedzią po n...](../website/assets/screens/num-stock-stat-l68.png)
 
-![📷 Co pokazać: sekcja „Wybrany zestaw” z kilkoma zaznaczonymi liczbami i komunikatem „Host przyjął zestaw.”, a obok e...](../screenshots/num-stock-stat_L70.png)
+![📷 Co pokazać: sekcja „Wybrany zestaw” z kilkoma zaznaczonymi liczbami i komunikatem „Host przyjął zestaw.”, a obok e...](../website/assets/screens/num-stock-stat-l70.png)
 
 ## Uwagi / czego nie ustalono
 

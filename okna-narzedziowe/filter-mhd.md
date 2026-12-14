@@ -74,13 +74,13 @@ Pliki źródłowe: `Forms\FilterMhdWindow.cs`, `Services\FilterMhdStore.cs`, `Ap
 
 ## Zrzuty ekranu
 
-![📷 Co pokazać: całe okno „Filtry MultiTwarde (MHD)” z kilkoma regułami w tabeli, formularzem reguły u góry i dolnym p...](../screenshots/filter-mhd_L77.png)
+![📷 Co pokazać: całe okno „Filtry MultiTwarde (MHD)” z kilkoma regułami w tabeli, formularzem reguły u góry i dolnym p...](../website/assets/screens/filter-mhd-l77.png)
 
-![📷 Co pokazać: formularz z wpisanym zbiorem (np. `2 7..9 12 27-29`) i widocznym podglądem rozwiniętego zbioru; osobno...](../screenshots/filter-mhd_L79.png)
+![📷 Co pokazać: formularz z wpisanym zbiorem (np. `2 7..9 12 27-29`) i widocznym podglądem rozwiniętego zbioru; osobno...](../website/assets/screens/filter-mhd-l79.png)
 
-![📷 Co pokazać: tryb edycji reguły (zablokowana nazwa, podpowiedź o kluczu, przycisk „Zapisz zmiany reguły” i „Anuluj ...](../screenshots/filter-mhd_L81.png)
+![📷 Co pokazać: tryb edycji reguły (zablokowana nazwa, podpowiedź o kluczu, przycisk „Zapisz zmiany reguły” i „Anuluj ...](../website/assets/screens/filter-mhd-l81.png)
 
-![📷 Co pokazać: menu **Filtry → Filtr MHD** oraz okno pytania „Odrzucić niezapisane zmiany filtrów?”.](../screenshots/filter-mhd_L83.png)
+![📷 Co pokazać: menu **Filtry → Filtr MHD** oraz okno pytania „Odrzucić niezapisane zmiany filtrów?”.](../website/assets/screens/filter-mhd-l83.png)
 
 ## Uwagi / czego nie ustalono
 

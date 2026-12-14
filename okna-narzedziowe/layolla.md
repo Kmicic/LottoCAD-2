@@ -84,13 +84,13 @@ Przykład – postęp indeksowania (C#→JS): `{ "action": "layolla:indexProgres
 
 ## Zrzuty ekranu
 
-![📷 Co pokazać: całe okno „Baza pokryć La Jolla” zaraz po otwarciu – pasek bazy ze ścieżką i zieloną kropką, domyślne ...](../screenshots/layolla_L85.png)
+![📷 Co pokazać: całe okno „Baza pokryć La Jolla” zaraz po otwarciu – pasek bazy ze ścieżką i zieloną kropką, domyślne ...](../website/assets/screens/layolla-l85.png)
 
-![📷 Co pokazać: wynik wyszukiwania dla wybranego C(n, k, q) – cztery karty statystyk (z plakietką optymalności) i tabe...](../screenshots/layolla_L87.png)
+![📷 Co pokazać: wynik wyszukiwania dla wybranego C(n, k, q) – cztery karty statystyk (z plakietką optymalności) i tabe...](../website/assets/screens/layolla-l87.png)
 
-![📷 Co pokazać: sekcja „Podstawienie liczb…” z pigułkami liczb, wybranym edytorem docelowym i aktywnym przyciskiem „Po...](../screenshots/layolla_L89.png)
+![📷 Co pokazać: sekcja „Podstawienie liczb…” z pigułkami liczb, wybranym edytorem docelowym i aktywnym przyciskiem „Po...](../website/assets/screens/layolla-l89.png)
 
-![📷 Co pokazać: pasek postępu podczas indeksowania („Indeksowanie covers.json: …%”).](../screenshots/layolla_L91.png)
+![📷 Co pokazać: pasek postępu podczas indeksowania („Indeksowanie covers.json: …%”).](../website/assets/screens/layolla-l91.png)
 
 ## Uwagi / czego nie ustalono
 

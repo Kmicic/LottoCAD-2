@@ -81,11 +81,11 @@ Zamknięcie okna jest blokowane, dopóki trwa analiza („Poczekaj na zakończen
 
 ## Zrzuty ekranu
 
-![📷 Co pokazać: okno „Spectrum Liczb" z załadowanym raportem – nagłówek z plakietkami Gra/Pula/Losowań/Norma/Okno kroc...](../screenshots/spectrum_L84.png)
+![📷 Co pokazać: okno „Spectrum Liczb" z załadowanym raportem – nagłówek z plakietkami Gra/Pula/Losowań/Norma/Okno kroc...](../website/assets/screens/spectrum-l84.png)
 
-![📷 Co pokazać: pasek narzędzi z wpisanym filtrem numerów, wybranym filtrem „Tylko G" i kilkoma zaznaczonymi wierszami...](../screenshots/spectrum_L86.png)
+![📷 Co pokazać: pasek narzędzi z wpisanym filtrem numerów, wybranym filtrem „Tylko G" i kilkoma zaznaczonymi wierszami...](../website/assets/screens/spectrum-l86.png)
 
-![📷 Co pokazać: dokument `select.txt` w edytorze po kliknięciu „Wyślij zaznaczone do LC2" (dopisana linia z liczbami) ...](../screenshots/spectrum_L88.png)
+![📷 Co pokazać: dokument `select.txt` w edytorze po kliknięciu „Wyślij zaznaczone do LC2" (dopisana linia z liczbami) ...](../website/assets/screens/spectrum-l88.png)
 
 ## Uwagi / czego nie ustalono
 

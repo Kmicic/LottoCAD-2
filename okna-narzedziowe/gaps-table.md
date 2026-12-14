@@ -68,11 +68,11 @@ await _dispatcher!.SendAsync("load_configuration", new
 
 ## Zrzuty ekranu
 
-![📷 Co pokazać: całe okno z paskiem narzędzi (Znaki, Wygaś oprócz zer, Reset sortowania, Wyczyść wybór, Wyślij zaznacz...](../screenshots/gaps-table_L71.png)
+![📷 Co pokazać: całe okno z paskiem narzędzi (Znaki, Wygaś oprócz zer, Reset sortowania, Wyczyść wybór, Wyślij zaznacz...](../website/assets/screens/gaps-table-l71.png)
 
-![📷 Co pokazać: tabela po sortowaniu wg wybranego wiersza (strzałka ▲ w nagłówku wiersza) z kilkoma zaznaczonymi kolum...](../screenshots/gaps-table_L73.png)
+![📷 Co pokazać: tabela po sortowaniu wg wybranego wiersza (strzałka ▲ w nagłówku wiersza) z kilkoma zaznaczonymi kolum...](../website/assets/screens/gaps-table-l73.png)
 
-![📷 Co pokazać: włączone „Wygaś oprócz zer” z dymkiem `[W:…, L:…) = …` nad wygaszoną komórką.](../screenshots/gaps-table_L75.png)
+![📷 Co pokazać: włączone „Wygaś oprócz zer” z dymkiem `[W:…, L:…) = …` nad wygaszoną komórką.](../website/assets/screens/gaps-table-l75.png)
 
 ## Uwagi / czego nie ustalono
 

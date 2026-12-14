@@ -71,13 +71,13 @@ Dodatkowo strona udostępnia w konsoli `window.lottoCAD` (`getState()`, `loadSta
 
 ## Zrzuty ekranu
 
-![📷 Co pokazać: zakładka „Kombinacje” – lista rodzajów kombinacji, wykładnik, suwak Zimne/Gorące oraz dolna część z pa...](../screenshots/combination-generator_L74.png)
+![📷 Co pokazać: zakładka „Kombinacje” – lista rodzajów kombinacji, wykładnik, suwak Zimne/Gorące oraz dolna część z pa...](../website/assets/screens/combination-generator-l74.png)
 
-![📷 Co pokazać: zakładka „Wybór liczb” z listami Gorące, Zimne, Oczekiwane, Pewne, Ostatnie i licznikami.](../screenshots/combination-generator_L76.png)
+![📷 Co pokazać: zakładka „Wybór liczb” z listami Gorące, Zimne, Oczekiwane, Pewne, Ostatnie i licznikami.](../website/assets/screens/combination-generator-l76.png)
 
-![📷 Co pokazać: zakładka „Parametry” z polami MAX_NUMBERS…PERCENTYL, polem historii losowań i przyciskami Generuj loso...](../screenshots/combination-generator_L78.png)
+![📷 Co pokazać: zakładka „Parametry” z polami MAX_NUMBERS…PERCENTYL, polem historii losowań i przyciskami Generuj loso...](../website/assets/screens/combination-generator-l78.png)
 
-![📷 Co pokazać: rozwinięte „Wyniki generacji” z kolorowanymi zakładami i statystyką oraz edytor Master/Slave z wstawio...](../screenshots/combination-generator_L80.png)
+![📷 Co pokazać: rozwinięte „Wyniki generacji” z kolorowanymi zakładami i statystyką oraz edytor Master/Slave z wstawio...](../website/assets/screens/combination-generator-l80.png)
 
 ## Uwagi / czego nie ustalono
 

@@ -53,11 +53,11 @@ await _dispatcher!.SendAsync("load_table",
 
 ## Zrzuty ekranu
 
-![📷 Co pokazać: okno z załadowaną tabelą, paskiem narzędzi (Filtr, Kolumna do wysłania, Wyślij wybrane, Odznacz, Kopiu...](../screenshots/json-table_L56.png)
+![📷 Co pokazać: okno z załadowaną tabelą, paskiem narzędzi (Filtr, Kolumna do wysłania, Wyślij wybrane, Odznacz, Kopiu...](../website/assets/screens/json-table-l56.png)
 
-![📷 Co pokazać: tabela posortowana po kliknięciu nagłówka (▲/▼) z wpisanym tekstem w polu Filtr.](../screenshots/json-table_L58.png)
+![📷 Co pokazać: tabela posortowana po kliknięciu nagłówka (▲/▼) z wpisanym tekstem w polu Filtr.](../website/assets/screens/json-table-l58.png)
 
-![📷 Co pokazać: rozwinięta sekcja „Wczytaj dane JSON” z listą Format i polem na wklejony JSON.](../screenshots/json-table_L60.png)
+![📷 Co pokazać: rozwinięta sekcja „Wczytaj dane JSON” z listą Format i polem na wklejony JSON.](../website/assets/screens/json-table-l60.png)
 
 ## Uwagi / czego nie ustalono
 

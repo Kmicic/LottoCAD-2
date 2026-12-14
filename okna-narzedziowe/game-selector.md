@@ -63,11 +63,11 @@ Pliki źródłowe: `Forms\GameSelectorWindow.cs`, `AppData\html\select_page\inde
 
 ## Zrzuty ekranu
 
-![📷 Co pokazać: całe okno „Wybór gry LottoCAD2” z siatką kafelków – awatary, nazwy, linia `ID · format · kraj`, pole „...](../screenshots/game-selector_L66.png)
+![📷 Co pokazać: całe okno „Wybór gry LottoCAD2” z siatką kafelków – awatary, nazwy, linia `ID · format · kraj`, pole „...](../website/assets/screens/game-selector-l66.png)
 
-![📷 Co pokazać: kafelek wyłączonej gry (odznaczone „Aktywna”, kafelek wyszarzony, przycisk „Aktywuj” nieaktywny) obok ...](../screenshots/game-selector_L68.png)
+![📷 Co pokazać: kafelek wyłączonej gry (odznaczone „Aktywna”, kafelek wyszarzony, przycisk „Aktywuj” nieaktywny) obok ...](../website/assets/screens/game-selector-l68.png)
 
-![📷 Co pokazać: menu **Plik → Menedżer gier** z rozwiniętą pozycją „Wybierz grę LottoCAD#...”.](../screenshots/game-selector_L70.png)
+![📷 Co pokazać: menu **Plik → Menedżer gier** z rozwiniętą pozycją „Wybierz grę LottoCAD#...”.](../website/assets/screens/game-selector-l70.png)
 
 ## Uwagi / czego nie ustalono
 

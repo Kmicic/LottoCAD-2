@@ -85,13 +85,13 @@ Odpowiedź: `{ "action": "InsertCodeToActiveEditor_RESPONSE", "payload": { "resu
 
 ## Zrzuty ekranu
 
-![📷 Co pokazać: główne okno Snippet Hub – nagłówek z przyciskami, pole wyszukiwania, pigułki kategorii z licznikami i ...](../screenshots/snippet-hub_L88.png)
+![📷 Co pokazać: główne okno Snippet Hub – nagłówek z przyciskami, pole wyszukiwania, pigułki kategorii z licznikami i ...](../website/assets/screens/snippet-hub-l88.png)
 
-![📷 Co pokazać: formularz „Dodaj Nowy Snippet" z wypełnionymi polami oraz przełącznik „+ Nowa" kategoria.](../screenshots/snippet-hub_L90.png)
+![📷 Co pokazać: formularz „Dodaj Nowy Snippet" z wypełnionymi polami oraz przełącznik „+ Nowa" kategoria.](../website/assets/screens/snippet-hub-l90.png)
 
-![📷 Co pokazać: okno „Zarządzanie Kategoriami" z tabelą (nazwa, użycia, Zmień nazwę/Usuń).](../screenshots/snippet-hub_L92.png)
+![📷 Co pokazać: okno „Zarządzanie Kategoriami" z tabelą (nazwa, użycia, Zmień nazwę/Usuń).](../website/assets/screens/snippet-hub-l92.png)
 
-![📷 Co pokazać: edytor LottoCAD2 po kliknięciu „▶ Do programu" (wstawiony kod i linia `# params:`) oraz menu Widok → S...](../screenshots/snippet-hub_L94.png)
+![📷 Co pokazać: edytor LottoCAD2 po kliknięciu „▶ Do programu" (wstawiony kod i linia `# params:`) oraz menu Widok → S...](../website/assets/screens/snippet-hub-l94.png)
 
 ## Uwagi / czego nie ustalono
 

@@ -74,13 +74,13 @@ Przykład – inicjalizacja: `{ "action": "form_ready", "payload": { "schemaVers
 
 ## Zrzuty ekranu
 
-![📷 Co pokazać: całe okno „Asystent AI — LottoCAD2” z panelem konfiguracji (dostawca Lokalna Ollama, endpoint, model, ...](../screenshots/llm-assistant_L77.png)
+![📷 Co pokazać: całe okno „Asystent AI — LottoCAD2” z panelem konfiguracji (dostawca Lokalna Ollama, endpoint, model, ...](../website/assets/screens/llm-assistant-l77.png)
 
-![📷 Co pokazać: wybór „Zewnętrzne API” – widoczne pole klucza API i żółte ostrzeżenie o wysyłaniu danych do zewnętrzne...](../screenshots/llm-assistant_L79.png)
+![📷 Co pokazać: wybór „Zewnętrzne API” – widoczne pole klucza API i żółte ostrzeżenie o wysyłaniu danych do zewnętrzne...](../website/assets/screens/llm-assistant-l79.png)
 
-![📷 Co pokazać: wynik generowania – zakładka „Kod Python” z kodem oraz aktywne przyciski „Kopiuj kod”, „Wstaw do aktyw...](../screenshots/llm-assistant_L81.png)
+![📷 Co pokazać: wynik generowania – zakładka „Kod Python” z kodem oraz aktywne przyciski „Kopiuj kod”, „Wstaw do aktyw...](../website/assets/screens/llm-assistant-l81.png)
 
-![📷 Co pokazać: zakładka „Walidacja i metryki” z czasem HTTP, tokenami, statusem składni i przykładową listą uwag.](../screenshots/llm-assistant_L83.png)
+![📷 Co pokazać: zakładka „Walidacja i metryki” z czasem HTTP, tokenami, statusem składni i przykładową listą uwag.](../website/assets/screens/llm-assistant-l83.png)
 
 ## Uwagi / czego nie ustalono
 

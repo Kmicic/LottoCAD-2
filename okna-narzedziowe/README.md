@@ -72,7 +72,7 @@ window.setWebViewMessageRouter(async message => {
 
 Nazwy akcji różnią się między oknami – szczegóły są na stronach poszczególnych okien.
 
-![📷 Co pokazać: dowolne okno narzędziowe (np. Macierz odstępów) otwarte w programie, z podpisem, że wnętrze to strona ...](../screenshots/readme_L74.png)
+![📷 Co pokazać: dowolne okno narzędziowe (np. Macierz odstępów) otwarte w programie, z podpisem, że wnętrze to strona ...](../website/assets/screens/readme-l74.png)
 
 ## Uwagi
 

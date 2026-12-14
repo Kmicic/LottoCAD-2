@@ -55,11 +55,11 @@ Odpowiedź: `{ "action": "gfilter:applyStack_RESPONSE", "payload": { "count": 12
 
 ## Zrzuty ekranu
 
-![📷 Co pokazać: całe okno z wybranym filtrem (np. Suma liczb): histogram z krzywą Gaussa i zielonym zakresem, pola Od/...](../screenshots/gaussian-filter_L55.png)
+![📷 Co pokazać: całe okno z wybranym filtrem (np. Suma liczb): histogram z krzywą Gaussa i zielonym zakresem, pola Od/...](../website/assets/screens/gaussian-filter-l55.png)
 
-![📷 Co pokazać: panel „Aktywne filtry” z kilkoma pigułkami `Nazwa [min..max)` oraz karta redukcji matrycy „wejście → p...](../screenshots/gaussian-filter_L57.png)
+![📷 Co pokazać: panel „Aktywne filtry” z kilkoma pigułkami `Nazwa [min..max)` oraz karta redukcji matrycy „wejście → p...](../website/assets/screens/gaussian-filter-l57.png)
 
-![📷 Co pokazać: dolny pasek (lista „Cel”, przycisk Wykonaj filtrację stosu) z komunikatem „Wstawiono N zakładów…” oraz...](../screenshots/gaussian-filter_L59.png)
+![📷 Co pokazać: dolny pasek (lista „Cel”, przycisk Wykonaj filtrację stosu) z komunikatem „Wstawiono N zakładów…” oraz...](../website/assets/screens/gaussian-filter-l59.png)
 
 ## Uwagi / czego nie ustalono
 
