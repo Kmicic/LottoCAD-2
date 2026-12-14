@@ -424,7 +424,7 @@ appapi.call(
 
 <!-- ZRZUT 10: tabela JSON lub wyniki w niemodalnym oknie -->
 
-![Tabela danych w LottoCAD2](website/assets/screens/10-tabela-wynikow.png)
+> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: tabela danych w LottoCAD2 (plik `10-tabela-wynikow.png` w `website/assets/screens/`).
 
 [↑ Wróć na górę](#spis-treści)
 

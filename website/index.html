@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LottoCAD2 — kreatywność bez barier: Twój pomysł + AppApi + AI</title>
+<meta name="description" content="LottoCAD2 to środowisko do własnych statystyk, filtrów, prognoz i generatorów układów — z AppApi, Pythonem, PHP i pomocą AI.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <img src="assets/logo.svg" alt="Logo LottoCAD2" width="42" height="42">
+      <span>LottoCAD<span class="accent">2</span></span>
+    </a>
+    <nav>
+      <a href="#pomysl">Pomysł</a>
+      <a href="#ai">Statystyki z AI</a>
+      <a href="#appapi">AppApi</a>
+      <a href="#interfejs">Interfejs</a>
+      <a href="#przyklad">Przykład</a>
+    </nav>
+    <a class="cta" href="#przyklad">Zobacz przykład</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Druga wersja legendarnego LottoCAD</p>
+        <h1>Kreatywność bez barier:<br><span class="gradient">Twój pomysł + AppApi + AI</span></h1>
+        <p class="lead">LottoCAD2 powstał z myślą o Twoich własnych pomysłach i eksperymentach — nie tylko o sztywnych, narzuconych z góry ekranach. Nawet jeśli nie jesteś programistą, połączysz narzędzia programu, AppApi oraz asystenta AI, aby szybko zbudować własną statystykę, filtr, raport albo generator układów.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#ai">Zbuduj statystykę z AI</a>
+          <a class="btn ghost" href="#appapi">Poznaj AppApi</a>
+        </div>
+        <ul class="badges">
+          <li>Python i PHP</li>
+          <li>Edytory Scintilla</li>
+          <li>Statystyki, filtry i generatory</li>
+          <li>Systemy skrócone</li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/banner.svg" alt="Banner LottoCAD2 — pomysł, AppApi i AI">
+      </div>
+    </div>
+  </section>
+
+  <section id="pomysl" class="section">
+    <div class="wrap">
+      <h2>Wolność tworzenia, nie tylko gotowe funkcje</h2>
+      <p class="section-lead">Masz pomysł na generator liczb, statystykę, filtr albo nietypowy raport? W LottoCAD2 nie musisz prosić o dopisanie kolejnej funkcjonalności. Opisz cel, korzystaj z AppApi i agenta AI, a następnie uruchom gotowy skrypt w edytorze.</p>
+      <div class="cards">
+        <article class="card"><h3>1. Opisz pomysł</h3><p>„Policz, które liczby najczęściej występowały w ostatnich 100 losowaniach, a wynik zapisz w nowym dokumencie.”</p></article>
+        <article class="card"><h3>2. Dołącz AppApi</h3><p>Przekaż agentowi AI dokument AppApi — opisuje, jak skrypt komunikuje się z grą, historią, dokumentami, edytorami i bazą SQLite.</p></article>
+        <article class="card"><h3>3. Otrzymaj skrypt</h3><p>AI przygotowuje kod Pythona albo PHP. Wklejasz go do edytora LottoCAD2, uruchamiasz i widzisz wynik.</p></article>
+        <article class="card"><h3>4. Eksperymentuj</h3><p>Zmieniasz zakres, próg, parametry filtra lub format raportu. Twój pomysł rozwija się razem z Tobą.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="ai" class="section alt">
+    <div class="wrap">
+      <h2>Jak zbudować statystykę z pomocą AI</h2>
+      <p class="section-lead">Nie musisz znać składni bibliotek ani pamiętać nazw metod. Wystarczy pomysł, dostęp do agenta AI i opis AppApi. Łatwo, szybko i przyjemnie.</p>
+      <div class="flow">
+        <div class="flow-step"><span>01</span><h3>Wybierz dane</h3><p>Ustaw aktywną grę i zakres analizy. AppApi pobiera historię przez <code>Analysis.GetActiveRange</code> oraz <code>Analysis.GetSlice</code>.</p></div>
+        <div class="flow-step"><span>02</span><h3>Opisz cel</h3><p>Napisz, co chcesz policzyć: częstotliwości, przerwy, przejścia Markowa, wskaźniki, prognozy AMS albo własny ranking.</p></div>
+        <div class="flow-step"><span>03</span><h3>Dołącz ściągawkę</h3><p>Do promptu wklej sekcję „Ściągawka do promptu AI” z dokumentu AppApi. To ogranicza ryzyko wymyślania nieistniejących komend.</p></div>
+        <div class="flow-step"><span>04</span><h3>Uruchom i zapisz</h3><p>Skrypt tworzy dokument przez <code>Documents.Create</code>, a wynik zapisuje przez <code>Editor.AppendText</code> lub <code>Editor.SetText</code>.</p></div>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-head"><span>Gotowy prompt dla AI</span><code>statystyka-częstotliwości</code></div>
+        <pre>Napisz skrypt Python dla LottoCAD2 AppApi.
+
+Cel: policz częstość występowania każdej liczby w ostatnich 100 losowaniach
+aktywnej gry i zapisz wynik w nowym dokumencie „Częstotliwości”.
+
+Zasady:
+- Używaj wyłącznie metod AppApi z dołączonej ściągi.
+- Pobierz aktywną grę przez Game.GetActive.
+- Pobierz zakres i dane przez Analysis.GetActiveRange oraz Analysis.GetSlice.
+- Liczby główne przekaż jako listę list: [r["numbers"] for r in rekordy].
+- Jeśli gra ma dodatkową pulę, wyjaśnij to użytkownikowi i nie mieszaj pul.
+- Zapisz wynik do nowego dokumentu przez Documents.Create i Editor.AppendText.
+- Dodaj krótkie podsumowanie: najczęstsze, najrzadsze i liczby bez wystąpień.
+- Obsłuż błędy przez try/except RuntimeError.</pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="appapi" class="section">
+    <div class="wrap">
+      <h2>AppApi — most między pomysłem a programem</h2>
+      <p class="section-lead">AppApi to wspólny interfejs skryptów Python i PHP do dokumentów, interfejsu, danych gry oraz analiz. W Pythonie korzystasz z obiektu <code>appapi</code>, w PHP z <code>$appapi</code>, <code>$AppApi</code> lub aliasu <code>$app</code>.</p>
+      <div class="api-grid">
+        <div class="api-card"><h3>Dane i gra</h3><p><code>Game.GetActive</code>, <code>Analysis.GetActiveRange</code>, <code>Analysis.GetSlice</code>, <code>Analysis.GetRangeByDateTime</code> oraz odczyt SQLite przez <code>Sql.Query</code> i <code>Sql.Scalar</code>.</p></div>
+        <div class="api-card"><h3>Analizy</h3><p><code>Analysis.Markov</code>, <code>Analysis.Spaces</code>, <code>Analysis.Indicators</code>, <code>Analysis.AmsPredict</code>, <code>Analysis.PredictPackReport</code> i <code>Analysis.ExpGen</code>.</p></div>
+        <div class="api-card"><h3>Dokumenty i edytory</h3><p><code>Documents.Create</code>, <code>Documents.Find</code>, <code>Editor.GetText</code>, <code>Editor.SetText</code>, <code>Editor.AppendLine</code> oraz kolorowanie linii raportu.</p></div>
+        <div class="api-card"><h3>Interakcja</h3><p><code>UI.Prompt</code>, <code>UI.Confirm</code>, <code>UI.Select</code> i <code>UI.SelectDocument</code> pozwalają stworzyć prosty, własny przepływ pracy.</p></div>
+      </div>
+      <div class="code-duo">
+        <div class="code-card">
+          <div class="code-head"><span>Python</span></div>
+<pre>zakres = appapi.call("Analysis.GetActiveRange")
+losowania = appapi.call(
+    "Analysis.GetSlice",
+    offset=zakres["offset"],
+    back=zakres["back"]
+)
+print("Pobrano:", len(losowania))</pre>
+        </div>
+        <div class="code-card">
+          <div class="code-head"><span>PHP</span></div>
+<pre>$zakres = $appapi-&gt;call('Analysis.GetActiveRange');
+$losowania = $appapi-&gt;call('Analysis.GetSlice', [
+    'offset' =&gt; $zakres['offset'],
+    'back' =&gt; $zakres['back']
+]);
+echo 'Pobrano: ' . count($losowania) . "\n";</pre>
+        </div>
+      </div>
+      <p class="note">AppApi używa Python.NET w Pythonie oraz PeachPie w PHP. Wyniki są zwracane jako zdekodowany JSON, a błędy zgłaszane są jako <code>RuntimeError</code> w Pythonie albo <code>RuntimeException</code> w PHP. Baza SQLite w metodach <code>Sql.Query</code> i <code>Sql.Scalar</code> działa w trybie tylko do odczytu.</p>
+    </div>
+  </section>
+
+  <section id="interfejs" class="section alt">
+    <div class="wrap">
+      <h2>Dwa panele. Wiele edytorów. Pełna kontrola.</h2>
+      <p class="section-lead">Główny interfejs LottoCAD2 to dwa panele: <strong>master</strong> po lewej i <strong>slave</strong> po prawej. W każdym możesz zadokować dowolną liczbę nowoczesnych edytorów Scintilla — układ przypomina popularny Notepad++.</p>
+      <div class="split">
+        <div class="panel master">
+          <h3>Master</h3>
+          <p>Idea, skrypt, dane wejściowe, prompt dla AI, zapytanie SQL albo konfiguracja generatora.</p>
+          <div class="mini-editor"><span>skrypt.py</span><code>appapi.call("Analysis.GetSlice"...)</code></div>
+        </div>
+        <div class="panel slave">
+          <h3>Slave</h3>
+          <p>Wynik analizy, raport AMS, tabela statystyk, wygenerowane układy lub dokument roboczy.</p>
+          <div class="mini-editor result"><span>raport.txt</span><code>7 · 14 · 23 · 31 · 42</code></div>
+        </div>
+      </div>
+      <div class="feature-strip">
+        <div><strong>Prognozy</strong><span>Analiza AMS i raporty z podświetleniami.</span></div>
+        <div><strong>Filtry</strong><span>Własne reguły i warunki dla układów.</span></div>
+        <div><strong>Generatory</strong><span>Kombinacje oraz systemy skrócone.</span></div>
+        <div><strong>Statystyki</strong><span>Częstotliwości, przerwy, wskaźniki i Markov.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="przyklad" class="section">
+    <div class="wrap">
+      <h2>Od pytania do własnego raportu</h2>
+      <p class="section-lead">Poniższy przykład pokazuje pełną ścieżkę: AI otrzymuje cel i AppApi, tworzy skrypt, a LottoCAD2 zapisuje gotowy raport w nowym dokumencie.</p>
+      <div class="example">
+        <div class="example-copy">
+          <h3>Statystyka częstotliwości w 100 losowaniach</h3>
+          <p>Skrypt pobiera aktywne losowania, zlicza wystąpienia każdej liczby, sortuje wynik i tworzy czytelny raport. Możesz od razu zmienić zakres na 50, 200 albo 500 losowań.</p>
+          <ul>
+            <li>Automatyczne pobranie aktywnego zakresu analizy.</li>
+            <li>Bezpieczny zapis wyniku w nowym dokumencie.</li>
+            <li>Łatwa modyfikacja liczby analizowanych losowań.</li>
+            <li>Punkt wyjścia dla filtrów i generatorów.</li>
+          </ul>
+        </div>
+        <div class="code-card full">
+          <div class="code-head"><span>frequency_report.py</span></div>
+<pre>import json
+from collections import Counter
+
+zakres = appapi.call("Analysis.GetActiveRange")
+rekordy = appapi.call(
+    "Analysis.GetSlice",
+    offset=zakres["offset"],
+    back=zakres["back"]
+)
+
+licznik = Counter()
+for rekord in rekordy:
+    licznik.update(rekord["numbers"])
+
+linie = ["Częstotliwość liczb — ostatnie", str(len(rekordy)), "losowań:", ""]
+for liczba, ile in sorted(licznik.items(), key=lambda x: (-x[1], x[0])):
+    linie.append(f"{liczba}: {ile}")
+
+dokument = appapi.call(
+    "Documents.Create",
+    title="Częstotliwości",
+    text="\n".join(linie)
+)
+print("Raport zapisano w dokumencie:", dokument["id"])</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section final">
+    <div class="wrap final-inner">
+      <h2>Spróbuj. Nie będziesz żałować.</h2>
+      <p>LottoCAD2 to wolność. Już nie musisz prosić o dopisanie funkcjonalności, którą wymyślisz — opisz ją, skorzystaj z AppApi i AI, a następnie przekształć pomysł w działające narzędzie.</p>
+      <a class="btn primary" href="#ai">Zacznij od statystyki</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="brand small">
+      <img src="assets/logo.svg" alt="" width="30" height="30">
+      <span>LottoCAD<span class="accent">2</span></span>
+    </div>
+    <p>Program dla hobbystów lubiących zabawy liczbami. Analizy służą eksperymentom i rozrywce — nie gwarantują wygranej.</p>
+  </div>
+</footer>
+</body>
+</html>
