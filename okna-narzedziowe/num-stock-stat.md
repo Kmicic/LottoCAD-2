@@ -63,11 +63,11 @@ Kształt `draws` w żądaniu: `{"id": 123, "numbers": [5, 12, 23, 31, 40, 47]}`.
 
 ## Zrzuty ekranu
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: całe okno po otwarciu dla wybranej gry – sekcje parametrów analizy, sortowania i filtrów oraz macierz liczb × ostatnich losowań.
+![📷 Co pokazać: całe okno po otwarciu dla wybranej gry – sekcje parametrów analizy, sortowania i filtrów oraz macierz ...](../screenshots/num-stock-stat_L66.png)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: macierz z oznaczonymi trafieniami, wyróżnioną zmiennością (np. „Najwyższa”, top 5) i podpowiedzią po najechaniu na komórkę.
+![📷 Co pokazać: macierz z oznaczonymi trafieniami, wyróżnioną zmiennością (np. „Najwyższa”, top 5) i podpowiedzią po n...](../screenshots/num-stock-stat_L68.png)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: sekcja „Wybrany zestaw” z kilkoma zaznaczonymi liczbami i komunikatem „Host przyjął zestaw.”, a obok edytor z dopisanym wierszem w `select.txt`.
+![📷 Co pokazać: sekcja „Wybrany zestaw” z kilkoma zaznaczonymi liczbami i komunikatem „Host przyjął zestaw.”, a obok e...](../screenshots/num-stock-stat_L70.png)
 
 ## Uwagi / czego nie ustalono
 

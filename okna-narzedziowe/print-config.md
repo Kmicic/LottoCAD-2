@@ -92,11 +92,9 @@ Przykład wiadomości JS → C#:
 
 ## Zrzuty ekranu
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: panel „Drukowanie kuponów" zadokowany z boku okna głównego, z sekcjami Tryb wydruku, Kalibracja i Opcje kuponu oraz przyciskiem Drukuj.
+![Co pokazać: panel „Drukowanie kuponów" zadokowany z boku okna głównego, z sekcjami Tryb wydruku, Kalibracja i Opcje kuponu oraz przyciskiem Drukuj.](../screenshots/print-config_L97.png)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: sekcja „Opcje kuponu" z kilkoma panelami (różne typy), przy jednym zaznaczone pole wyboru i aktywna lista wartości.
-
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: menu Drukowanie → „Drukuj na kuponach (Ctrl+P)" oraz stan panelu przy grze bez kuponu („Brak kuponu dla tej gry.").
+![📷 Co pokazać: menu Drukowanie → „Drukuj na kuponach (Ctrl+P)" oraz stan panelu przy grze bez kuponu („Brak kuponu dl...](../screenshots/print-config_L99.png)
 
 ## Uwagi / czego nie ustalono
 

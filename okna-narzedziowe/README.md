@@ -10,13 +10,14 @@ Część okien LottoCAD2 to formularze WinForms, w których wnętrze jest stron�
 | Generator kombinacji | [combination-generator.md](combination-generator.md) | generowanie zakładów z paczki liczb i historii |
 | Filtry MultiTwarde (MHD) | [filter-mhd.md](filter-mhd.md) | edytor reguł filtrów z podglądem |
 | Filtr Gaussa | [gaussian-filter.md](gaussian-filter.md) | stos filtrów statystycznych, histogram |
-| Filtr SPD | [spd-filter.md](spd-filter.md) | histogram statystyk (okno bez pozycji w menu) |
 | Prognozy | [forecast.md](forecast.md) | parametry raportów gorące/zimne |
 | Macierz odstępów | [gaps-table.md](gaps-table.md) | macierz odstępów, wysyłanie zaznaczeń |
 | Uniwersalna tabela JSON | [json-table.md](json-table.md) | tabela z `UI.ShowTable` |
 | Spectrum liczb | [spectrum.md](spectrum.md) | analiza G/Z liczb puli |
 | Statystyka Stock | [num-stock-stat.md](num-stock-stat.md) | wskaźniki giełdowe dla liczb |
 | Baza pokryć La Jolla | [layolla.md](layolla.md) | wyszukiwanie pokryć C(n,k,q) |
+| Wyszukiwanie i zamiana | [search.md](search.md) | Znajdź/Zamień i RegEx w edytorze |
+| Eksplorator plików | [explorer.md](explorer.md) | panel katalogów i plików |
 | LottoTetris | [lotto-tetris.md](lotto-tetris.md) | gra generująca zakłady |
 | Projektant kuponów (BetSlip) | [bet-slip.md](bet-slip.md) | układ kuponu, druk, PDF |
 | Drukowanie kuponów | [print-config.md](print-config.md) | panel ustawień wydruku |
@@ -71,7 +72,7 @@ window.setWebViewMessageRouter(async message => {
 
 Nazwy akcji różnią się między oknami – szczegóły są na stronach poszczególnych okien.
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: dowolne okno narzędziowe (np. Macierz odstępów) otwarte w programie, z podpisem, że wnętrze to strona HTML.
+![📷 Co pokazać: dowolne okno narzędziowe (np. Macierz odstępów) otwarte w programie, z podpisem, że wnętrze to strona ...](../screenshots/readme_L74.png)
 
 ## Uwagi
 

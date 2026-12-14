@@ -8,6 +8,8 @@ Okno wyszukuje w lokalnej bazie La Jolla system pokryciowy C(n, k, q), pokazuje 
 
 ## Jak otworzyć
 
+Z AppApi: `Analysis.ShortSystem(n, k, q, nums?, docId?)` (patrz [AppApi](../wiedza/AppApi.md)) – zwraca `{System, Text, NumbersValid, ValidationMessage, DocId}`; wymaga n ≥ k ≥ q ≥ 1, błędy: `LAYOLLA_BUSY`, `LAYOLLA_NOT_FOUND`, `DOCUMENT_READ_ONLY`.
+
 Menu **Baza danych → Baza pokryć La Jolla...** (`MainForm.ShowLayollaWindow`). Okno jest niemodalne (`Show(this)`); ponowne wywołanie aktywuje już otwarte okno zamiast tworzyć drugie. Tytuł okna: „Baza pokryć La Jolla”.
 
 Strona `%APPDATA%\LottoCAD2\html\layolla\index.html` oraz wspólny mostek `%APPDATA%\LottoCAD2\html\webview-bridge.js` muszą już istnieć – okno ich nie instaluje (brak któregoś pliku kończy się komunikatem o błędzie i zamknięciem okna). Źródłem strony w repozytorium jest `Api\WebViewPages\layolla.html`.
@@ -82,13 +84,13 @@ Przykład – postęp indeksowania (C#→JS): `{ "action": "layolla:indexProgres
 
 ## Zrzuty ekranu
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: całe okno „Baza pokryć La Jolla” zaraz po otwarciu – pasek bazy ze ścieżką i zieloną kropką, domyślne parametry C(49, 6, 3) i sekcja z liczbami z edytora.
+![📷 Co pokazać: całe okno „Baza pokryć La Jolla” zaraz po otwarciu – pasek bazy ze ścieżką i zieloną kropką, domyślne ...](../screenshots/layolla_L85.png)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: wynik wyszukiwania dla wybranego C(n, k, q) – cztery karty statystyk (z plakietką optymalności) i tabela rekordzistów.
+![📷 Co pokazać: wynik wyszukiwania dla wybranego C(n, k, q) – cztery karty statystyk (z plakietką optymalności) i tabe...](../screenshots/layolla_L87.png)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: sekcja „Podstawienie liczb…” z pigułkami liczb, wybranym edytorem docelowym i aktywnym przyciskiem „Podstaw do systemu”; opcjonalnie drugi zrzut z ostrzeżeniem o niezgodnej liczbie liczb.
+![📷 Co pokazać: sekcja „Podstawienie liczb…” z pigułkami liczb, wybranym edytorem docelowym i aktywnym przyciskiem „Po...](../screenshots/layolla_L89.png)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: pasek postępu podczas indeksowania („Indeksowanie covers.json: …%”).
+![📷 Co pokazać: pasek postępu podczas indeksowania („Indeksowanie covers.json: …%”).](../screenshots/layolla_L91.png)
 
 ## Uwagi / czego nie ustalono
 

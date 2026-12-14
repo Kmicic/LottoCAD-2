@@ -21,7 +21,7 @@ Nagłówek: tytuł, pole **idGry** (tylko do odczytu, domyślnie 1; ustawiane z 
 
 **Formularz reguły** (dodawanie / edycja):
 
-- **Nazwa reguły** (wymagana) – wraz z idGry tworzy klucz rekordu. Przy edycji pole jest zablokowane; podpowiedź: aby zmienić nazwę, użyj „Kopia”, zmień nazwę, dodaj regułę i usuń starą.
+- **Nazwa reguły** (wymagana) – wraz z idGry tworzy klucz rekordu. Nazwa nie jest blokowana przy edycji; po zmianie nazwy stary klucz trafia do listy usuwanych (`deletedKeys`), więc po zapisie poprzedni rekord znika. Duplikat nazwy (z pominięciem edytowanego wiersza) jest odrzucany.
 - **Tryb warunku** – `dokładnie` (domyślnie), `nie więcej`, `nie mniej`.
 - **Ilość (value)** (wymagana, liczba całkowita ≥ 0, domyślnie 2).
 - **Stan reguły** – pole „Aktywny (enabled = 1)”, domyślnie zaznaczone.
@@ -30,7 +30,7 @@ Nagłówek: tytuł, pole **idGry** (tylko do odczytu, domyślnie 1; ustawiane z 
 - **Podgląd rozwiniętego zbioru** – liczba liczb po rozwinięciu zakresów, same liczby oraz lista błędów (np. liczba poza zakresem gry, niepoprawny zapis).
 - Przyciski **Dodaj regułę** (podczas edycji: „Zapisz zmiany reguły”; nieaktywny, dopóki formularz jest niepoprawny) i **Anuluj edycję** (widoczny tylko w trakcie edycji/kopiowania).
 
-**Lista reguł** – podsumowanie (Rekordy / Aktywne / Zaznaczone do usunięcia), przyciski **Zaznacz wszystkie**, **Odznacz**, **Usuń (n)**, tabela z kolumnami: pole zaznaczenia do usunięcia, **Akt.** (przełącznik enabled), **Nazwa**, **Tryb**, **Val**, **Filterset (rozwinięcie)**, **Opis**, **Akcje** (**Edytuj**, **Kopia**). Przed rozpoczęciem edycji/kopiowania przy niezapisanym szkicu pojawia się pytanie „Odrzucić bieżącą edycję reguły?”.
+**Lista reguł** – podsumowanie (Rekordy / Aktywne / Zaznaczone do usunięcia), przyciski **Zaznacz wszystkie**, **Odznacz**, **Usuń (n)**, tabela z kolumnami: pole zaznaczenia do usunięcia, **Akt.** (przełącznik enabled), **Nazwa**, **Tryb**, **Val**, **Filterset (rozwinięcie)**, **Opis**, **Akcje** → **Operacje** (**Edycja**, **Klonuj**). **Klonuj** nadaje kopii unikalną nazwę `Nazwa #1`, `Nazwa #2`… (sprawdzana unikalność klucza gra + nazwa). Okno przy każdym otwarciu nadpisuje `FilterMHD.html` w `%APPDATA%` wersją z zasobów, więc użytkownik zawsze ma aktualny interfejs. Przed rozpoczęciem edycji/kopiowania przy niezapisanym szkicu pojawia się pytanie „Odrzucić bieżącą edycję reguły?”.
 
 Usunięcie wierszy działa lokalnie – klucze trafiają do listy `deletedKeys`, a w bazie zmiany pojawiają się dopiero po **Zapisz**.
 
@@ -74,13 +74,13 @@ Pliki źródłowe: `Forms\FilterMhdWindow.cs`, `Services\FilterMhdStore.cs`, `Ap
 
 ## Zrzuty ekranu
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: całe okno „Filtry MultiTwarde (MHD)” z kilkoma regułami w tabeli, formularzem reguły u góry i dolnym panelem (Kopiuj JSON / Anuluj / Zapisz).
+![📷 Co pokazać: całe okno „Filtry MultiTwarde (MHD)” z kilkoma regułami w tabeli, formularzem reguły u góry i dolnym p...](../screenshots/filter-mhd_L77.png)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: formularz z wpisanym zbiorem (np. `2 7..9 12 27-29`) i widocznym podglądem rozwiniętego zbioru; osobno wariant z błędem (liczba powyżej puli gry).
+![📷 Co pokazać: formularz z wpisanym zbiorem (np. `2 7..9 12 27-29`) i widocznym podglądem rozwiniętego zbioru; osobno...](../screenshots/filter-mhd_L79.png)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: tryb edycji reguły (zablokowana nazwa, podpowiedź o kluczu, przycisk „Zapisz zmiany reguły” i „Anuluj edycję”).
+![📷 Co pokazać: tryb edycji reguły (zablokowana nazwa, podpowiedź o kluczu, przycisk „Zapisz zmiany reguły” i „Anuluj ...](../screenshots/filter-mhd_L81.png)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: menu **Filtry → Filtr MHD** oraz okno pytania „Odrzucić niezapisane zmiany filtrów?”.
+![📷 Co pokazać: menu **Filtry → Filtr MHD** oraz okno pytania „Odrzucić niezapisane zmiany filtrów?”.](../screenshots/filter-mhd_L83.png)
 
 ## Uwagi / czego nie ustalono
 

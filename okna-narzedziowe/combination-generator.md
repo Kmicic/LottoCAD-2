@@ -24,7 +24,7 @@ Pasek tytułowy „Kombinacje — Generator Zestawów” z przyciskiem **✕**, 
 
 **Część wspólna (pod zakładkami)**:
 
-- **Paczka do generacji** – licznik i pole liczb (`mainComboNumbers`, domyślnie `7 14 21`).
+- **Paczka do generacji** – licznik i pole liczb (`mainComboNumbers`, domyślnie `7 14 21`). Obok etykiety dwa linki: **↓ Wczytaj** (pobiera tekst z głównego pola edycji programu do paczki; akcja `generator:loadMainEdit`, odpowiedź `{text}`) i **↑ Wyślij** (wstawia paczkę do głównego pola edycji; `generator:sendMainEdit`, payload z tekstem, odpowiedź `{updated: true}`).
 - **Wczytaj z losowań** – typ: Jednokrotnie / Kiedykolwiek / Ani razu / Ilość z zakresu; **ostatnich** (domyślnie 4); dla „Ilość z zakresu” pola **wystąpień od** (1) i **do** (3).
 - **Zakład** – liczb w zakładzie (domyślnie 3, 1–20), opcja **system (ponad liczbę losowanych)** (domyślnie zaznaczona; bez niej zakład nie może mieć więcej liczb niż losowanych), **max ilość zakł.** (domyślnie 100).
 - **GO !** – generuje i wysyła wynik do programu, okno zostaje otwarte; **✓ OK** – to samo, ale z zamknięciem okna; **✕ Zamknij** – zamyka okno bez generowania (zapisuje stan).
@@ -71,13 +71,13 @@ Dodatkowo strona udostępnia w konsoli `window.lottoCAD` (`getState()`, `loadSta
 
 ## Zrzuty ekranu
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: zakładka „Kombinacje” – lista rodzajów kombinacji, wykładnik, suwak Zimne/Gorące oraz dolna część z paczką, polami zakładu, GO/OK/Zamknij, listą „Wyjście do” i polem wyników.
+![📷 Co pokazać: zakładka „Kombinacje” – lista rodzajów kombinacji, wykładnik, suwak Zimne/Gorące oraz dolna część z pa...](../screenshots/combination-generator_L74.png)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: zakładka „Wybór liczb” z listami Gorące, Zimne, Oczekiwane, Pewne, Ostatnie i licznikami.
+![📷 Co pokazać: zakładka „Wybór liczb” z listami Gorące, Zimne, Oczekiwane, Pewne, Ostatnie i licznikami.](../screenshots/combination-generator_L76.png)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: zakładka „Parametry” z polami MAX_NUMBERS…PERCENTYL, polem historii losowań i przyciskami Generuj losowo / OK — zastosuj / Eksport JSON.
+![📷 Co pokazać: zakładka „Parametry” z polami MAX_NUMBERS…PERCENTYL, polem historii losowań i przyciskami Generuj loso...](../screenshots/combination-generator_L78.png)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: rozwinięte „Wyniki generacji” z kolorowanymi zakładami i statystyką oraz edytor Master/Slave z wstawionymi zakładami.
+![📷 Co pokazać: rozwinięte „Wyniki generacji” z kolorowanymi zakładami i statystyką oraz edytor Master/Slave z wstawio...](../screenshots/combination-generator_L80.png)
 
 ## Uwagi / czego nie ustalono
 

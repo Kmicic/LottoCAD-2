@@ -95,11 +95,11 @@ sendBridgeMessage("form_ready", { schemaVersion: 1 });
 
 ## Zrzuty ekranu
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: okno „Prognozy” z aktywną zakładką **Prognozy** (osiem pól liczbowych z wartościami domyślnymi) oraz dolny panel „Generator statystyk” z dwoma przyciskami **Wykonaj** (czerwony G Z-? G, niebieski Z G-? Z).
+![📷 Co pokazać: okno „Prognozy” z aktywną zakładką **Prognozy** (osiem pól liczbowych z wartościami domyślnymi) oraz d...](../screenshots/forecast_L98.png)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: zakładka **Opcje** – nagłówek i stopka użytkownika, rozwinięta lista „Wynik w edytorze Slave” z czterema pozycjami oraz dwa zaznaczone checkboxy.
+![📷 Co pokazać: zakładka **Opcje** – nagłówek i stopka użytkownika, rozwinięta lista „Wynik w edytorze Slave” z cztere...](../screenshots/forecast_L100.png)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: edytor (Slave) z wstawionym raportem po kliknięciu **Wykonaj**, z podświetlonymi liniami gorącymi i zimnymi.
+![📷 Co pokazać: edytor (Slave) z wstawionym raportem po kliknięciu **Wykonaj**, z podświetlonymi liniami gorącymi i zi...](../screenshots/forecast_L102.png)
 
 ## Uwagi / czego nie ustalono
 

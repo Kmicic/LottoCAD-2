@@ -160,6 +160,47 @@ folders = appapi.call("Analysis.GetFolders")
 
 
 
+* **`Analysis.ShowGaussFilter`**
+* **Cel:** Otwiera okno Filtra Gaussa. Wszystkie parametry opcjonalne – bez nich użyta zostanie aktywna gra i aktywny edytor. Parametry przekazuj płasko (bez obiektu `request`).
+* **Składnia:**
+```python
+res = appapi.call("Analysis.ShowGaussFilter", draws=draw_rows, matrix=matrix_rows, pool=49, modal=False)
+# res: {"Opened": ..., "Source": ..., "DrawsCount": ..., "MatrixRows": ..., "Pool": ..., "Modal": ...}
+
+```
+
+
+
+
+* **`Analysis.MultiFilter`**
+* **Cel:** Otwiera okno Filtra Gaussa dla własnych statystyk (także zmiennoprzecinkowych) obliczonych w skrypcie.
+* **Składnia:**
+```python
+stats = [{
+    "id": "parzyste", "name": "Parzyste", "isBinary": False,
+    "drawValues": [...],      # po jednej wartości na losowanie
+    "matrixValues": [...],    # po jednej wartości na wiersz matrixRows
+    "defaultMin": 0, "defaultMax": 6, "enabled": False,
+}]
+appapi.call("Analysis.MultiFilter", matrixRows=matrix_rows, stats=stats, pool=49, modal=False)
+
+```
+
+
+
+
+* **`Analysis.ShortSystem`**
+* **Cel:** Pobiera system pokryć La Jolla; opcjonalnie podstawia liczby i dopisuje wynik do dokumentu.
+* **Składnia:**
+```python
+res = appapi.call("Analysis.ShortSystem", n=12, k=6, q=3, nums=[...12 liczb...], docId=None)
+# res: System, Text, NumbersValid, ValidationMessage, DocId
+
+```
+
+
+
+
 
 ---
 

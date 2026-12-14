@@ -8,7 +8,10 @@ Stos filtrów statystycznych matrycy zakładów. Dla wybranej cechy (np. suma li
 
 ## Jak otworzyć
 
-Menu **Filtry → Filtr Gaussa** (`MainForm.ShowGaussianFilter()`). Okno jest modalne (`ShowDialog`), tytuł „Filtr Gaussa”, rozmiar 1100 × 850 (min. 700 × 550).
+**Z AppApi (skrypty Python):** `Analysis.ShowGaussFilter(draws, matrix, pool, modal)` otwiera okno na danych przekazanych w parametrach (puste → dane z programu); `Analysis.MultiFilter(matrixRows, stats, pool, modal)` otwiera okno z własnymi statystykami skryptu (`MultiFilterStatDto`: `Id`, `Name`, `IsBinary`, `DrawValues`, `MatrixValues` jako liczby `double`, `DefaultMin/Max`, `Enabled`). Parametry są płaskie (nie obiekt `request`); `matrixRows` i `stats` nie mogą być puste, długości tablic muszą się zgadzać, brak NaN/Infinity, `pool ≥ 1`. Szczegóły: [AppApi](../wiedza/AppApi.md).
+Wartości `double` są dzielone na przedziały automatycznie; wykres dobiera dynamicznie precyzję i krok, pokazuje skalę Y i liczności nad słupkami oraz automatyczny krok etykiet (wg podsumowań z 2026-12-12…14; nie weryfikowano w `gaussian_filter.js`).
+
+**Z menu:** Menu **Filtry → Filtr Gaussa** (`MainForm.ShowGaussianFilter()`). Okno jest modalne (`ShowDialog`), tytuł „Filtr Gaussa”, rozmiar 1100 × 850 (min. 700 × 550).
 Wymagane są: aktywna gra oraz aktywny edytor z matrycą zakładów (wiersze liczb rozdzielane spacją, tabulatorem, przecinkiem lub średnikiem). Dane wejściowe: do 1001 najnowszych losowań z bufora (tylko liczby główne) oraz matryca z edytora; pula = `NbrsPool1` gry. Braki są zgłaszane jako błąd w oknie.
 
 ## Funkcje i opcje
@@ -52,11 +55,11 @@ Odpowiedź: `{ "action": "gfilter:applyStack_RESPONSE", "payload": { "count": 12
 
 ## Zrzuty ekranu
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: całe okno z wybranym filtrem (np. Suma liczb): histogram z krzywą Gaussa i zielonym zakresem, pola Od/Do, przyciski μ ± 1σ / 2σ.
+![📷 Co pokazać: całe okno z wybranym filtrem (np. Suma liczb): histogram z krzywą Gaussa i zielonym zakresem, pola Od/...](../screenshots/gaussian-filter_L55.png)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: panel „Aktywne filtry” z kilkoma pigułkami `Nazwa [min..max]` oraz karta redukcji matrycy „wejście → po wcześniejszych → po bieżącym”.
+![📷 Co pokazać: panel „Aktywne filtry” z kilkoma pigułkami `Nazwa [min..max)` oraz karta redukcji matrycy „wejście → p...](../screenshots/gaussian-filter_L57.png)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: dolny pasek (lista „Cel”, przycisk Wykonaj filtrację stosu) z komunikatem „Wstawiono N zakładów…” oraz edytor z wynikiem.
+![📷 Co pokazać: dolny pasek (lista „Cel”, przycisk Wykonaj filtrację stosu) z komunikatem „Wstawiono N zakładów…” oraz...](../screenshots/gaussian-filter_L59.png)
 
 ## Uwagi / czego nie ustalono
 

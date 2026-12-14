@@ -61,11 +61,11 @@ await _dispatcher.SendAsync("set_game_parameters", new { gameName = _gameName, c
 
 ## Zrzuty ekranu
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: całe okno w trakcie gry – plansza z klockami z liczbami, panel „Następny”, liczniki i pusty koszyk.
+![📷 Co pokazać: całe okno w trakcie gry – plansza z klockami z liczbami, panel „Następny”, liczniki i pusty koszyk.](../screenshots/lotto-tetris_L64.png)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: koszyk z kilkoma zdobytymi zakładami oraz komunikat o odrzuconym wierszu z duplikatami.
+![📷 Co pokazać: koszyk z kilkoma zdobytymi zakładami oraz komunikat o odrzuconym wierszu z duplikatami.](../screenshots/lotto-tetris_L66.png)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: aktywny edytor z wierszami wstawionymi po kliknięciu „Zakończ i wstaw do edytora”.
+![📷 Co pokazać: aktywny edytor z wierszami wstawionymi po kliknięciu „Zakończ i wstaw do edytora”.](../screenshots/lotto-tetris_L68.png)
 
 ## Uwagi / czego nie ustalono
 

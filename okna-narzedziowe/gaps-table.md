@@ -68,11 +68,11 @@ await _dispatcher!.SendAsync("load_configuration", new
 
 ## Zrzuty ekranu
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: całe okno z paskiem narzędzi (Znaki, Wygaś oprócz zer, Reset sortowania, Wyczyść wybór, Wyślij zaznaczone) i tabelą odstępów z wyróżnionymi zerami.
+![📷 Co pokazać: całe okno z paskiem narzędzi (Znaki, Wygaś oprócz zer, Reset sortowania, Wyczyść wybór, Wyślij zaznacz...](../screenshots/gaps-table_L71.png)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: tabela po sortowaniu wg wybranego wiersza (strzałka ▲ w nagłówku wiersza) z kilkoma zaznaczonymi kolumnami i paskiem stanu „Wybrane liczby: …”.
+![📷 Co pokazać: tabela po sortowaniu wg wybranego wiersza (strzałka ▲ w nagłówku wiersza) z kilkoma zaznaczonymi kolum...](../screenshots/gaps-table_L73.png)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: włączone „Wygaś oprócz zer” z dymkiem `[W:…, L:…] = …` nad wygaszoną komórką.
+![📷 Co pokazać: włączone „Wygaś oprócz zer” z dymkiem `[W:…, L:…) = …` nad wygaszoną komórką.](../screenshots/gaps-table_L75.png)
 
 ## Uwagi / czego nie ustalono
 
