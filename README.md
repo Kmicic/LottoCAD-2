@@ -12,6 +12,7 @@
 - [Filtry, generatory i systemy skrócone](#filtry-generatory-i-systemy-skrócone)
 - [Tabele i prezentacja wyników](#tabele-i-prezentacja-wyników)
 - [Projektowanie i drukowanie kuponów](#projektowanie-i-drukowanie-kuponów)
+- [Okna narzędziowe HTML/JavaScript](#okna-narzędziowe-htmljavascript)
 - [Bezpieczeństwo skryptów](#bezpieczeństwo-skryptów)
 - [Obsługa błędów](#obsługa-błędów)
 - [Ważne zasady pracy z danymi](#ważne-zasady-pracy-z-danymi)
@@ -42,7 +43,7 @@ Wystarczy pomysł. Użytkownik opisuje, co chce otrzymać, przekazuje agentowi A
 
 <!-- ZRZUT 01: główne okno programu, polski interfejs, oba panele i otwarta konsola -->
 
-![LottoCAD2 — główne okno programu](screenshots/01-glowne-okno.png)
+![LottoCAD2 — główne okno programu](website/assets/screens/01-glowne-okno.png)
 
 [↑ Wróć na górę](#spis-treści)
 
@@ -92,7 +93,7 @@ W każdym panelu można otworzyć wiele zadokowanych dokumentów. Układ przypom
 
 <!-- ZRZUT 02: panel master z kodem po lewej i panel slave z raportem po prawej -->
 
-![Panele master i slave w LottoCAD2](screenshots/02-master-slave.png)
+![Panele master i slave w LottoCAD2](website/assets/screens/02-master-slave.png)
 
 ### Typowe użycie paneli
 
@@ -126,7 +127,7 @@ Podpowiedzi AppApi mogą wyświetlać nazwę komendy, parametry, opis i sugerowa
 
 <!-- ZRZUT 03: edytor Python/PHP z kolorowaniem i podpowiedzią AppApi -->
 
-![Edytor Scintilla i podpowiedzi AppApi](screenshots/03-edytor-podpowiedzi.png)
+![Edytor Scintilla i podpowiedzi AppApi](website/assets/screens/03-edytor-podpowiedzi.png)
 
 ## Praca z AppApi
 
@@ -183,7 +184,7 @@ Informacje pomocnicze, m.in. katalog dostępnych metod.
 
 <!-- ZRZUT 04: otwarty przewodnik AppApi lub widok System.Help -->
 
-![Przewodnik AppApi w LottoCAD2](screenshots/04-appapi.png)
+![Przewodnik AppApi w LottoCAD2](website/assets/screens/04-appapi.png)
 
 [↑ Wróć na górę](#spis-treści)
 
@@ -236,7 +237,7 @@ Po uruchomieniu skryptu sprawdź:
 
 <!-- ZRZUT 05: wybór aktywnej gry i zakresu analizy -->
 
-![Wybór danych do analizy](screenshots/05-wybor-gry-i-zakresu.png)
+![Wybór danych do analizy](website/assets/screens/05-wybor-gry-i-zakresu.png)
 
 [↑ Wróć na górę](#spis-treści)
 
@@ -265,7 +266,7 @@ Przykład ilustruje typowe połączenie:
 
 <!-- ZRZUT 06: gotowy raport częstości w edytorze -->
 
-![Przykładowy raport częstości liczbowych](screenshots/06-raport-czestosci.png)
+![Przykładowy raport częstości liczbowych](website/assets/screens/06-raport-czestosci.png)
 
 ## Asystent AI
 
@@ -288,11 +289,11 @@ Wykonana walidacja nie uruchamia skryptu i nie zastępuje testu logicznego. Mode
 
 <!-- ZRZUT 07: asystent AI, pole promptu, dostawca modelu i przyciski działania -->
 
-![Asystent AI w LottoCAD2](screenshots/07-asystent-ai.png)
+![Asystent AI w LottoCAD2](website/assets/screens/07-asystent-ai.png)
 
 Asystent AI mnie zaskoczył — wybrał prezentację w uniwersalnej tabeli HTML w oknie wywoływanym przez skrypt, aby w sposób komunikatywny wyświetlić histogram par. Zaznaczając w oknie wybrane pary, można je pobrać...
 
-![Asystent (wynik) AI w LottoCAD2](screenshots/071-wynik-asystent-ai.png)
+![Asystent (wynik) AI w LottoCAD2](website/assets/screens/071-wynik-asystent-ai.png)
 
 ### Prywatność
 
@@ -318,7 +319,7 @@ Metoda AMS oraz raporty paczek pozwalają budować zestawienia dla zadanych para
 
 <!-- ZRZUT 08: raport AMS z kolorowaniem i podsumowaniem -->
 
-![Raport analizy AMS](screenshots/08-raport-ams.png)
+![Raport analizy AMS](website/assets/screens/08-raport-ams.png)
 
 [↑ Wróć na górę](#spis-treści)
 
@@ -350,7 +351,7 @@ Własny skrypt może łączyć dane programu z dodatkowymi regułami, biblioteka
 
 <!-- ZRZUT 09: okno generatora kombinacji i ustawienia filtrów -->
 
-![Generator kombinacji i filtry](screenshots/09-generator-filtry.png)
+![Generator kombinacji i filtry](website/assets/screens/09-generator-filtry.png)
 
 Wybrany jest sposób generacji "wykładnicza" tzn szansa na wylosowanie liczby, jest wykładniczo proporcjonalna do wykładnika potęgi (tu: 5). Potęga równa zero daje generację w pełni losową, ponieważ każda liczba podniesiona do potęgi zerowej równa się jeden. Potęgi dodatnie faworyzują liczby gorące, a ujemne wybierają częściej liczby zimne. Widać to w oknie „Wyniki generacji” — przy potędze 5 podświetlenia stają się czerwone...
 
@@ -423,7 +424,7 @@ appapi.call(
 
 <!-- ZRZUT 10: tabela JSON lub wyniki w niemodalnym oknie -->
 
-![Tabela danych w LottoCAD2](screenshots/10-tabela-wynikow.png)
+> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: tabela danych w LottoCAD2 (plik `10-tabela-wynikow.png` w `website/assets/screens/`).
 
 [↑ Wróć na górę](#spis-treści)
 
@@ -452,13 +453,17 @@ Przed drukiem na rzeczywistym kuponie należy sprawdzić:
 
 <!-- ZRZUT 11: panel projektanta i ustawień druku kuponu -->
 
-![Projektant i ustawienia druku kuponów](screenshots/11-projektant-kuponu.png)
+![Projektant i ustawienia druku kuponów](website/assets/screens/11-projektant-kuponu.png)
 
 <!-- ZRZUT 12: próbny wydruk lub podgląd PDF z widoczną kalibracją -->
 
-![Podgląd i kalibracja wydruku](screenshots/12-podglad-druku.png)
+![Podgląd i kalibracja wydruku](website/assets/screens/12-podglad-druku.png)
 
 Każda drukarka może pracować z innymi tolerancjami mechanicznymi. Pomyślny podgląd nie zastępuje próby na papierze ani sprawdzenia zgodności z kuponem.
+
+## Okna narzędziowe HTML/JavaScript
+
+Wiele okien LottoCAD2 (filtry, prognozy, tabele, generator kombinacji, asystent AI, projektant kuponów i inne) to strony HTML/JavaScript osadzone w WebView2, które wymieniają z programem komunikaty JSON. Mechanizm komunikacji i opis każdego okna znajdziesz w osobnych stronach: [Okna narzędziowe – przegląd](okna-narzedziowe/README.md).
 
 ## Bezpieczeństwo skryptów
 
@@ -555,6 +560,7 @@ Dokument opracowano na podstawie chronologicznych podsumowań prac budowlanych p
 - [`wiedza/AppApi.md`](wiedza/AppApi.md)
 - [`wiedza/AppApi_compact.md`](wiedza/AppApi_compact.md)
 - [`wiedza/szablon_appapi.md`](wiedza/szablon_appapi.md)
+- [`okna-narzedziowe/README.md`](okna-narzedziowe/README.md)
 
 
 Materiał odróżnia działające mechanizmy od prototypów i historycznych planów. Stan konkretnych funkcji powinien zostać porównany z wydaniem programu używanym przy nagrywaniu zrzutów ekranu.

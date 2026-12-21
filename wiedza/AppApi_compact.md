@@ -58,6 +58,9 @@
 | Komenda | Parametry | Wynik i działanie |
 |---|---|---|
 | `Analysis.ParseTickets` | `text: string` **wym.** | `{tickets: int[][], statistics: NumStatistics}`. |
+| `Analysis.ShowGaussFilter` | `draws: int[][]/null`; `matrix: int[][]/null`; `pool: int/null`; `modal: bool = false` (parametry płaskie, bez obiektu `request`) | `{Opened, Source, DrawsCount, MatrixRows, Pool, Modal}`; otwiera okno Filtra Gaussa. Bez `draws`/`matrix`/`pool` użyte zostaną aktywna gra i aktywny edytor. Wątek UI. |
+| `Analysis.MultiFilter` | `matrixRows: int[][]` **wym.**; `stats: MultiFilterStat[]` **wym.**; `pool: int/null`; `modal: bool = false` | To samo co `ShowGaussFilter`; okno Filtra Gaussa dla statystyk ze skryptu. `MultiFilterStat`: `{id, name, isBinary, drawValues: double[], matrixValues: double[], defaultMin, defaultMax, enabled}`; wszystkie `drawValues` mają równą długość, a `matrixValues` dokładnie tyle wartości, ile jest `matrixRows`; `NaN`/`Infinity` są odrzucane. |
+| `Analysis.ShortSystem` | `n: int` **wym.**; `k: int` **wym.**; `q: int` **wym.** (n ≥ k ≥ q ≥ 1); `nums: int[]/null`; `docId: string/null` | `{System: int[][], Text, NumbersValid, ValidationMessage, DocId}`; pobiera system La Jolla z bazy, opcjonalnie podstawia `n` różnych liczb z `nums` i dopisuje tekst do dokumentu `docId`. Błędy: `LAYOLLA_BUSY`, `LAYOLLA_NOT_FOUND`, `DOCUMENT_READ_ONLY`. |
 | `Analysis.GetFolders` | `folderNames: string[]/null = null`; `appName: string = "LottoCAD2"` | Słownik ścieżek katalogów (`appdata`, `mydocuments`, `root` i podane). |
 | `Analysis.GetActiveRange` | brak | `{offset: int, back: int}` — aktualny zakres paska analizy. |
 | `Analysis.GetSlice` | `offset: int = 0`; `back: int = 100` | Lista `[{id, timeMinutes, numbers}]` (od najnowszych). |
