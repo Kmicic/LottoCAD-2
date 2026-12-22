@@ -201,7 +201,7 @@ def demo_documents_and_editor(pack_report=None):
     )
     doc_id = new_doc["id"]
 
-    # 3.4. Zastąpienie całej treści dokumentu
+    # 3.4. Zastąpienie całej treści dokumentu (tylko dokumenty z Documents.Create; inaczej DOCUMENT_WRITE_PROTECTED)
     appapi.call("Editor.SetText", text="Linia 0: Ważny wynik\nLinia 1: Szczegóły\n", target=doc_id)
 
     # 3.5. Dopisanie pojedynczej linii (z automatycznym znakiem nowej linii)

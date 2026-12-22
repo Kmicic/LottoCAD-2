@@ -20,6 +20,7 @@
       <a href="#appapi">AppApi</a>
       <a href="#interfejs">Interfejs</a>
       <a href="#przyklad">Przykład</a>
+      <a href="#nowosci">Nowości</a>
     </nav>
     <a class="cta" href="#przyklad">Zobacz przykład</a>
   </div>
@@ -195,6 +196,21 @@ dokument = appapi.call(
 )
 print("Raport zapisano w dokumencie:", dokument["id"])</pre>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="nowosci" class="section alt">
+    <div class="wrap">
+      <h2>Nowości w LottoCAD2</h2>
+      <p class="section-lead">Ostatnie zmiany opisane w dokumentacji okien narzędziowych (strony w katalogu <code>okna-narzedziowe</code> repozytorium).</p>
+      <div class="cards">
+        <article class="card"><h3>Bet Poligon</h3><p>Wirtualna kolektura: wirtualne kupony rozliczane z prawdziwymi losowaniami, bez zawierania realnych zakładów. Menu Baza danych.</p></article>
+        <article class="card"><h3>Kalkulator Gry Progresywnej</h3><p>Wylicza mnożniki stawki w progresji dla gier ze zmienną stawką (Multi Multi, Keno) i wysyła wynik do edytora.</p></article>
+        <article class="card"><h3>Drukowanie kuponów</h3><p>Skala X/Y (80–120%) i kąt obrotu dla wydruku Lottomat oraz dokładniejsze komunikaty o wyjściu poza kupon.</p></article>
+        <article class="card"><h3>Projektant kuponów</h3><p>Zapis projektu do pliku lub bazy gry, klonowanie paneli i blokada wszystkich obiektów. Drukowanie przeniesiono do menu Plik.</p></article>
+        <article class="card"><h3>Filtr Gaussa i Filtr MHD</h3><p>Filtr Gaussa wczytuje dane z edytora na żądanie; reguły MHD mogą mieć tę samą nazwę w różnych trybach.</p></article>
+        <article class="card"><h3>Ochrona zapisu w AppApi</h3><p>Editor.SetText, AppendText i AppendLine nie zapisują do dokumentów Master ani skryptów — używaj dokumentów z Documents.Create.</p></article>
       </div>
     </div>
   </section>

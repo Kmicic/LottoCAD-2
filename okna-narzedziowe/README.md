@@ -23,6 +23,8 @@ Część okien LottoCAD2 to formularze WinForms, w których wnętrze jest stron�
 | Drukowanie kuponów | [print-config.md](print-config.md) | panel ustawień wydruku |
 | Snippet Hub | [snippet-hub.md](snippet-hub.md) | zasobnik fragmentów kodu |
 | Asystent AI | [llm-assistant.md](llm-assistant.md) | generowanie i poprawianie skryptów |
+| Bet Poligon | [bet-poligon.md](bet-poligon.md) | wirtualna kolektura i rozliczanie kuponów |
+| Kalkulator Gry Progresywnej | [progression-calc.md](progression-calc.md) | mnożniki stawki w progresji |
 
 ## Jak działa komunikacja HTML/JavaScript ↔ LottoCAD2
 

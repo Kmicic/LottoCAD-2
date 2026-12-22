@@ -96,9 +96,9 @@ Wszystkie przyjmują `target: string = "source"`, **oprócz** `Editor.SetPredict
 | Komenda | Pozostałe parametry | Wynik i działanie |
 |---|---|---|
 | `Editor.GetText` | brak | `string`: cały tekst dokumentu. |
-| `Editor.SetText` | `text: string` **wym.** | `void`: zastępuje cały tekst; istniejąca zawartość przepada. |
-| `Editor.AppendText` | `text: string` **wym.** | `{totalLength: int, appendedLength: int}` — długość całego tekstu i dopisanej części w jednostkach długości tekstu .NET. Nie dopisuje końca linii. |
-| `Editor.AppendLine` | `text: string = ""` | Ten sam DTO; dopisuje tekst i koniec linii zgodny z trybem EOL dokumentu. |
+| `Editor.SetText` | `text: string` **wym.** | `void`: zastępuje cały tekst; istniejąca zawartość przepada. Zapis do dokumentu Master lub dokumentu skryptu (`.py`/`.php`, lekser python/php) nieutworzonego przez `Documents.Create` kończy się błędem `DOCUMENT_WRITE_PROTECTED`. |
+| `Editor.AppendText` | `text: string` **wym.** | `{totalLength: int, appendedLength: int}` — długość całego tekstu i dopisanej części w jednostkach długości tekstu .NET. Nie dopisuje końca linii. Ta sama ochrona zapisu (`DOCUMENT_WRITE_PROTECTED`). |
+| `Editor.AppendLine` | `text: string = ""` | Ten sam DTO; dopisuje tekst i koniec linii zgodny z trybem EOL dokumentu. Ta sama ochrona zapisu (`DOCUMENT_WRITE_PROTECTED`). |
 | `Editor.GetLine` | `line: int` **wym.** | `string`: zawartość linii bez końca linii. |
 | `Editor.SetLine` | `line: int` **wym.**; `text: string` **wym.** | `void`: zastępuje zawartość linii, zachowuje jej EOL. Tekst nie może być null ani zawierać CR/LF. |
 | `Editor.SelectLine` | `line: int` **wym.** | `void`: zaznacza linię wraz z końcem linii, jeżeli istnieje. |
@@ -108,7 +108,7 @@ Wszystkie przyjmują `target: string = "source"`, **oprócz** `Editor.SetPredict
 | `Editor.ClearLineBackground` | `line: int` **wym.** | `void`: usuwa podświetlenie jednej linii, nie zwalniając palety. |
 | `Editor.ClearLineBackgrounds` | brak | `void`: usuwa podświetlenia dokumentu i resetuje paletę 12 kolorów. |
 
-Błędy: `INVALID_LINE`, `INVALID_COLOR`, `BACKGROUND_COLOR_LIMIT`, `DOCUMENT_NOT_FOUND`, `INVALID_PARAMETERS`. Pusta linia bez znaków nie ma powierzchni do podświetlenia. `Editor.SetText` zastępuje tekst źródła, jeśli pominiesz `target` — uważaj na kod skryptu.
+Błędy: `INVALID_LINE`, `INVALID_COLOR`, `BACKGROUND_COLOR_LIMIT`, `DOCUMENT_NOT_FOUND`, `INVALID_PARAMETERS`, `DOCUMENT_WRITE_PROTECTED` (zapis `SetText`/`AppendText`/`AppendLine` do dokumentu Master lub skryptu nieutworzonego przez `Documents.Create`; komunikat: „Odmowa zapisu: dokument zawiera kod skryptu lub należy do edytora Master i jest chroniony przed modyfikacją przez AppApi. Użyj najpierw Documents.Create(..., target="slave").”). Pusta linia bez znaków nie ma powierzchni do podświetlenia. `Editor.SetText` bez `target` wskazuje dokument źródłowy skryptu, więc kończy się odmową — zawsze podawaj `target` dokumentu z `Documents.Create`.
 
 ### 2.6 UI — 5 metod
 
