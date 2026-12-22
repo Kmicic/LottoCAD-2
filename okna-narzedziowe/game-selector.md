@@ -10,6 +10,8 @@ Okno modalne, w którym użytkownik wybiera aktywną grę (system liczbowy) dla 
 
 Menu **Plik → Menedżer gier → Wybierz grę LottoCAD#...** (`MainForm.ShowGameSelectorWindow()`). Okno otwiera się jako `ShowDialog`; po wyborze gry (wynik `DialogResult.OK`) program ustawia ją jako aktywną (`TryLoadActiveGame` + `SetActiveGame`). Jeśli nie uda się pobrać szczegółów gry z bazy, wyświetlany jest komunikat „Nie udało się pobrać szczegółów wybranej gry z bazy danych.”.
 
+Dodatkowo menu **Menedżer gier → Przeładuj dane bieżącej gry** (`MainForm.ReloadActiveGameData()`) odświeża bez okna wyboru dane aktywnej gry: bufor losowań, zakresy analizy, układ kuponu; pozycja losowania zostaje zachowana.
+
 Okno ma tytuł „Wybór gry LottoCAD2”, rozmiar 85% okna głównego, bez przycisków minimalizacji i maksymalizacji, nie pojawia się na pasku zadań.
 
 ## Funkcje i opcje

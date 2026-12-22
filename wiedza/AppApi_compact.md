@@ -31,9 +31,9 @@
 | Komenda | Parametry | Wynik i działanie |
 |---|---|---|
 | `Editor.GetText` | `target: string = "source"` | `string`: cały tekst dokumentu. |
-| `Editor.SetText` | `text: string` **wym.**; `target: string = "source"` | `void`: nadpisuje cały tekst dokumentu. |
-| `Editor.AppendText` | `text: string` **wym.**; `target: string = "source"` | `{totalLength: int, appendedLength: int}` — dopisuje tekst bez końca linii. |
-| `Editor.AppendLine` | `text: string = ""`; `target: string = "source"` | `{totalLength: int, appendedLength: int}` — dopisuje linię z EOL. |
+| `Editor.SetText` | `text: string` **wym.**; `target: string = "source"` | `void`: nadpisuje cały tekst dokumentu. Dokument Master lub skryptu spoza `Documents.Create` → błąd `DOCUMENT_WRITE_PROTECTED`. |
+| `Editor.AppendText` | `text: string` **wym.**; `target: string = "source"` | `{totalLength: int, appendedLength: int}` — dopisuje tekst bez końca linii. Ta sama ochrona (`DOCUMENT_WRITE_PROTECTED`). |
+| `Editor.AppendLine` | `text: string = ""`; `target: string = "source"` | `{totalLength: int, appendedLength: int}` — dopisuje linię z EOL. Ta sama ochrona (`DOCUMENT_WRITE_PROTECTED`). |
 | `Editor.GetLine` | `line: int` **wym.**; `target: string = "source"` | `string`: treść linii bez końca linii. |
 | `Editor.SetLine` | `line: int` **wym.**; `text: string` **wym.**; `target: string = "source"` | `void`: podmienia treść linii (bez CR/LF). |
 | `Editor.SelectLine` | `line: int` **wym.**; `target: string = "source"` | `void`: zaznacza linię. |

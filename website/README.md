@@ -22,6 +22,7 @@ Rozpakuj archiwum i otwórz `index.html` w przeglądarce. Nie wymaga serwera ani
 - Mapa możliwości AppApi
 - Opis interfejsu master/slave i edytorów Scintilla
 - Przykład: statystyka częstotliwości liczb
+- Nowości (nowe okna narzędziowe i zmiany w AppApi)
 - Propozycja logo i bannera
 
 ## Bezpieczeństwo
