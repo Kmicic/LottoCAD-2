@@ -267,7 +267,7 @@ text = appapi.call("Editor.GetText", target=doc_id)
 
 
 * **`Editor.SetText`**
-* **Cel:** Nadpisuje całą zawartość wskazanego dokumentu nowym tekstem.
+* **Cel:** Nadpisuje całą zawartość wskazanego dokumentu nowym tekstem. Dokument musi pochodzić z `Documents.Create` – zapis do dokumentu Master lub skryptu (`.py`/`.php`) kończy się błędem `DOCUMENT_WRITE_PROTECTED` (dotyczy też `AppendLine` i `AppendText`).
 * **Składnia:**
 ```python
 appapi.call("Editor.SetText", text="Nowa treść", target=doc["id"])

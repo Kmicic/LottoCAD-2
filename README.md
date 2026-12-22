@@ -463,7 +463,7 @@ Każda drukarka może pracować z innymi tolerancjami mechanicznymi. Pomyślny p
 
 ## Okna narzędziowe HTML/JavaScript
 
-Wiele okien LottoCAD2 (filtry, prognozy, tabele, generator kombinacji, asystent AI, projektant kuponów i inne) to strony HTML/JavaScript osadzone w WebView2, które wymieniają z programem komunikaty JSON. Mechanizm komunikacji i opis każdego okna znajdziesz w osobnych stronach: [Okna narzędziowe – przegląd](okna-narzedziowe/README.md).
+Wiele okien LottoCAD2 (filtry, prognozy, tabele, generator kombinacji, asystent AI, projektant kuponów, Bet Poligon, kalkulator gry progresywnej i inne) to strony HTML/JavaScript osadzone w WebView2, które wymieniają z programem komunikaty JSON. Mechanizm komunikacji i opis każdego okna znajdziesz w osobnych stronach: [Okna narzędziowe – przegląd](okna-narzedziowe/README.md).
 
 ## Bezpieczeństwo skryptów
 

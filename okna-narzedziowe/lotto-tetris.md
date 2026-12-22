@@ -26,6 +26,7 @@ Strona musi istnieć w `%APPDATA%\LottoCAD2\html\lotto_tetris\index.html` (źró
 - Przyciski pod planszą: **Start / Pauza (P)** (etykieta zmienia się na „Pauza (P)”/„Wznów (P)”), **Nowa gra**. Nakładka „PAUZA” / „GAME OVER” z przyciskiem „Kontynuuj” / „Zagraj ponownie”.
 - Klawisze: ← / → ruch, ↑ lub W obrót, ↓ miękki opad, Spacja twardy zrzut, P pauza (zgodnie z panelem pomocy w oknie).
 - **Koszyk zakładów**: lista zakładów, przycisk **Wyczyść**, komunikat bieżący.
+- **Cel wysyłki zakładów** – lista: Nowy w Slave (`new_slave`), Nowy w Master (`new_master`), Dopisz w aktywnym w Slave (`append_slave`, domyślnie w kodzie C#), Dopisz w aktywnym w Master (`append_master`). Wybrany cel wraca do programu razem z koszykiem; zakłady są zapisywane kolumnowo w formacie `%2d` (wg podsumowania z 2026-12-14).
 - **Zakończ i wstaw do edytora** – wysyła koszyk do LottoCAD2 (pusty koszyk: „Koszyk jest pusty! Ułóż poprawny wiersz.”). Po przyjęciu przez program okno zamyka się samo. W zwykłej przeglądarce (bez WebView2) zakłady są kopiowane do schowka.
 
 Okno ma menu kontekstowe wyłączone, pasek statusu ukryty i włączone powiększanie (zoom).

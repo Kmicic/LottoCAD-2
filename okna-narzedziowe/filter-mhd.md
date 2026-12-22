@@ -21,7 +21,7 @@ Nagłówek: tytuł, pole **idGry** (tylko do odczytu, domyślnie 1; ustawiane z 
 
 **Formularz reguły** (dodawanie / edycja):
 
-- **Nazwa reguły** (wymagana) – wraz z idGry tworzy klucz rekordu. Nazwa nie jest blokowana przy edycji; po zmianie nazwy stary klucz trafia do listy usuwanych (`deletedKeys`), więc po zapisie poprzedni rekord znika. Duplikat nazwy (z pominięciem edytowanego wiersza) jest odrzucany.
+- **Nazwa reguły** (wymagana) – wraz z idGry i trybem tworzy klucz rekordu (w bazie `PRIMARY KEY (gameId, name, mode)`; stara baza z kluczem `(gameId, name)` jest migrowana automatycznie), więc ta sama nazwa może istnieć w różnych trybach. Nazwa nie jest blokowana przy edycji; po zmianie nazwy stary klucz trafia do listy usuwanych (`deletedKeys`), więc po zapisie poprzedni rekord znika. Duplikat nazwy (z pominięciem edytowanego wiersza) jest odrzucany.
 - **Tryb warunku** – `dokładnie` (domyślnie), `nie więcej`, `nie mniej`.
 - **Ilość (value)** (wymagana, liczba całkowita ≥ 0, domyślnie 2).
 - **Stan reguły** – pole „Aktywny (enabled = 1)”, domyślnie zaznaczone.
@@ -48,7 +48,7 @@ Ogólny mechanizm opisuje [README.md](README.md). Strona ładowana z `https://ap
 |---|---|---|---|
 | JS→C# | `form_ready` | `{ schemaVersion: 1 }` | `{}`; C# przed odpowiedzią wysyła `load_configuration`. Inna wersja schematu → błąd „Nieobsługiwana wersja formularza filtra MHD.” |
 | C#→JS | `load_configuration` | `{ idGry, minNumber: 1, maxNumber, records: [ { enabled, gameId, name, mode, value, description, filterset } ] }` | `{ idGry, recordsJson, widthWindow, highWindow }` |
-| JS→C# | `save_filters_mhd` | `{ idGry, records: [...], deletedKeys: [ { gameId, name } ], isDirty, widthWindow, highWindow }` | `{ saved: true }`; błąd, jeśli formularz nie jest jeszcze gotowy lub walidacja nie przejdzie |
+| JS→C# | `save_filters_mhd` | `{ idGry, records: [...], deletedKeys: [ { gameId, name, mode } ], isDirty, widthWindow, highWindow }` | `{ saved: true }`; błąd, jeśli formularz nie jest jeszcze gotowy lub walidacja nie przejdzie |
 | JS→C# | `cancel_filters_mhd` | `{}` | `{}`; okno zamyka się bez dalszych pytań |
 | C#→JS | `get_state` | `{}` | `{ idGry, records, deletedKeys, isDirty, widthWindow, highWindow }`; C# wymaga pola `isDirty` typu bool |
 

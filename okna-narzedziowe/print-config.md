@@ -35,6 +35,8 @@ Plik HTML: `Api\WebViewPages\PrintConfig.html` (zasób osadzony `LottoCAD.PrintC
 
 **Kalibracja**
 - **Offset X (mm)** i **Offset Y (mm)** – liczby, zakres −50…50, krok 0,1,
+- **Skala X (%)** i **Skala Y (%)** – skalowanie położenia znaczników, zakres 80…120, krok 0,1, domyślnie 100 (tylko tryb Lottomat; rozmiar znacznika bez zmian); brak wartości w starym zapisie stanu oznacza 100,
+- **Kąt obrotu (°)** – obrót wydruku w trybie Lottomat, domyślnie 0 (zakres sprawdzany w panelu),
 - **Skala znacznika** – zakres 0,1…2, krok 0,01. Wartość początkowa pochodzi z `paper.markerScale` układu kuponu, a gdy jej brak – 0,5. Wartość spoza zakresu powoduje błąd wczytania kuponu,
 - **Rodzaj skreślenia** – lista: *Krzyżyki* (0), *Wypełnione markery* (1), *Wypełnione kółka* (2),
 - podpowiedź: „Znaczniki OMR mają zawsze pełny rozmiar i są drukowane tylko w trybie A4."
@@ -63,7 +65,7 @@ Pliki: C# – `Forms\PrintConfigWebPanel.cs` (`HandleMessageAsync`); HTML – `A
 | JS → C# | `print_config_print` | `{ gameId, state }` | `{}` (stan zapisany, potem wywołany wydruk) |
 | C# → JS | – | – | Strona nie obsługuje żądań z C# – router zwraca błąd „Nieznana akcja". |
 
-`options[]`: `{ Key, Label, TypeLabel, IsOmr, Values[] }`. `state`: `{ isLottomatMode, offsetX, offsetY, markerScale, markStyle, specialMarks{klucz:liczba}, omrPanels[], panelValues{klucz:liczba} }`. Każde żądanie jest odrzucane (`ERROR`), jeśli aktywna gra różni się od gry panelu („Aktywna gra została zmieniona. Otwórz ponownie panel drukowania.") lub `gameId` w payloadzie nie zgadza się z grą panelu. Walidacja stanu (zakresy, istnienie paneli, dozwolone wartości) – `PrintConfigPanel.ApplyState`.
+`options[]`: `{ Key, Label, TypeLabel, IsOmr, Values[] }`. `state`: `{ isLottomatMode, offsetX, offsetY, scaleX, scaleY (wg podsumowania; nazwy pól w JSON nie weryfikowano w kodzie C#), angle, markerScale, markStyle, specialMarks{klucz:liczba}, omrPanels[], panelValues{klucz:liczba} }`. Każde żądanie jest odrzucane (`ERROR`), jeśli aktywna gra różni się od gry panelu („Aktywna gra została zmieniona. Otwórz ponownie panel drukowania.") lub `gameId` w payloadzie nie zgadza się z grą panelu. Walidacja stanu (zakresy, istnienie paneli, dozwolone wartości) – `PrintConfigPanel.ApplyState`.
 
 Przykład – wysłanie zapisu (z `PrintConfig.html`):
 
