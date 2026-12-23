@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funkcje programu LottoCAD2 – analizy, filtry, generatory, kupony</title>
+<meta name="description" content="Poznaj narzędzia LottoCAD2: Spectrum Liczb, tablicę odstępów, filtr Gaussa, generator kombinacji, systemy skrócone, wirtualne kupony i druk.">
+<link rel="canonical" href="https://lottocad.pl/funkcje.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="LottoCAD2">
+<meta property="og:title" content="Funkcje programu LottoCAD2 – analizy, filtry, generatory, kupony">
+<meta property="og:description" content="Poznaj narzędzia LottoCAD2: Spectrum Liczb, tablicę odstępów, filtr Gaussa, generator kombinacji, systemy skrócone, wirtualne kupony i druk.">
+<meta property="og:url" content="https://lottocad.pl/funkcje.html">
+<meta property="og:image" content="https://lottocad.pl/assets/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b111c">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.className = "js";</script>
+<script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/images/logo.svg" width="40" height="40" alt=""><span>LottoCAD<b>2</b></span></a>
+    <button class="btn menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="nav" id="menu" aria-label="Główna nawigacja">
+      <a href="index.html">Start</a>
+      <a href="funkcje.html" aria-current="page">Funkcje</a>
+      <a href="asystent-ai.html">Asystent AI</a>
+      <a href="zastosowania.html">Dla kogo</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="pobieranie.html">Pobieranie</a>
+      <a href="pomoc.html">Pomoc</a>
+      <a href="kontakt.html">Kontakt / Pomysły</a>
+    </nav>
+  </div>
+</header>
+<main id="tresc">
+<section class="sheet page-head">
+<div class="wrap">
+<h1>Narzędzia na każdy etap pracy z liczbami</h1>
+<p class="lead">Każde okno odpowiada na jedno konkretne pytanie. Wyniki przesyłasz do edytora i używasz ich w kolejnym kroku.</p>
+<ul class="jump">
+<li><a href="#analizuj">Analizuj</a></li>
+<li><a href="#generuj">Generuj</a></li>
+<li><a href="#filtruj">Filtruj</a></li>
+<li><a href="#sprawdzaj">Sprawdzaj</a></li>
+<li><a href="#drukuj">Drukuj</a></li>
+<li><a href="#tworz">Twórz własne</a></li>
+</ul>
+</div>
+</section>
+<section class="band" id="analizuj">
+<div class="wrap">
+<h2>Analizuj historię losowań</h2>
+<p class="section-head">Analizy opisują to, co już się wydarzyło. Pomagają porządkować dane i sprawdzać hipotezy, ale nie przewidują przyszłych losowań.</p>
+<div class="feature">
+<div>
+<h3>Spectrum Liczb: która liczba ma teraz swój okres?</h3>
+<p>Dla każdej liczby widzisz jej obecny stan, długość serii, średni i największy odstęp oraz pasek ostatnich zmian. Tabelę sortujesz po dowolnej kolumnie i ograniczasz do liczb gorących lub zimnych.</p>
+<p class="where">W programie: Raporty → Spectrum Liczb</p>
+</div>
+<figure class="shot">
+  <a href="assets/images/spectrum-gorace.webp"><img src="assets/images/spectrum-gorace-640.webp" srcset="assets/images/spectrum-gorace-640.webp 640w, assets/images/spectrum-gorace.webp 1072w" sizes="(max-width: 960px) 94vw, 680px" width="1072" height="706" alt="Spectrum Liczb z filtrem pokazującym wyłącznie liczby gorące" loading="lazy"></a>
+  <figcaption>Tabela ograniczona do liczb, które są teraz gorące.</figcaption>
+</figure>
+</div>
+<div class="feature flip">
+<div>
+<h3>Tablica odstępów: jak długo liczba czeka?</h3>
+<p>Wiersze to kolejne losowania, kolumny to liczby. Zero oznacza trafienie. Jednym polem wygaszasz resztę wartości i zostaje sam układ trafień, który możesz posortować.</p>
+<p class="where">W programie: Raporty → Tablica odstępów</p>
+</div>
+<figure class="shot">
+  <a href="assets/images/tablica-odstepow-zera.webp"><img src="assets/images/tablica-odstepow-zera-640.webp" srcset="assets/images/tablica-odstepow-zera-640.webp 640w, assets/images/tablica-odstepow-zera.webp 1076w" sizes="(max-width: 960px) 94vw, 680px" width="1076" height="706" alt="Tablica odstępów, w której widoczne są tylko trafienia oznaczone zerem" loading="lazy"></a>
+  <figcaption>Po wygaszeniu pozostałych wartości widać sam układ trafień.</figcaption>
+</figure>
+</div>
+<div class="pair spaced">
+<div><figure class="shot right">
+  <a href="assets/images/prognozy-raport.webp"><img src="assets/images/prognozy-raport-640.webp" srcset="assets/images/prognozy-raport-640.webp 640w, assets/images/prognozy-raport.webp 934w" sizes="(max-width: 600px) 94vw, 580px" width="934" height="824" alt="Okno Prognozy oraz raport AMS z podświetlonymi liniami gorącymi i zimnymi" loading="lazy"></a>
+</figure><h3>Prognozy i raport AMS</h3><p>Raport grupuje losowania w paczki i pokazuje kolorem, gdzie wytypowane liczby trafiały, a gdzie nie. Nazwa AMS pochodzi od „Analizy Mocno Słabych”.</p><p class="where">W programie: Raporty → Prognozy</p></div>
+<div><figure class="shot">
+  <a href="assets/images/statystyka-stock.webp"><img src="assets/images/statystyka-stock-640.webp" srcset="assets/images/statystyka-stock-640.webp 640w, assets/images/statystyka-stock.webp 784w" sizes="(max-width: 600px) 94vw, 580px" width="784" height="624" alt="Statystyka Stock: macierz wskaźników dla ostatnich losowań z oznaczonymi trafieniami" loading="lazy"></a>
+</figure><h3>Statystyka Stock</h3><p>Traktuje liczbę jak notowanie giełdowe i liczy dla niej m.in. średnie kroczące, RSI, MACD i wstęgi Bollingera. Wybrany zestaw odsyłasz do edytora.</p><p class="where">W programie: Raporty → Statystyka Stock</p></div>
+</div>
+</div>
+</section>
+
+<section id="generuj">
+<div class="wrap">
+<h2 class="section-head">Generuj zakłady po swojemu</h2>
+<div class="feature">
+<div>
+<h3>Generator kombinacji</h3>
+<p>Masz do wyboru kilkanaście sposobów losowania. Wybierasz paczkę liczb, wielkość zakładu i liczbę zakładów, możesz też wskazać liczby „twarde”, czyli takie, które wstawisz na stałe.</p>
+<p>O charakterze zestawu decyduje wykładnik: dodatni częściej wybiera liczby gorące, ujemny zimne, a zero daje każdej liczbie równe szanse.</p>
+<p class="where">W programie: Plik → Generatory → Generator kombinacji</p>
+</div>
+<figure class="shot">
+  <a href="assets/images/generator-kombinacji.webp"><img src="assets/images/generator-kombinacji-640.webp" srcset="assets/images/generator-kombinacji-640.webp 640w, assets/images/generator-kombinacji.webp 1056w" sizes="(max-width: 960px) 94vw, 680px" width="1056" height="718" alt="Generator kombinacji i lista stu wygenerowanych zakładów" loading="lazy"></a>
+  <figcaption>Sto zakładów z paczki 20 liczb. Podświetlone są liczby gorące.</figcaption>
+</figure>
+</div>
+<div class="feature flip">
+<div>
+<h3>Ten sam generator, dwa charaktery</h3>
+<p>Jeden zestaw ma przewagę liczb <span class="g">gorących</span>, drugi <span class="z">zimnych</span>. Kolory w edytorze pozwalają ocenić zestaw bez liczenia.</p>
+</div>
+<div class="pair"><figure class="shot natural">
+  <a href="assets/images/zaklady-gorace.webp"><img src="assets/images/zaklady-gorace.webp" srcset="assets/images/zaklady-gorace.webp 290w" sizes="290px" width="290" height="390" alt="Zakłady z przewagą liczb gorących oznaczonych na czerwono" loading="lazy"></a>
+  <figcaption>Wykładnik dodatni: 5,6</figcaption>
+</figure><figure class="shot natural">
+  <a href="assets/images/zaklady-zimne.webp"><img src="assets/images/zaklady-zimne.webp" srcset="assets/images/zaklady-zimne.webp 290w" sizes="290px" width="290" height="390" alt="Zakłady z przewagą liczb zimnych oznaczonych na niebiesko" loading="lazy"></a>
+  <figcaption>Wykładnik ujemny: −10</figcaption>
+</figure></div>
+</div>
+<div class="feature">
+<div>
+<h3>Baza pokryć La Jolla: mniej zakładów, znana gwarancja</h3>
+<p>Podajesz, na ile liczb chcesz grać, ile liczb ma zakład i jakie trafienie ma być gwarantowane. Program znajduje najlepszy znany system i podstawia Twoje liczby.</p>
+<p>Przykład: 21 liczb po 6 w zakładzie to 77 zakładów zamiast pełnych 54&nbsp;264. Jeśli wśród Twoich 21 liczb znajdą się co najmniej 3 wylosowane, przynajmniej jeden zakład ma trójkę.</p>
+<p class="where">W programie: Baza danych → Baza pokryć La Jolla. Pliki bazy wskazujesz na swoim dysku.</p>
+</div>
+<figure class="shot">
+  <a href="assets/images/baza-pokryc.webp"><img src="assets/images/baza-pokryc-640.webp" srcset="assets/images/baza-pokryc-640.webp 640w, assets/images/baza-pokryc.webp 978w" sizes="(max-width: 960px) 94vw, 680px" width="978" height="610" alt="Baza pokryć La Jolla z wynikiem dla 21 liczb, 6 skreśleń i gwarancji 3" loading="lazy"></a>
+  <figcaption>System na 21 liczb w 77 zakładach, gotowy do podstawienia własnych liczb.</figcaption>
+</figure>
+</div>
+<div class="feature flip">
+<div>
+<h3>LottoTetris: zakłady z klocków</h3>
+<p>Kiedy nie chcesz niczego liczyć, układaj klocki z liczbami wybranej gry. Pełny wiersz bez powtórzeń zamienia się w zakład, a zawartość koszyka wstawiasz do edytora.</p>
+<p class="where">W programie: Plik → Generatory → Generator liczb Tetris</p>
+</div>
+<figure class="shot">
+  <a href="assets/images/lottotetris.webp"><img src="assets/images/lottotetris-640.webp" srcset="assets/images/lottotetris-640.webp 640w, assets/images/lottotetris.webp 890w" sizes="(max-width: 960px) 94vw, 680px" width="890" height="818" alt="Gra LottoTetris z klockami zawierającymi liczby i koszykiem zakładów" loading="lazy"></a>
+  <figcaption>Pełny wiersz bez powtórzeń staje się zakładem i trafia do koszyka.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="band" id="filtruj">
+<div class="wrap">
+<h2 class="section-head">Zostaw zakłady zgodne z Twoimi zasadami</h2>
+<div class="feature">
+<div>
+<h3>Filtr Gaussa</h3>
+<p>Wybierasz cechę, na przykład sumę liczb, liczbę parzystych, rozstęp albo powtórki z ostatniego losowania. Wykres pokazuje jej rozkład w historii, a Ty ustawiasz zakres myszą lub wpisujesz go ręcznie.</p>
+<p>Kilka filtrów łączysz w stos. Program na bieżąco podaje, ile zakładów przetrwa.</p>
+<p class="where">W programie: Filtry → Filtr Gaussa</p>
+</div>
+<figure class="shot">
+  <a href="assets/images/filtr-gaussa-lista.webp"><img src="assets/images/filtr-gaussa-lista-640.webp" srcset="assets/images/filtr-gaussa-lista-640.webp 640w, assets/images/filtr-gaussa-lista.webp 1079w" sizes="(max-width: 960px) 94vw, 680px" width="1079" height="834" alt="Rozwinięta lista cech w oknie Filtr Gaussa" loading="lazy"></a>
+  <figcaption>Siedem cech do wyboru, od liczby parzystych po powtórki z ostatniego losowania.</figcaption>
+</figure>
+</div>
+<div class="feature flip">
+<div>
+<h3>Filtry MultiTwarde</h3>
+<p>Zapisujesz własne zasady w rodzaju „nie więcej niż dwie liczby z końcówką 9” albo „co najmniej dwie parzyste”. Zakres liczb wpisujesz skrótem, a każdą regułę możesz wyłączyć, skopiować i zmienić.</p>
+<p>Reguły są zapamiętywane osobno dla każdej gry.</p>
+<p class="where">W programie: Filtry → Filtr MHD</p>
+</div>
+<figure class="shot">
+  <a href="assets/images/filtry-multitwarde.webp"><img src="assets/images/filtry-multitwarde-640.webp" srcset="assets/images/filtry-multitwarde-640.webp 640w, assets/images/filtry-multitwarde.webp 793w" sizes="(max-width: 960px) 94vw, 680px" width="793" height="726" alt="Okno Filtry MultiTwarde z listą reguł użytkownika" loading="lazy"></a>
+  <figcaption>Własna lista reguł, z których każdą można włączyć lub wyłączyć.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section id="sprawdzaj">
+<div class="wrap">
+<h2 class="section-head">Sprawdzaj strategię, zanim wydasz pieniądze</h2>
+<div class="pair text">
+<div class="text-first">
+<h3>Bet Poligon: wirtualna kolektura</h3>
+<p>Zawierasz zakłady na niby, a program rozlicza je z prawdziwymi losowaniami. „Rachunek Prawdy” pokazuje wirtualne wydatki, wygrane i bilans.</p>
+<p>Kupon sprawdzany jest tylko z losowaniami późniejszymi niż chwila jego zawarcia, więc wynik nie jest podkolorowany.</p>
+<p class="where">W programie: Baza danych → Bet Poligon</p>
+</div>
+<div class="text-first">
+<h3>Kalkulator Gry Progresywnej</h3>
+<p>Dla Multi Multi i Keno policzysz, jaką stawkę trzeba by zagrać w kolejnym kroku, żeby pokryć wcześniejsze koszty i osiągnąć założony zysk.</p>
+<p>Widzisz też, jak szybko rosną koszty progresji. To dobry moment na decyzję, żeby jej nie zaczynać.</p>
+<p class="where">W programie: Baza danych → Kalkulator Gry Progresywnej</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="drukuj">
+<div class="wrap">
+<h2 class="section-head">Drukuj zamiast skreślać ręcznie</h2>
+<div class="feature">
+<div>
+<h3>Projektant kuponów</h3>
+<p>Wczytujesz skan pustego blankietu i zaznaczasz, gdzie są pola z liczbami. Wymiary podajesz w milimetrach, a układ zapisujesz dla gry lub w pliku.</p>
+<p class="where">W programie: Plik → Drukowanie → Projektant kuponów</p>
+</div>
+<figure class="shot">
+  <a href="assets/images/projektant-kuponow.webp"><img src="assets/images/projektant-kuponow-640.webp" srcset="assets/images/projektant-kuponow-640.webp 640w, assets/images/projektant-kuponow.webp 918w" sizes="(max-width: 960px) 94vw, 680px" width="918" height="594" alt="Projektant kuponów: siatki liczb naniesione na skan blankietu" loading="lazy"></a>
+  <figcaption>Pola odwzorowane na skanie kuponu, z wymiarami w milimetrach.</figcaption>
+</figure>
+</div>
+<div class="feature flip">
+<div>
+<h3>Drukowanie kuponów</h3>
+<p>Zakłady z otwartego edytora trafiają na kupon. Zaczynasz od wydruku testowego na A4, a potem korygujesz przesunięcie, skalę i kąt. Do wyboru są krzyżyki, wypełnione pola i kółka.</p>
+<p>Każda drukarka prowadzi papier trochę inaczej, dlatego przed drukiem na blankiecie <a href="pomoc.html#druk">zrób próbę</a>.</p>
+<p class="where">W programie: Plik → Drukowanie → Drukuj na kuponach (Ctrl+P)</p>
+</div>
+<figure class="shot">
+  <a href="assets/images/drukowanie-kuponow.webp"><img src="assets/images/drukowanie-kuponow-640.webp" srcset="assets/images/drukowanie-kuponow-640.webp 640w, assets/images/drukowanie-kuponow.webp 654w" sizes="(max-width: 960px) 94vw, 680px" width="654" height="610" alt="Panel Drukowanie kuponów obok listy zakładów" loading="lazy"></a>
+  <figcaption>Tryb wydruku, przesunięcie i rodzaj skreślenia, zapamiętane osobno dla każdej gry.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section id="tworz">
+<div class="wrap">
+<h2>Twórz własne narzędzia</h2>
+<p class="section-head">Gotowe okna to początek. LottoCAD2 uruchamia też skrypty w Pythonie i PHP, które mają dostęp do losowań, edytorów i tabel programu.</p>
+<div class="feature">
+<div>
+<h3>Dwa panele obok siebie</h3>
+<p>Po lewej pracujesz nad skryptem lub zestawem liczb, po prawej widzisz wynik. W każdym panelu otworzysz wiele dokumentów, a edytor koloruje kod i podpowiada polecenia.</p>
+<p>Nie programujesz? Skrypt może napisać za Ciebie <a href="asystent-ai.html">asystent AI</a>.</p>
+</div>
+<figure class="shot">
+  <a href="assets/images/raport-czestosci.webp"><img src="assets/images/raport-czestosci-640.webp" srcset="assets/images/raport-czestosci-640.webp 640w, assets/images/raport-czestosci.webp 1178w" sizes="(max-width: 960px) 94vw, 680px" width="1178" height="737" alt="Raport częstości liczb Multi Multi w postaci wykresu słupkowego" loading="lazy"></a>
+  <figcaption>Histogram wystąpień z ostatnich 100 losowań, utworzony skryptem.</figcaption>
+</figure>
+</div>
+<div class="pair spaced">
+<div><figure class="shot">
+  <a href="assets/images/tabela-wynikow.webp"><img src="assets/images/tabela-wynikow-640.webp" srcset="assets/images/tabela-wynikow-640.webp 640w, assets/images/tabela-wynikow.webp 1542w" sizes="(max-width: 600px) 94vw, 580px" width="1542" height="744" alt="Tabela z podziałem liczb na kategorie i ich trafieniami w kolejnych losowaniach" loading="lazy"></a>
+</figure><h3>Tabela wyników</h3><p>Skrypt może pokazać dane w tabeli z sortowaniem i filtrem. Zaznaczone wartości odsyłasz do dalszej pracy.</p></div>
+<div><figure class="shot">
+  <a href="assets/images/snippet-hub.webp"><img src="assets/images/snippet-hub-640.webp" srcset="assets/images/snippet-hub-640.webp 640w, assets/images/snippet-hub.webp 1134w" sizes="(max-width: 600px) 94vw, 580px" width="1134" height="786" alt="Snippet Hub z kategoriami i kartami fragmentów kodu" loading="lazy"></a>
+</figure><h3>Snippet Hub</h3><p>Sprawdzone fragmenty kodu trzymasz w kategoriach i wstawiasz do edytora jednym kliknięciem. Zbiór zapiszesz do pliku i przeniesiesz na inny komputer.</p></div>
+</div>
+</div>
+</section>
+<section class="band cta">
+<div class="wrap">
+<h2>Chcesz wiedzieć, kiedy program będzie gotowy?</h2>
+<p>Napisz krótką wiadomość. Odpiszemy, gdy LottoCAD2 będzie można pobrać.</p>
+<div class="actions"><a class="btn primary" href="kontakt.html?temat=premiera#formularz">Powiadom mnie o premierze</a></div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="title-block">
+      <div><span class="tb-label">Program</span><strong>LottoCAD2</strong></div>
+      <div><span class="tb-label">System</span><strong>Windows 10/11 (64-bit)</strong></div>
+      <div><span class="tb-label">Stan</span><strong>Wkrótce dostępny</strong></div>
+      <div><span class="tb-label">Kontakt</span><a href="mailto:lottocad@gmail.com">lottocad@gmail.com</a></div>
+    </div>
+    <nav class="footer-nav" aria-label="Nawigacja w stopce">
+      <a href="index.html">Start</a>
+      <a href="funkcje.html">Funkcje</a>
+      <a href="asystent-ai.html">Asystent AI</a>
+      <a href="zastosowania.html">Dla kogo</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="pobieranie.html">Pobieranie</a>
+      <a href="pomoc.html">Pomoc</a>
+      <a href="kontakt.html">Kontakt / Pomysły</a>
+    </nav>
+    <p class="legal">Gry liczbowe są losowe. LottoCAD2 służy do analizy, eksperymentów i organizacji własnych zakładów i nie gwarantuje wygranej. Udział w grach liczbowych jest dozwolony od 18. roku życia. Graj odpowiedzialnie.</p>
+    <p class="legal">LottoCAD2 jest niezależnym programem, niezwiązanym z Totalizatorem Sportowym. Nazwy gier należą do ich właścicieli i służą tu wyłącznie do wskazania obsługiwanych gier.</p>
+  </div>
+</footer>
+</body>
+</html>

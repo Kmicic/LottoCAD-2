@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="LottoCAD2">
+  <rect x="1" y="1" width="62" height="62" rx="12" fill="#101a29" stroke="#2b3d56" stroke-width="2"/>
+  <path d="M20 4v56M44 4v56M4 20h56M4 44h56" stroke="#24344b" stroke-width="1.5"/>
+  <path d="M8 16V8h8M48 8h8v8M8 48v8h8M56 48v8h-8" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="17" fill="#ffb703"/>
+  <circle cx="32" cy="32" r="13.5" fill="none" stroke="#0b111c" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+  <path d="M26.5 28.2c0-3.5 2.4-5.7 5.7-5.7 3.200 0 5.500 1.900 5.500 4.900 0 2.500-1.500 4.200-3.900 6.400l-3.400 3.200h7.500v3.600H26.300v-3.100l5.300-5.100c1.600-1.600 2.300-2.500 2.300-3.800 0-1.300-.8-2.100-2-2.100-1.300 0-2.100.9-2.100 2.500z" fill="#0b111c"/>
+</svg>

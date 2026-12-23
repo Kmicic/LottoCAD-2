@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt i pomysły – pomóż projektować LottoCAD2</title>
+<meta name="description" content="Zaproponuj nową funkcję, filtr lub grę, podsuń pomysł na skrypt albo zapytaj o premierę LottoCAD2. Napisz przez formularz lub e-mail.">
+<link rel="canonical" href="https://lottocad.pl/kontakt.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="LottoCAD2">
+<meta property="og:title" content="Kontakt i pomysły – pomóż projektować LottoCAD2">
+<meta property="og:description" content="Zaproponuj nową funkcję, filtr lub grę, podsuń pomysł na skrypt albo zapytaj o premierę LottoCAD2. Napisz przez formularz lub e-mail.">
+<meta property="og:url" content="https://lottocad.pl/kontakt.html">
+<meta property="og:image" content="https://lottocad.pl/assets/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b111c">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.className = "js";</script>
+<script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/images/logo.svg" width="40" height="40" alt=""><span>LottoCAD<b>2</b></span></a>
+    <button class="btn menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="nav" id="menu" aria-label="Główna nawigacja">
+      <a href="index.html">Start</a>
+      <a href="funkcje.html">Funkcje</a>
+      <a href="asystent-ai.html">Asystent AI</a>
+      <a href="zastosowania.html">Dla kogo</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="pobieranie.html">Pobieranie</a>
+      <a href="pomoc.html">Pomoc</a>
+      <a href="kontakt.html" aria-current="page">Kontakt / Pomysły</a>
+    </nav>
+  </div>
+</header>
+<main id="tresc">
+<section class="sheet page-head">
+<div class="wrap">
+<h1>Pomóż zaprojektować LottoCAD2</h1>
+<p class="lead">Program powstaje dla osób z własnymi pomysłami, dlatego chcemy je poznać, zanim będzie gotowy. Nie musisz znać się na programowaniu.</p>
+</div>
+</section>
+<section class="band">
+<div class="wrap">
+<h2 class="section-head">W jakich sprawach warto pisać</h2>
+<div class="trio">
+<div class="text-first"><h3>Rozwój programu</h3><p>Brakuje Ci funkcji, okna, filtra albo gry? Napisz, do czego jej potrzebujesz i jak radzisz sobie z tym teraz.</p></div>
+<div class="text-first"><h3>Pomysł na skrypt</h3><p>„Potrzebuję skryptu, który sprawdza…” to dobry początek. Poniżej podpowiadamy, co warto dopisać.</p></div>
+<div class="text-first"><h3>Pytania i premiera</h3><p>Zapytaj o program albo poproś o wiadomość, gdy będzie można go pobrać.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap contact">
+<div>
+<h2>Jak opisać pomysł na skrypt</h2>
+<ul>
+<li><strong>Gra i zakres:</strong> której gry dotyczy i ile losowań wstecz sprawdzić.</li>
+<li><strong>Zadanie:</strong> co skrypt ma policzyć lub wybrać.</li>
+<li><strong>Wynik:</strong> tabela, raport czy gotowe zakłady.</li>
+</ul>
+<blockquote>„Mini Lotto, ostatnie 500 losowań. Chcę sprawdzić, jak często padają dwie kolejne liczby, na przykład 17 i 18. Wynik w tabeli: para, liczba trafień, kiedy padła ostatnio”.</blockquote>
+<p>Jeśli czegoś nie wiesz, po prostu to pomiń. Dopytamy.</p>
+</div>
+<div id="formularz">
+<h2>Napisz do nas</h2>
+<p class="form-msg ok static" id="wyslano">Dziękujemy, wiadomość została wysłana. Odpiszemy na podany adres.</p>
+<p class="form-msg err static" id="blad">Nie udało się wysłać wiadomości. Wróć do formularza przyciskiem Wstecz, sprawdź pola i spróbuj ponownie albo napisz na <a href="mailto:lottocad@gmail.com">lottocad@gmail.com</a>.</p>
+<form class="contact-form" action="kontakt.php" method="post">
+<fieldset>
+<legend>Czego dotyczy wiadomość?</legend>
+<label class="radio"><input type="radio" name="kategoria" value="rozwoj" required> Propozycja rozwoju programu</label>
+<label class="radio"><input type="radio" name="kategoria" value="skrypt"> Pomysł na skrypt</label>
+<label class="radio"><input type="radio" name="kategoria" value="pytanie"> Pytanie lub powiadomienie o premierze</label>
+</fieldset>
+<label for="imie">Imię lub pseudonim</label>
+<input type="text" id="imie" name="imie" maxlength="60" autocomplete="name" required>
+<label for="email">Twój adres e-mail</label>
+<input type="email" id="email" name="email" maxlength="120" autocomplete="email" aria-describedby="email-info" required>
+<p class="hint" id="email-info">Potrzebny tylko do odpowiedzi.</p>
+<label for="wiadomosc">Wiadomość</label>
+<textarea id="wiadomosc" name="wiadomosc" rows="8" minlength="20" maxlength="5000" aria-describedby="wiadomosc-info" required></textarea>
+<p class="hint" id="wiadomosc-info">Co najmniej 20 znaków. Nie wpisuj haseł ani kluczy API.</p>
+<div class="hp" aria-hidden="true"><label for="website_url">Zostaw to pole puste</label><input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off"></div>
+<button class="btn primary" type="submit">Wyślij wiadomość</button>
+<div class="form-msg" id="form-status" role="status" tabindex="-1" hidden></div>
+</form>
+<p class="hint">Podane dane wykorzystamy wyłącznie do odpowiedzi na Twoją wiadomość. Trafiają na naszą skrzynkę pocztową, a formularz nie zapisuje ich w żadnej bazie. Wolisz zwykłą pocztę? Napisz na <a href="mailto:lottocad@gmail.com">lottocad@gmail.com</a>.</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="title-block">
+      <div><span class="tb-label">Program</span><strong>LottoCAD2</strong></div>
+      <div><span class="tb-label">System</span><strong>Windows 10/11 (64-bit)</strong></div>
+      <div><span class="tb-label">Stan</span><strong>Wkrótce dostępny</strong></div>
+      <div><span class="tb-label">Kontakt</span><a href="mailto:lottocad@gmail.com">lottocad@gmail.com</a></div>
+    </div>
+    <nav class="footer-nav" aria-label="Nawigacja w stopce">
+      <a href="index.html">Start</a>
+      <a href="funkcje.html">Funkcje</a>
+      <a href="asystent-ai.html">Asystent AI</a>
+      <a href="zastosowania.html">Dla kogo</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="pobieranie.html">Pobieranie</a>
+      <a href="pomoc.html">Pomoc</a>
+      <a href="kontakt.html">Kontakt / Pomysły</a>
+    </nav>
+    <p class="legal">Gry liczbowe są losowe. LottoCAD2 służy do analizy, eksperymentów i organizacji własnych zakładów i nie gwarantuje wygranej. Udział w grach liczbowych jest dozwolony od 18. roku życia. Graj odpowiedzialnie.</p>
+    <p class="legal">LottoCAD2 jest niezależnym programem, niezwiązanym z Totalizatorem Sportowym. Nazwy gier należą do ich właścicieli i służą tu wyłącznie do wskazania obsługiwanych gier.</p>
+  </div>
+</footer>
+</body>
+</html>

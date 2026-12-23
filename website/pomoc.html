@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pomoc LottoCAD2 – pierwsze kroki, pojęcia, pytania</title>
+<meta name="description" content="Pierwsze kroki w LottoCAD2, słowniczek pojęć, wskazówki do druku kuponów, bezpieczeństwo skryptów i odpowiedzi na najczęstsze pytania.">
+<link rel="canonical" href="https://lottocad.pl/pomoc.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="LottoCAD2">
+<meta property="og:title" content="Pomoc LottoCAD2 – pierwsze kroki, pojęcia, pytania">
+<meta property="og:description" content="Pierwsze kroki w LottoCAD2, słowniczek pojęć, wskazówki do druku kuponów, bezpieczeństwo skryptów i odpowiedzi na najczęstsze pytania.">
+<meta property="og:url" content="https://lottocad.pl/pomoc.html">
+<meta property="og:image" content="https://lottocad.pl/assets/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b111c">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.className = "js";</script>
+<script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/images/logo.svg" width="40" height="40" alt=""><span>LottoCAD<b>2</b></span></a>
+    <button class="btn menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="nav" id="menu" aria-label="Główna nawigacja">
+      <a href="index.html">Start</a>
+      <a href="funkcje.html">Funkcje</a>
+      <a href="asystent-ai.html">Asystent AI</a>
+      <a href="zastosowania.html">Dla kogo</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="pobieranie.html">Pobieranie</a>
+      <a href="pomoc.html" aria-current="page">Pomoc</a>
+      <a href="kontakt.html">Kontakt / Pomysły</a>
+    </nav>
+  </div>
+</header>
+<main id="tresc">
+<section class="sheet page-head">
+<div class="wrap">
+<h1>Pomoc</h1>
+<p class="lead">Krótki przewodnik po programie. Jeśli nie znajdziesz tu odpowiedzi, napisz do nas.</p>
+</div>
+</section>
+<section class="flush">
+<div class="wrap help">
+<nav class="toc" aria-label="Na tej stronie"><ul>
+<li><a href="#start">Pierwsze kroki</a></li>
+<li><a href="#pojecia">Słowniczek</a></li>
+<li><a href="#druk">Druk kuponów</a></li>
+<li><a href="#bezpieczenstwo">Bezpieczeństwo skryptów</a></li>
+<li><a href="#pytania">Najczęstsze pytania</a></li>
+<li><a href="#kontakt">Kontakt</a></li>
+</ul></nav>
+<div class="help-body">
+<section id="start">
+<h2>Pierwsze kroki</h2>
+<ol>
+<li><strong>Wybierz grę.</strong> Plik → Menedżer gier → Wybierz grę. Zostaw zaznaczone tylko te gry, których używasz.</li>
+<li><strong>Ustaw zakres.</strong> Na dolnym pasku „Zakres losowań” to liczba losowań wstecz, a „Offset losowań” mówi, ile najnowszych pominąć.</li>
+<li><strong>Zrób pierwszą analizę.</strong> Raporty → Tablica odstępów. Kliknij numery liczb, które Cię interesują, i wybierz „Wyślij zaznaczone”.</li>
+<li><strong>Wygeneruj zakłady.</strong> Plik → Generatory → Generator kombinacji. Wpisz liczby do paczki, ustaw wielkość zakładu i naciśnij GO!</li>
+<li><strong>Odfiltruj.</strong> Kliknij dokument z zakładami, otwórz Filtry → Filtr Gaussa i wybierz „Wczytaj z edytora”.</li>
+</ol>
+</section>
+
+<section id="pojecia">
+<h2>Słowniczek</h2>
+<dl>
+<dt>Master i Slave</dt><dd>Lewy i prawy panel programu. W lewym zwykle pracujesz, w prawym oglądasz wyniki.</dd>
+<dt>Zakres i offset</dt><dd>Zakres to liczba badanych losowań wstecz. Offset przesuwa jego początek: przy wartości 5 program pomija pięć najnowszych losowań.</dd>
+<dt>Liczby gorące i zimne</dt><dd>Gorące trafiały w badanym okresie częściej, zimne rzadziej. To opis przeszłości, a nie prognoza.</dd>
+<dt>Odstęp</dt><dd>Ile losowań minęło od ostatniego trafienia liczby. Zero oznacza, że padła w danym losowaniu.</dd>
+<dt>Paczka</dt><dd>Wybrany przez Ciebie zbiór liczb, z którego generator układa zakłady.</dd>
+<dt>AMS</dt><dd>Analiza Mocno Słabych: raport pokazujący, jak wytypowane liczby zachowywały się w kolejnych grupach losowań.</dd>
+<dt>System skrócony (pokrycie)</dt><dd>Zestaw zakładów mniejszy od pełnego systemu, który przy spełnionym warunku nadal gwarantuje określone trafienie.</dd>
+<dt>AppApi</dt><dd>Zbiór poleceń, za pomocą których skrypty w Pythonie i PHP korzystają z danych i okien programu.</dd>
+</dl>
+</section>
+
+<section id="druk">
+<h2>Druk kuponów krok po kroku</h2>
+<ol>
+<li>Przygotuj układ blankietu w Projektancie kuponów i zapisz go dla swojej gry.</li>
+<li>Wybierz tryb <strong>Test / A4</strong> i wydrukuj zakłady na zwykłej kartce.</li>
+<li>Przyłóż kartkę do blankietu pod światło i sprawdź, czy znaczniki trafiają w pola.</li>
+<li>Skoryguj przesunięcie w milimetrach, a w razie potrzeby także skalę i kąt.</li>
+<li>Dopiero gdy wszystko się zgadza, drukuj na blankiecie.</li>
+</ol>
+<p class="note">Poprawny podgląd na ekranie nie zastępuje próby na papierze. Przed oddaniem kuponu sprawdź skreślenia tak samo jak na kuponie wypełnionym ręcznie.</p>
+</section>
+
+<section id="bezpieczenstwo">
+<h2>Bezpieczeństwo skryptów</h2>
+<p>Skrypt w LottoCAD2 ma takie same możliwości jak inne programy na Twoim komputerze. Program może poprosić o potwierdzenie, że ufasz skryptowi, i rozpoznaje, że plik się zmienił, ale nie ogranicza działania uruchomionego kodu.</p>
+<ul>
+<li>Uruchamiaj tylko skrypty, którym ufasz, także te napisane przez AI.</li>
+<li>Najpierw sprawdź skrypt na małym zakresie losowań.</li>
+<li>Nie wpisuj haseł ani kluczy w treści poleceń dla asystenta.</li>
+<li>Ważne pliki trzymaj w kopii zapasowej.</li>
+</ul>
+</section>
+
+<section id="pytania">
+<h2>Najczęstsze pytania</h2>
+<details><summary>Czy LottoCAD2 zwiększa szansę na wygraną?</summary><p>Nie. Każde losowanie jest niezależne od poprzednich i żadna analiza tego nie zmienia. Program pomaga badać dane, układać zakłady i pracować z własnymi pomysłami.</p></details>
+<details><summary>Czy muszę umieć programować?</summary><p>Nie. Analizy, filtry, generatory i druk obsługujesz w zwykłych oknach. Skrypty są dodatkiem dla osób, które chcą więcej, a pierwszy może przygotować asystent AI.</p></details>
+<details><summary>Czy przez program mogę zagrać?</summary><p>Nie. LottoCAD2 nie przyjmuje zakładów i nie łączy się z kolekturą. Bet Poligon działa wyłącznie wirtualnie, a prawdziwe kupony składasz samodzielnie w punkcie sprzedaży.</p></details>
+<details><summary>Python czy PHP?</summary><p>Na początek poleca się Python: ma bogaty zestaw bibliotek i to w nim pisze asystent AI. PHP to dobry wybór, jeśli znasz go z poprzedniej wersji programu.</p></details>
+<details><summary>Czy asystent AI wymaga internetu?</summary><p>Nie zawsze. Model uruchomiony lokalnie przez Ollamę działa na Twoim komputerze. Zewnętrzny dostawca wymaga połączenia i własnego klucza.</p></details>
+<details><summary>Kiedy będzie można pobrać program?</summary><p>Wkrótce. Daty jeszcze nie podajemy. <a href="kontakt.html?temat=premiera#formularz">Zostaw nam wiadomość</a>, a damy Ci znać.</p></details>
+</section>
+
+<section id="kontakt">
+<h2>Kontakt</h2>
+<p>Pytania, uwagi i pomysły prześlij przez <a href="kontakt.html#formularz">formularz</a> albo na adres <a href="mailto:lottocad@gmail.com">lottocad@gmail.com</a>. Jeśli zgłaszasz problem, dołącz zrzut ekranu i napisz, jaka gra była wybrana.</p>
+</section>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="title-block">
+      <div><span class="tb-label">Program</span><strong>LottoCAD2</strong></div>
+      <div><span class="tb-label">System</span><strong>Windows 10/11 (64-bit)</strong></div>
+      <div><span class="tb-label">Stan</span><strong>Wkrótce dostępny</strong></div>
+      <div><span class="tb-label">Kontakt</span><a href="mailto:lottocad@gmail.com">lottocad@gmail.com</a></div>
+    </div>
+    <nav class="footer-nav" aria-label="Nawigacja w stopce">
+      <a href="index.html">Start</a>
+      <a href="funkcje.html">Funkcje</a>
+      <a href="asystent-ai.html">Asystent AI</a>
+      <a href="zastosowania.html">Dla kogo</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="pobieranie.html">Pobieranie</a>
+      <a href="pomoc.html">Pomoc</a>
+      <a href="kontakt.html">Kontakt / Pomysły</a>
+    </nav>
+    <p class="legal">Gry liczbowe są losowe. LottoCAD2 służy do analizy, eksperymentów i organizacji własnych zakładów i nie gwarantuje wygranej. Udział w grach liczbowych jest dozwolony od 18. roku życia. Graj odpowiedzialnie.</p>
+    <p class="legal">LottoCAD2 jest niezależnym programem, niezwiązanym z Totalizatorem Sportowym. Nazwy gier należą do ich właścicieli i służą tu wyłącznie do wskazania obsługiwanych gier.</p>
+  </div>
+</footer>
+</body>
+</html>
