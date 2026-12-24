@@ -89,18 +89,20 @@
   <a href="assets/images/statystyka-stock.webp"><img src="assets/images/statystyka-stock-640.webp" srcset="assets/images/statystyka-stock-640.webp 640w, assets/images/statystyka-stock.webp 784w" sizes="(max-width: 600px) 94vw, 580px" width="784" height="624" alt="Statystyka Stock: macierz wskaźników dla ostatnich losowań z oznaczonymi trafieniami" loading="lazy"></a>
 </figure><h3>Statystyka Stock</h3><p>Traktuje liczbę jak notowanie giełdowe i liczy dla niej m.in. średnie kroczące, RSI, MACD i wstęgi Bollingera. Wybrany zestaw odsyłasz do edytora.</p><p class="where">W programie: Raporty → Statystyka Stock</p></div>
 </div>
-<div class="pair text spaced">
-<div class="text-first">
+<div class="feature spaced">
+<div>
 <h3>Histogram Rank: czy losowania rozkładają się równo?</h3>
 <p>Wykres dzieli wszystkie możliwe kombinacje na równe przedziały i pokazuje, ile dawnych losowań wypadło w każdym z nich. Przerywana linia oznacza wynik, którego można się spodziewać przy idealnie równym rozkładzie.</p>
 <p>Nie musisz znać statystyki: obok liczb program podaje słowny werdykt w kolorze zielonym, żółtym albo czerwonym. Liczbę przedziałów zmieniasz suwakiem.</p>
 <p class="where">W programie: Baza danych → Histogram Rank</p>
-</div>
-<div class="text-first">
-<h3>Co to jest Rank?</h3>
+<h3 class="more">Co to jest Rank?</h3>
 <p>To numer kombinacji na uporządkowanej liście wszystkich możliwych. W Lotto zestaw 1, 2, 3, 4, 5, 6 ma numer 0, a ostatni, 44, 45, 46, 47, 48, 49, ma numer 13&nbsp;983&nbsp;815.</p>
 <p>Dzięki temu całe losowanie da się zapisać jedną liczbą i zaznaczyć na wykresie. Rank opisuje położenie na liście, a nie szansę: każda kombinacja jest tak samo prawdopodobna.</p>
 </div>
+<figure class="shot">
+  <a href="assets/images/histogram-rank.webp"><img src="assets/images/histogram-rank-640.webp" srcset="assets/images/histogram-rank-640.webp 640w, assets/images/histogram-rank.webp 812w" sizes="(max-width: 960px) 94vw, 680px" width="812" height="699" alt="Histogram Rank dla Lotto: wykres słupkowy, wskaźniki i żółty werdykt o słabym odchyleniu" loading="lazy"></a>
+  <figcaption>Losowania Lotto w 200 przedziałach. Żółty werdykt oznacza słabe odchylenie, ale nie pozwala przewidzieć kolejnych liczb.</figcaption>
+</figure>
 </div>
 </div>
 </section>
@@ -145,20 +147,22 @@
   <figcaption>System na 21 liczb w 77 zakładach, gotowy do podstawienia własnych liczb.</figcaption>
 </figure>
 </div>
-<div class="pair text spaced">
-<div class="text-first">
+<div class="feature flip">
+<div>
 <h3>Kalkulator systemów: ile to będzie kosztować?</h3>
 <p>Zanim zagrasz systemem, sprawdzisz liczbę zakładów i ich łączny koszt. Przykład: 10 liczb po 6 w zakładzie to 210 zakładów, czyli 630&nbsp;zł przy cenie 3&nbsp;zł za zakład.</p>
 <p>Zobaczysz też, ile zakładów będzie miało dokładnie 3, 4 czy 5 trafień, jeśli wylosowane zostaną Twoje liczby. Policzysz również system strefowy i składany, na przykład dla Multi Multi i Keno, a także numer dowolnej kombinacji.</p>
 <p class="where">W programie: Baza danych → Kalkulator systemów</p>
-</div>
-<div class="text-first">
-<h3>Od wyliczenia do gotowych zakładów</h3>
+<h3 class="more">Od wyliczenia do gotowych zakładów</h3>
 <p>W systemie pełnym i strefowym wpisujesz własne liczby albo pobierasz je z edytora. Program rozpisuje wszystkie zakłady i wstawia je do nowego lub otwartego dokumentu, najwyżej 200&nbsp;000 naraz.</p>
 <p>Możesz od razu włączyć swoje <a href="#filtruj">filtry MultiTwarde</a>. Zakłady niezgodne z regułami nie trafią do edytora, a program poda, ile ich odrzucił.</p>
 </div>
+<figure class="shot">
+  <a href="assets/images/kalkulator-systemow.webp"><img src="assets/images/kalkulator-systemow-640.webp" srcset="assets/images/kalkulator-systemow-640.webp 640w, assets/images/kalkulator-systemow.webp 898w" sizes="(max-width: 960px) 94vw, 680px" width="898" height="616" alt="Kalkulator systemów: 10 liczb po 6, 210 zakładów i koszt 630 zł" loading="lazy"></a>
+  <figcaption>System 10 liczb po 6: 210 zakładów za 630&nbsp;zł, już wstawionych do edytora.</figcaption>
+</figure>
 </div>
-<div class="feature flip spaced">
+<div class="feature">
 <div>
 <h3>LottoTetris: zakłady z klocków</h3>
 <p>Kiedy nie chcesz niczego liczyć, układaj klocki z liczbami wybranej gry. Pełny wiersz bez powtórzeń zamienia się w zakład, a zawartość koszyka wstawiasz do edytora.</p>
@@ -205,19 +209,30 @@
 <section id="sprawdzaj">
 <div class="wrap">
 <h2 class="section-head">Sprawdzaj strategię, zanim wydasz pieniądze</h2>
-<div class="pair text">
-<div class="text-first">
+<div class="feature">
+<div>
 <h3>Bet Poligon: wirtualna kolektura</h3>
 <p>Zawierasz zakłady na niby, a program rozlicza je z prawdziwymi losowaniami. „Rachunek Prawdy” pokazuje wirtualne wydatki, wygrane i bilans.</p>
 <p>Kupon sprawdzany jest tylko z losowaniami późniejszymi niż chwila jego zawarcia, więc wynik nie jest podkolorowany.</p>
 <p class="where">W programie: Baza danych → Bet Poligon</p>
 </div>
-<div class="text-first">
+<figure class="shot">
+  <a href="assets/images/bet-poligon.webp"><img src="assets/images/bet-poligon-640.webp" srcset="assets/images/bet-poligon-640.webp 640w, assets/images/bet-poligon.webp 884w" sizes="(max-width: 960px) 94vw, 680px" width="884" height="937" alt="Bet Poligon: rozliczony wirtualny kupon Multi Multi z wydatkami, wygraną i ujemnym bilansem" loading="lazy"></a>
+  <figcaption>Wirtualny kupon Multi Multi: wydane 75&nbsp;zł, wygrane 66&nbsp;zł, bilans −9&nbsp;zł.</figcaption>
+</figure>
+</div>
+<div class="feature flip">
+<div>
 <h3>Kalkulator Gry Progresywnej</h3>
 <p>Dla Multi Multi i Keno policzysz, jaką stawkę trzeba by zagrać w kolejnym kroku, żeby pokryć wcześniejsze koszty i osiągnąć założony zysk.</p>
 <p>Widzisz też, jak szybko rosną koszty progresji. To dobry moment na decyzję, żeby jej nie zaczynać.</p>
+<p>Jednym przyciskiem sprawdzisz 1000 próbnych serii i zobaczysz, ile z nich kończy się stratą.</p>
 <p class="where">W programie: Baza danych → Kalkulator Gry Progresywnej</p>
 </div>
+<figure class="shot">
+  <a href="assets/images/kalkulator-progresji.webp"><img src="assets/images/kalkulator-progresji-640.webp" srcset="assets/images/kalkulator-progresji-640.webp 640w, assets/images/kalkulator-progresji.webp 883w" sizes="(max-width: 960px) 94vw, 680px" width="883" height="970" alt="Kalkulator Gry Progresywnej: rosnąca krzywa kosztów, symulacja 1000 serii i tabela kroków" loading="lazy"></a>
+  <figcaption>Z 1000 próbnych serii 532 skończyły się na limicie strat, a łączny bilans był ujemny.</figcaption>
+</figure>
 </div>
 </div>
 </section>
@@ -232,11 +247,27 @@
 <p class="where">W programie: Plik → Drukowanie → Projektant kuponów</p>
 </div>
 <figure class="shot">
-  <a href="assets/images/projektant-kuponow.webp"><img src="assets/images/projektant-kuponow-640.webp" srcset="assets/images/projektant-kuponow-640.webp 640w, assets/images/projektant-kuponow.webp 918w" sizes="(max-width: 960px) 94vw, 680px" width="918" height="594" alt="Projektant kuponów: siatki liczb naniesione na skan blankietu" loading="lazy"></a>
-  <figcaption>Pola odwzorowane na skanie kuponu, z wymiarami w milimetrach.</figcaption>
+  <a href="assets/images/projektant-kuponow.webp"><img src="assets/images/projektant-kuponow-640.webp" srcset="assets/images/projektant-kuponow-640.webp 640w, assets/images/projektant-kuponow.webp 944w" sizes="(max-width: 960px) 94vw, 680px" width="944" height="690" alt="Projektant kuponów: osiem pól zaznaczonych na skanie blankietu i lista elementów" loading="lazy"></a>
+  <figcaption>Osiem pól z zakładami wyrównanych na skanie, a obok lista elementów kuponu.</figcaption>
 </figure>
 </div>
 <div class="feature flip">
+<div>
+<h3>Podgląd na skanie kuponu</h3>
+<p>Zanim cokolwiek wydrukujesz, nałóż zakłady z otwartego edytora na skan. Od razu widać, czy znaczniki trafiają we właściwe pola.</p>
+<p class="where">W programie: Plik → Drukowanie → Testuj kupon (z aktywnego edytora)</p>
+</div>
+<div class="pair"><figure class="shot natural">
+  <a href="assets/images/lista-zakladow.webp"><img src="assets/images/lista-zakladow.webp" srcset="assets/images/lista-zakladow.webp 208w" sizes="208px" width="208" height="152" alt="Osiem zakładów w edytorze" loading="lazy"></a>
+  <figcaption>Zakłady w edytorze</figcaption>
+</figure>
+<figure class="shot natural">
+  <a href="assets/images/kupon-z-zakladami.webp"><img src="assets/images/kupon-z-zakladami.webp" srcset="assets/images/kupon-z-zakladami.webp 296w" sizes="296px" width="296" height="404" alt="Skan kuponu z czarnymi znacznikami w polach od 3 do 8" loading="lazy"></a>
+  <figcaption>Te same zakłady, od 3 do 8, na skanie</figcaption>
+</figure>
+</div>
+</div>
+<div class="feature">
 <div>
 <h3>Drukowanie kuponów</h3>
 <p>Zakłady z otwartego edytora trafiają na kupon. Zaczynasz od wydruku testowego na A4, a potem korygujesz przesunięcie, skalę i kąt. Do wyboru są krzyżyki, wypełnione pola i kółka.</p>
