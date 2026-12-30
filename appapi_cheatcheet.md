@@ -84,7 +84,7 @@ spec = appapi.call(
 
 
 * **`Analysis.ExpGen`**
-* **Cel:** Uruchamia generator wykładniczy zakładów. Obsługuje tryby `"tickets"` (lista tablic liczb) oraz `"formatted"` (gotowy tekst).
+* **Cel:** Uruchamia generator wykładniczy zakładów. Obsługuje tryby `"formatted"` (gotowy tekst, domyślny) oraz `"tickets"` (lista tablic liczb).
 * **Składnia:**
 ```python
 options = {
@@ -165,7 +165,7 @@ folders = appapi.call("Analysis.GetFolders")
 * **Składnia:**
 ```python
 res = appapi.call("Analysis.ShowGaussFilter", draws=draw_rows, matrix=matrix_rows, pool=49, modal=False)
-# res: {"Opened": ..., "Source": ..., "DrawsCount": ..., "MatrixRows": ..., "Pool": ..., "Modal": ...}
+# res: {"opened": ..., "source": ..., "drawsCount": ..., "matrixRows": ..., "pool": ..., "modal": ...}
 
 ```
 
@@ -194,7 +194,7 @@ appapi.call("Analysis.MultiFilter", matrixRows=matrix_rows, stats=stats, pool=49
 * **Składnia:**
 ```python
 res = appapi.call("Analysis.ShortSystem", n=12, k=6, q=3, nums=[...12 liczb...], docId=None)
-# res: System, Text, NumbersValid, ValidationMessage, DocId
+# res: system, text, numbersValid, validationMessage, docId
 
 ```
 
@@ -432,5 +432,114 @@ rows = res.get("rows", [])
 ```python
 res = appapi.call("Sql.Scalar", sql="SELECT COUNT(*) FROM DRAWS_LOTTO")
 count = res.get("value")
+
+```
+
+
+
+
+
+---
+
+### 7. `Systems` — Systemy i numery kombinacji
+
+* **`Systems.FullSystemCount`**
+* **Cel:** Liczba zakładów systemu pełnego. Wynik jest tekstem, bo może być bardzo duży.
+* **Składnia:**
+```python
+ile = appapi.call("Systems.FullSystemCount", n=49, k=6)   # "13983816"
+
+```
+
+
+
+
+* **`Systems.ZoneSystemCount`**
+* **Cel:** Liczba zakładów systemu strefowego (iloczyn stref).
+* **Składnia:**
+```python
+zones = [{"pool": [1, 2, 3, 4], "pickCount": 2}, {"pool": [10, 11, 12], "pickCount": 1}]
+ile = appapi.call("Systems.ZoneSystemCount", zones=zones)   # "18"
+
+```
+
+
+
+
+* **`Systems.CompoundSystemBreakdown`**
+* **Cel:** Liczba zakładów dla kilku wariantów skreśleń (Keno / Multi Multi).
+* **Składnia:**
+```python
+warianty = appapi.call("Systems.CompoundSystemBreakdown", poolSize=12, playSizes=[8, 9, 10])
+
+```
+
+
+
+
+* **`Systems.ExactHitsInFullSystem`**
+* **Cel:** Ile zakładów systemu pełnego ma dokładnie podaną liczbę trafień.
+* **Składnia:**
+```python
+ile = appapi.call("Systems.ExactHitsInFullSystem", poolSize=10, ticketSize=6, hitsInPool=6, hitTarget=4)   # "90"
+
+```
+
+
+
+
+* **`Systems.GenerateFull`**
+* **Cel:** Rozpisuje system pełny; `truncated` mówi, czy wynik obcięto do `maxResults`. System strefowy rozpisuje `Systems.GenerateZones` z parametrem `zones`.
+* **Składnia:**
+```python
+wynik = appapi.call("Systems.GenerateFull", pool=[3, 7, 12, 18, 25], k=3, maxResults=100000)
+zaklady = wynik["tickets"]
+
+```
+
+
+
+
+* **`Systems.Substitute`**
+* **Cel:** Podstawia własne liczby w miejsce indeksów szablonu, np. systemu La Jolla.
+* **Składnia:**
+```python
+wynik = appapi.call("Systems.Substitute", template=[[1, 2, 3], [1, 2, 4]], userNumbers=[5, 11, 23, 40])
+
+```
+
+
+
+
+* **`Systems.Rank`**
+* **Cel:** Zamienia kombinację na jej numer (od 0). Odwrotnie działa `Systems.Unrank`.
+* **Składnia:**
+```python
+rank = appapi.call("Systems.Rank", ticket=[1, 2, 5], n=5, order="colex")        # 4
+liczby = appapi.call("Systems.Unrank", rank=rank, n=5, k=3, order="colex")   # [1, 2, 5]
+
+```
+
+
+
+
+* **`Systems.MhdFilter`**
+* **Cel:** Przepuszcza zakłady przez aktywne reguły filtrów MultiTwardych gry.
+* **Składnia:**
+```python
+wynik = appapi.call("Systems.MhdFilter", tickets=zaklady)
+print(len(wynik["accepted"]), wynik["rejected"])
+
+```
+
+
+
+
+* **`Systems.RankHistogram`**
+* **Cel:** Rozkład numerów Rank podanych losowań z testem równomierności.
+* **Składnia:**
+```python
+h = appapi.call("Systems.RankHistogram", draws=draws, n=pool, k=drawn, bucketCount=20)
+print(h["verdict"], h["pValue"])
 
 ```

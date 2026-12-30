@@ -1,6 +1,6 @@
 # AppApi — przewodnik dla użytkowników LottoCAD2
 
-Dokument opisuje kod dostępny w repozytorium na 30 listopada 2026 r. AppApi jest wspólnym interfejsem skryptów Python i PHP do dokumentów, interfejsu, danych gry oraz analiz. Metody i ich parametry mogą się zmienić w kolejnych wersjach; aktualny katalog można pobrać przez `System.Help`.
+Dokument opisuje kod programu według stanu na 28 grudnia 2026 r. AppApi jest wspólnym interfejsem skryptów Python i PHP do dokumentów, interfejsu, danych gry oraz analiz. Metody i ich parametry mogą się zmienić w kolejnych wersjach; aktualny katalog można pobrać przez `System.Help`.
 
 ## 1. Pierwsze kroki i zasady
 
@@ -110,17 +110,33 @@ Wszystkie przyjmują `target: string = "source"`, **oprócz** `Editor.SetPredict
 
 Błędy: `INVALID_LINE`, `INVALID_COLOR`, `BACKGROUND_COLOR_LIMIT`, `DOCUMENT_NOT_FOUND`, `INVALID_PARAMETERS`, `DOCUMENT_WRITE_PROTECTED` (zapis `SetText`/`AppendText`/`AppendLine` do dokumentu Master lub skryptu nieutworzonego przez `Documents.Create`; komunikat: „Odmowa zapisu: dokument zawiera kod skryptu lub należy do edytora Master i jest chroniony przed modyfikacją przez AppApi. Użyj najpierw Documents.Create(..., target="slave").”). Pusta linia bez znaków nie ma powierzchni do podświetlenia. `Editor.SetText` bez `target` wskazuje dokument źródłowy skryptu, więc kończy się odmową — zawsze podawaj `target` dokumentu z `Documents.Create`.
 
-### 2.6 UI — 5 metod
+### 2.6 UI — 6 metod
 
 | Komenda | Parametry | Wynik i działanie |
 |---|---|---|
 | `UI.ShowTable` | `data: JSON` **wym.**; `title: string = "Tabela danych"`; `format: string = "objects"` (`objects` lub `matrix`); `stateKey: string = "default"` | Otwiera niemodalne okno tabeli i zwraca `null`/`None` nie czekając na wybór. Wybór użytkownika dopisywany jest do edytora `select.txt`, wymaga zapisania Ctrl+S. Błędy w strukturze danych są pokazywane w oknie. |
+| `UI.ShowGapsTable` | `matrix: int[][]` **wym.**; `title: string = "Macierz odstępów"`; `cellChars: int = 3`; `zerosOnly: bool = false`; `stateKey: string = "default"` | Otwiera niemodalne okno macierzy z `%APPDATA%\LottoCAD2\html\gapsmatrix\index.html`, zwraca `None`/`null`. Zaznaczone numery kolumn dopisuje do `select.txt` (zapisz dokument Ctrl+S). |
 | `UI.Prompt` | `message: string` **wym.**; `title: string = "Wprowadź dane"`; `defaultValue: string = ""` | `string`: tekst wprowadzony w oknie; po anulowaniu `defaultValue`. |
 | `UI.Confirm` | `message: string` **wym.**; `title: string = "Potwierdzenie"` | `bool`: true po Yes, false w pozostałych przypadkach. |
 | `UI.Select` | `message: string` **wym.**; `options: string[]` **wym.**; `title: string = "Wybierz opcję"`; `defaultValue: string = ""` | `string`: wybrana wartość; po anulowaniu albo przy pustej liście — `defaultValue`. |
 | `UI.SelectDocument` | `message: string = "Wybierz dokument:"`; `title: string = "Wybór dokumentu"` | `string`: id wybranego dokumentu albo `""` po anulowaniu/braku dokumentów. Przy identycznych etykietach wybierany jest pierwszy pasujący dokument. |
 
 W Pythonie pomocnik definiuje także `input(prompt="")` przez `UI.Prompt`; anulowanie zwraca pusty tekst domyślny, a nie EOF.
+
+`UI.ShowGapsTable` wymaga niepustej prostokątnej macierzy liczb całkowitych int32, bez nagłówków. `cellChars` ma zakres 1..12. Stan formularza i geometria są zapisywane według gry i `stateKey`; zapisane `cellChars` i `zerosOnly` mają pierwszeństwo przed wartościami z wywołania. Pliki strony i `html\webview-bridge.js` muszą istnieć w AppData — nie są nadpisywane ani automatycznie instalowane. Dla ograniczonego `Analysis.Gaps` usuń wiersze `null`: widoczne indeksy wierszy rozpoczynają się wtedy od 0 dla pierwszego wiersza przekazanej macierzy.
+
+Raport **Raporty → Tablica odstępów** używa aktywnej gry i bieżącego zakresu analizy (offset oraz liczba losowań). Wiersz 0 odpowiada początkowi tego zakresu. Okno zapisuje swój stan osobno dla gry; przycisk wysyłania wstawia niepusty wybór w miejscu kursora lub zaznaczenia dokumentu aktywnego przy otwarciu, a nie do `select.txt`.
+
+```python
+rekordy = appapi.call("Analysis.GetSlice", offset=0, back=100)
+draws = [r["numbers"] for r in rekordy]
+gra = appapi.call("Game.GetActive")
+gaps = appapi.call("Analysis.Gaps", draws=draws, totalNumbers=gra["Nbrs_Pool_1"],
+                   drawnPerDraw=gra["Nbrs_Drawn_1"], offset=0, count=len(draws))
+appapi.call("UI.ShowGapsTable", matrix=gaps, title="Odstępy", stateKey="odstepy")
+```
+
+W PHP użyj `$appapi->call('UI.ShowGapsTable', ['matrix' => $gaps, 'stateKey' => 'odstepy']);`.
 
 Przykład przekazania wyliczonej w Pythonie listy bez zapisu pliku:
 
@@ -138,7 +154,7 @@ $appapi->call('UI.ShowTable', ['data' => $wiersze, 'title' => 'Moja analiza', 's
 
 `objects`: lista obiektów; nagłówki pochodzą ze wszystkich ich kluczy w kolejności pierwszego wystąpienia. Opcjonalnie `data={"columns":[{"field":"liczba","title":"Liczba","hint":"Numer"}],"rows":[...]}` wybiera kolumny oraz ich podpisy i dymki; `columns` jest wymagane dla pustej listy. `matrix`: lista list, pierwszy wiersz to unikalne, niepuste nazwy, a następne mają identyczną liczbę komórek. Komórki: tekst, liczba, boolean lub null; brakujące pole obiektu wyświetlane jest jak null. Obiekty i listy w widocznych komórkach są odrzucane. Zaznaczenie pozostaje przy wierszach podczas sortowania i filtrowania; zwracane są także zaznaczone wiersze ukryte przez filtr, w kolejności pierwotnej. Teksty w `select.txt` są zapisywane jako literały JSON w cudzysłowie, boolean i null jako literały JSON, liczby całkowite nieujemne są wyrównywane do szerokości 2. Stan sortowania, filtra, wybranej kolumny i wymiary zapisywane są według aktywnej gry i `stateKey`; zaznaczenia nie są przywracane między uruchomieniami. Zmiany w edytorze nie są automatycznie zapisywane.
 
-### 2.7 Analysis — 13 metod
+### 2.7 Analysis — 18 metod
 
 #### Operacje na danych i katalogach
 
@@ -146,14 +162,15 @@ $appapi->call('UI.ShowTable', ['data' => $wiersze, 'title' => 'Moja analiza', 's
 |---|---|---|
 | `Analysis.ParseTickets` | `text: string` **wym.** | `{tickets: int[][], statistics: NumStatistics}`. Każdy niepusty wiersz z liczbami daje posortowany zakład. Parser odczytuje ciągi cyfr ASCII, ignoruje pozostałe znaki i nie usuwa powtórzeń; np. `-3` jest odczytywane jako `3`, a `2..4` jako `2, 4`, nie jako zakres. Liczby niemieszczące się w `int` są pomijane. |
 | `Analysis.GetFolders` | `folderNames: string[]/null = null` — katalogi; `appName: string = "LottoCAD2"` | Słownik `appdata`, `mydocuments`, `root` i wpisów dla podanych nazw. Tworzy katalog główny i wskazane katalogi. Nazwy są łączone ze ścieżką, bez dodatkowej walidacji; podawaj tylko zaufane, względne nazwy. |
-| `Analysis.ShowGaussFilter` | `draws: int[][]/null`; `matrix: int[][]/null`; `pool: int/null`; `modal: bool = false` — parametry płaskie (bez obiektu `request`) | `{Opened, Source, DrawsCount, MatrixRows, Pool, Modal}`. Otwiera okno Filtra Gaussa (wątek UI). Bez `draws`/`matrix`/`pool` używana jest aktywna gra i aktywny edytor. Błąd `UNAVAILABLE`, gdy filtr nie jest dostępny w kontekście. |
-| `Analysis.MultiFilter` | `matrixRows: int[][]` **wym.**; `stats: MultiFilterStat[]` **wym.**; `pool: int/null`; `modal: bool = false` | Jak wyżej, ale okno pracuje na statystykach ze skryptu. `MultiFilterStat`: `id`, `name`, `isBinary`, `drawValues: double[]`, `matrixValues: double[]`, `defaultMin/defaultMax: double/null`, `enabled`. Wymagane: niepuste `stats`, równe długości `drawValues` we wszystkich statystykach, `matrixValues` o długości `matrixRows`, brak `NaN`/`Infinity`. Błędy: `INVALID_PARAMETERS`, `UNAVAILABLE`. |
-| `Analysis.ShortSystem` | `n`, `k`, `q: int` **wym.** (n ≥ k ≥ q ≥ 1); `nums: int[]/null`; `docId: string/null` | `{System: int[][], Text, NumbersValid, ValidationMessage, DocId}`. System La Jolla z bazy; z `nums` (dokładnie `n` różnych liczb dodatnich) podstawia liczby, inaczej zwraca indeksy z komunikatem w `ValidationMessage`. Z `docId` dopisuje tekst do edytora. Błędy: `LAYOLLA_BUSY`, `LAYOLLA_NOT_FOUND`, `DOCUMENT_READ_ONLY`. |
 | `Analysis.GetActiveRange` | brak | `{offset: int, back: int}` — aktualne wartości dolnego paska analizy. Jeśli moduł użyty jest bez dostawcy zakresu, domyślnie `{offset:0, back:300}`. |
 | `Analysis.GetSlice` | `offset: int = 0`; `back: int = 100` | Lista `DrawRecord`, od najnowszego w stronę starszych. Ujemny `offset` jest sprowadzany do 0, `back <= 0`, brak danych lub offset poza buforem dają `[]`; koniec jest ograniczony do bufora. |
 | `Analysis.GetRangeByDateTime` | `fromInclusive: DateTime` **wym.**; `toInclusive: DateTime` **wym.** — teksty daty/czasu w formacie ISO 8601 | Lista `DrawRecord` w zakresie włącznie, malejąco według czasu. Odwrócone granice są zamieniane. Porównanie odbywa się w rozdzielczości minut — sekundy granic są zaokrąglane w dół. |
+| `Analysis.ShowGaussFilter` | `draws: int[][]/null`; `matrix: int[][]/null`; `pool: int/null`; `modal: bool = false` — parametry płaskie (bez obiektu `request`) | `{opened, source, drawsCount, matrixRows, pool, modal}`. Otwiera okno Filtra Gaussa (wątek UI). Bez `draws`/`matrix`/`pool` używana jest aktywna gra i aktywny edytor. Błąd `UNAVAILABLE`, gdy filtr nie jest dostępny w kontekście. |
+| `Analysis.MultiFilter` | `matrixRows: int[][]` **wym.**; `stats: MultiFilterStat[]` **wym.**; `pool: int/null`; `modal: bool = false` | Jak wyżej, ale okno pracuje na statystykach ze skryptu. `MultiFilterStat`: `id`, `name`, `isBinary`, `drawValues: double[]`, `matrixValues: double[]`, `defaultMin/defaultMax: double/null`, `enabled`. Wymagane: niepuste `stats`, równe długości `drawValues` we wszystkich statystykach, `matrixValues` o długości `matrixRows`, brak `NaN`/`Infinity`. Błędy: `INVALID_PARAMETERS`, `UNAVAILABLE`. |
 | `Analysis.ReplaceDrawsInCache` | `draws: CacheDrawInputDto[]` **wym.** | `int`: liczba przekazanych rekordów; zastępuje cały bufor RAM, sortując malejąco po czasie i ID. Nie zapisuje do bazy. |
 | `Analysis.AppendDrawsToCache` | `draws: CacheDrawInputDto[]` **wym.** | `int`: liczba przekazanych rekordów; dołącza je do bufora i sortuje malejąco. Wbrew komentarzowi w kodzie aktualna implementacja **nie usuwa duplikatów ID**. Nie zapisuje do bazy. |
+
+Indeksy kolejnych analiz odnoszą się do przekazanej tablicy `draws`, a nie do pełnego bufora. Po pobraniu fragmentu przez `GetSlice(offset=..., back=...)` jego pierwszy element ma indeks `0`; nie stosuj tego samego offsetu ponownie, chyba że chcesz dodatkowo przesunąć początek analizy w obrębie fragmentu.
 
 `DrawRecord`: `{id: int, timeMinutes: int, numbers: int[]}`. `timeMinutes` to minuty od `2000-01-01 00:00` (lokalna epoka w kodzie); rekord nie zawiera pól `date` ani `extra`. `CacheDrawInputDto` przyjmuje `{id: int, numbers: int[], timeMinutes: int/null, drawDateTime: string/null}`: niepuste `numbers` i co najmniej `timeMinutes` lub `drawDateTime` są wymagane; jeśli oba występują, pierwszeństwo ma `timeMinutes`. `id` pominięte ma wartość 0. `drawDateTime` to ISO 8601. Przekazuj daty w spójnej konwencji czasu; kod nie dokumentuje przeliczania stref czasowych jako kontraktu API. Nie używaj operacji podmiany/dodawania cache bez zamiaru zmiany bieżących danych analitycznych.
 
@@ -166,9 +183,34 @@ $appapi->call('UI.ShowTable', ['data' => $wiersze, 'title' => 'Moja analiza', 's
 | `Analysis.Markov` | `tickets: list<int[]>` **wym.**; `poolSize: int = 49`; `isChronologicalAscending: bool = false` | Obiekt `{ "liczba": int[] }`: kolejne liczby 1..poolSize posortowane malejąco według częstości przejścia, **nie** częstości ani prawdopodobieństwa. Domyślnie wejście od najnowszego; `true` oznacza od najstarszego. Liczby poza pulą są pomijane. Mniej niż 2 losowania lub niedodatnia pula dają pusty słownik. |
 | `Analysis.AmsPredict` | `draws: list<int[]>` **wym.**; `options: AmsOptions/null = null`; `packStart: int = 5`; `packStop: int = 15` | Lista `AmsResult` po jednej dla każdej pary poziom/paczka, najpierw poziom, potem paczka. Losowania od najnowszego; szczegóły poniżej. |
 | `Analysis.PredictPackReport` | `draws: list<int[]>` **wym.**; `analysis: AmsOptions/null = null`; `packStart: int = 5`; `packStop: int = 15`; `reportOptions: PredictPackReportOptions/null = null` | `PredictPackReportDto`: tekst i indeksy kolorowanych linii. Analiza dotyczy jednego `analysis.offset`; wyświetl przez `Editor.SetPredictPackReport`. |
-| `Analysis.ExpGen` | `options: ExpGenOptions` **wym.**; `mode: string = "tickets"` | `tickets` lub `generate`: `int[][]` wygenerowanych zakładów; `formatted`: tekst; `spec_nums`: lista `{hot:int[], cold:int[], due:int[], cert:int[], last:int[]}`. Inny tryb: `INVALID_PARAMETERS`. Każde wywołanie tworzy generator; tryb `formatted` generuje nowe losowe zakłady, nie formatuje poprzedniego wyniku. |
+| `Analysis.ExpGen` | `options: ExpGenOptions` **wym.**; `mode: string = "formatted"` | `formatted`: tekst; `tickets` lub `generate`: `int[][]` zakładów. Każde wywołanie generuje nowe zakłady. Usunięty tryb `spec_nums` zastępuje `Analysis.SpecNumbers`. |
+| `Analysis.ShortSystem` | `n`, `k`, `q`: int **wym.**; `nums: int[]/null = null`; `docId: string/null = null` | Zwraca `{system, text, numbersValid, validationMessage, docId}` na podstawie bazy La Jolla. Szczegóły poniżej. |
+| `Analysis.SpecNumbers` | `draws`, `totalNumbers`, `drawnPerDraw`, `offset`, `count`, `percentile` **wym.**; `dueEnabled`, `lastEnabled`, `specDueEnabled`: bool = true | Wynik `{offset, count, histogram, hits, gaps, categories}`; kategorie `{hot, cold, due, specDue, last}` są rozłączne. `gaps[n]` odpowiada liczbie `n`, indeks 0 jest nieużywany. `percentile` to procent gorących 0..100. |
+| `Analysis.Gaps` | `draws`, `totalNumbers`, `drawnPerDraw`, `offset`, `count` **wym.** | Macierz `[indeks losowania][numer liczby - 1]`, o długości całej tablicy wejściowej. Wiersze poza analizowanym zakresem są `null`; przerwy nie wychodzą poza jego starszą granicę. Dla pełnej macierzy podaj `offset=0`, `count=len(draws)`. |
 | `Analysis.Spaces` | `draws: list<int[]>` **wym.**; `poolSize: int = 49` | Obiekt `{ "liczba": int[] }`. Dla każdej liczby wartości są w kolejności wejścia, indeks 0 = najnowsze. Trafienie = 0, kolejne brakujące losowania zwiększają wartość; na najstarszej granicy brak wystąpienia inicjowany jest jako 1. Liczby poza pulą są pomijane. |
 | `Analysis.Indicators` | `draws: list<int[]>` **wym.**; `number: int` **wym.**; `poolSize: int = 49`; `rsiPeriod: int = 14`; `smaFast: int = 5`; `smaSlow: int = 20` | Lista obiektów `{number, draw_idx, space, rsi, macd, macd_signal, macd_hist, sma_fast, sma_slow, slope}`. Wiersze od najstarszego do najnowszego, ale `draw_idx` indeksuje wejście od najnowszego. MACD używa okresów 12/26/9, slope 14; początkowe niezainicjalizowane wartości są zerami. `number` powinno należeć do 1..poolSize. |
+
+##### `Analysis.ShortSystem`
+
+Wybierz katalog bazy w oknie La Jolla lub Inspektorze opcji. Wymagane są pliki `covers.json` i `coverdata.json`; pierwsze wywołanie może przebudować indeks. Parametry muszą spełniać `n >= k >= q >= 1` i `n >= 2`. `system` to tablica wierszy, `text` — sformatowany tekst, a `numbersValid` informuje, czy podstawiono liczby. `nums` musi zawierać dokładnie `n` różnych dodatnich liczb; są sortowane przed podstawieniem. Bez `nums` albo przy niepoprawnej liście wynik zawiera oryginalne indeksy z bazy i niepusty `validationMessage`. Brak systemu lub niepoprawne parametry są błędem AppApi; równoległa operacja zwraca `LAYOLLA_BUSY`.
+
+Opcjonalne `docId` wskazuje istniejący dokument (`Documents.List`); wynik jest do niego **dopisany**, także wtedy, gdy walidacja liczb się nie powiodła i zwracane są oryginalne indeksy. Bez `docId` nic nie jest zapisywane. Dokument trzeba zapisać ręcznie. Jeśli wynik ma nie trafić do edytora przy błędzie walidacji, najpierw wywołaj metodę bez `docId` i sprawdź `numbersValid`.
+
+```python
+wynik = appapi.call("Analysis.ShortSystem", n=4, k=2, q=1, nums=[11, 22, 33, 44])
+if wynik["numbersValid"]:
+    appapi.call("Editor.AppendText", text=wynik["text"], target=documentId)
+else:
+    print(wynik["validationMessage"], wynik["system"])
+# Bezwarunkowe dopisanie: appapi.call("Analysis.ShortSystem", n=4, k=2, q=1, nums=[11, 22, 33, 44], docId=documentId)
+```
+
+```php
+$wynik = $appapi->call('Analysis.ShortSystem', [
+    'n' => 4, 'k' => 2, 'q' => 1, 'nums' => [11, 22, 33, 44], 'docId' => $documentId
+]);
+if (!$wynik['numbersValid']) echo $wynik['validationMessage'];
+```
 
 ##### `AmsOptions` i `AmsResult`
 
@@ -203,32 +245,71 @@ Nagłówki, stopki i separatory nie mogą być null. Raport ma `{text: string, h
 
 Argument `options` jest wymaganym obiektem; każde z poniższych pól ma wartość domyślną. Właściwości mają nazwy JSON pokazane w tabeli.
 
-| Pole | Typ; domyślnie | Rola w implementacji |
+| Pole | Typ; domyślnie | Znaczenie |
 |---|---|---|
-| `numLWZ` | int; 6 | Liczba liczb w generowanym zakładzie. |
-| `numDRW` | int; 20 | W `spec_nums`: licznik do wyliczenia oczekiwanego okresu `numALL / numDRW`. |
+| `numLWZ` | int; 6 | Liczba liczb w zakładzie, nie rozmiar puli. |
 | `numALL` | int; 49 | Rozmiar pełnej puli. |
-| `paramFromAllSET` | bool; true | Użyj całej puli; przy false można użyć `stringSet`. |
-| `paramEXP` | double; 1.0 | Wykładnik wag histogramu. |
-| `paramOffset` | int; 0 | Początek okna histogramu w `draws`. |
-| `paramBack` | int; 50 | Liczba losowań w oknie histogramu. |
-| `paramTickets` | int; 20 | Żądana liczba zakładów. |
-| `paramHotPercent` | int; 50 | Percentyl histogramu używany do progu. |
-| `paramHotTickets` | int; 0 | Ile pozycji pojedynczego zakładu próbuje preferować rozkład gorący; mimo nazwy nie jest to liczba zakładów. |
-| `paramForceHot` | bool; true | Sprawdza przynależność do gorących/zimnych podczas generowania. |
-| `onceProbes` | int; 500 | Limit prób doboru liczb pojedynczego zakładu. |
-| `mainProbes` | int; 50 | Limit kolejnych nieudanych prób zakładów; reset po sukcesie. |
-| `draws` | int[][]; `[]` | Historia losowań. |
-| `stringSet` | string; `""` | Tekst zbioru wejściowego, gdy `paramFromAllSET=false`; używany jest pierwszy sparsowany wiersz. |
-| `paramSNOffset` | int; 0 | Pole istnieje, ale obecna `ComputeSpecialCategories` nie wykorzystuje go w obliczeniach. |
-| `paramSNBack` | int; 10 | Rozmiar okna kategorii specjalnych. |
-| `paramSNLast` | bool; true | Wydziela liczby ostatnie. |
-| `paramSNDue` | bool; true | Wydziela liczby oczekiwane z zimnych. |
-| `paramSNCert` | bool; true | Wydziela liczby pewne z gorących. |
-| `paramSNForceHot` | bool; true | Używa `>` zamiast `>=` przy podziale na gorące/zimne. |
-| `paramSNDivHotCold` | int; 50 | Percentyl podziału kategorii. |
+| `type` | string; `"wykladnicza"` | `pseudolosowa`, `chybiltrafil49`, `rowno`, `wszystkie49`, `liniowa`, `liniowa49`, `wykladnicza`, `wykladnicza49`, `wykl_przemienna`, `wykl_przemienna49`, `wykl_podzial`, `wykl_podzial49`. Sufiks `49` oznacza pełną pulę gry, niezależnie od jej rozmiaru. |
+| `selectedNumbers` | int[]; null | Wybrana paczka liczb dla typów bez sufiksu `49`. |
+| `paramFromAllSET`, `stringSet` | bool; true, string; `""` | Jeśli nie podano `selectedNumbers`, false wybiera paczkę z tekstu `stringSet`; true — całą pulę. |
+| `paramEXP` | double; 1 | Waga `(hits+1)^paramEXP`: ujemny preferuje zimne, dodatni gorące, zero daje równe wagi. `liniowa` dopuszcza -1, 0 lub 1. |
+| `paramOffset`, `paramBack` | int; 0, int; 50 | Indeks początku oraz liczba losowań w `draws` dla histogramu. Zakres musi mieścić się w przekazanej historii. |
+| `paramTickets` | int; 20 | Liczba unikalnych zakładów. |
+| `splitPercent` | double; 50 | Udział gorących w `wykl_przemienna` to procent liczb na zakład; w `wykl_podzial` — procent zakładów. Podział puli według rankingu częstości następuje w połowie; w grupie gorącej używa się wykładnika `paramEXP`, w zimnej `-paramEXP`. |
+| `onceProbes`, `mainProbes` | int; 500, int; 50 | Iloczyn to limit kolejnych nieudanych prób wyznaczenia następnego unikalnego zakładu. |
+| `draws` | int[][]; `[]` | Historia od najnowszego; wymagana w zakresie używanym przez tryby ważone. |
+| `seed` | int/null; null | Opcjonalne ziarno dla powtarzalnego wyniku. |
 
-Generator może zwrócić mniej zakładów niż `paramTickets`, jeśli wyczerpie próby. Opcje nie mają pełnej walidacji na poziomie AppApi; dobieraj dodatnią pulę i rozmiar zakładu, poprawne zakresy i spójne dane. `spec_nums` zwraca listę kategorii dla kolejnych okien, ale wynik nie zawiera jawnego ID ani indeksu losowania — nie zakładaj ich bez dodatkowego wyliczenia.
+Pola legacy `numDRW`, `paramHotPercent`, `paramHotTickets`, `paramForceHot` oraz `paramSN...` nie sterują generowaniem zakładów. KLS wywołuj przez `Analysis.SpecNumbers`. Żądanie niemożliwe lub wyczerpanie limitu prób zgłasza błąd zamiast zwracać niepełny wynik. Zakłady są sortowane rosnąco; format tekstowy używa szerokości 2 i pojedynczej spacji jako separatora. Filtrowanie w locie nie jest jeszcze zaimplementowane.
+
+Przykład (Python):
+
+```python
+rekordy = appapi.call("Analysis.GetSlice", offset=0, back=100)
+draws = [r["numbers"] for r in rekordy]
+gra = appapi.call("Game.GetActive")
+pula, rozmiar = gra["Nbrs_Pool_1"], gra["Nbrs_Drawn_1"]
+kls = appapi.call("Analysis.SpecNumbers", draws=draws, totalNumbers=pula,
+                  drawnPerDraw=rozmiar, offset=0, count=len(draws), percentile=50)
+zaklady = appapi.call("Analysis.ExpGen", mode="tickets", options={
+    "numALL": pula, "numLWZ": rozmiar, "paramBack": len(draws), "draws": draws,
+    "paramEXP": -1, "paramTickets": 10})
+```
+
+W PHP parametry przekazuje się w tablicy asocjacyjnej: `$appapi->call("Analysis.Gaps", ["draws" => $draws, "totalNumbers" => $pool, "drawnPerDraw" => $size, "offset" => 0, "count" => count($draws)]);`.
+
+### 2.8 Systems — 11 metod
+
+Moduł `Systems` liczy i generuje systemy (pełny, strefowy, składany), zamienia kombinacje na numery (`Rank`) i z powrotem (`Unrank`), przepuszcza zakłady przez aktywne reguły `FilterMHD` oraz liczy histogram rozkładu `Rank` losowań. Te same obliczenia napędzają okna **Baza danych → Histogram Rank…** i **Baza danych → Kalkulator systemów…**.
+
+Zasady wspólne: liczby `BigInteger` (liczności systemów) są zwracane jako `string`, aby nie tracić precyzji; `order` przyjmuje `"lex"` (leksykalny) albo `"colex"` (koleksykalny), a numery `Rank` liczone są od `0`. `Rank`/`Unrank` wymagają `n <= 100`, `k <= 20` i `C(n,k)` mieszczącego się w `long` (np. `C(100,20)` daje błąd). Strefa to obiekt `{pool: int[], pickCount: int}`. Błędne dane: `INVALID_PARAMETERS`.
+
+| Komenda | Parametry | Wynik i działanie |
+|---|---|---|
+| `Systems.FullSystemCount` | `n: int` **wym.**; `k: int` **wym.** | `string`: `C(n,k)`. Wymagane `1 <= k <= n`. |
+| `Systems.ZoneSystemCount` | `zones: Zone[]` **wym.** | `string`: iloczyn `C(len(pool_i), pickCount_i)`. `pickCount = 0` daje czynnik 1; pusta lista daje `"0"`. |
+| `Systems.CompoundSystemBreakdown` | `poolSize: int` **wym.**; `playSizes: int[]` **wym.** | `{"k": "liczba zakładów"}` dla Keno / Multi Multi. Duplikaty są usuwane, `k > poolSize` daje `"0"`. |
+| `Systems.ExactHitsInFullSystem` | `poolSize: int`, `ticketSize: int`, `hitsInPool: int`, `hitTarget: int` **wym.** | `string`: liczba zakładów systemu pełnego z dokładnie `hitTarget` trafieniami, gdy w puli jest `hitsInPool` trafionych liczb (rozkład hipergeometryczny). |
+| `Systems.GenerateFull` | `pool: int[]` **wym.**; `k: int` **wym.**; `maxResults: int = 100000` | `{tickets: int[][], total: string, truncated: bool}`. Zakłady posortowane rosnąco; wynik obcięty do `maxResults` (`truncated=true`). |
+| `Systems.GenerateZones` | `zones: Zone[]` **wym.**; `maxResults: int = 100000` | `{tickets, total, truncated}`. Iloczyn kartezjański stref; zakład to złączone liczby wszystkich stref. |
+| `Systems.Substitute` | `template: int[][]` **wym.**; `userNumbers: int[]` **wym.**; `oneBasedTemplate: bool = true`; `maxResults: int = 100000` | `{tickets, total, truncated}`. Podstawia liczby użytkownika w miejsce indeksów szablonu (np. z La Jolla); indeks spoza `userNumbers` to błąd. |
+| `Systems.Rank` | `ticket: int[]` **wym.**; `n: int` **wym.**; `order: string = "lex"`; `oneBased: bool = true` | `int`: numer kombinacji od `0`. Liczby są sortowane; duplikaty i liczby spoza `1..n` to błąd. |
+| `Systems.Unrank` | `rank: int` **wym.**; `n: int` **wym.**; `k: int` **wym.**; `order: string = "lex"`; `oneBased: bool = true` | `int[]`: kombinacja rosnąco. `rank` poza `0..C(n,k)-1` to błąd. |
+| `Systems.MhdFilter` | `tickets: int[][]` **wym.**; `gameId: int/null = null` | `{accepted: int[][], rejected: int, rejectedByRule: [{name, count}]}`. Stosuje aktywne reguły tabeli `FilterMHD` (`dokładnie`, `nie więcej`, `nie mniej`; liczby 1..127). Bez `gameId` używa aktywnej gry; gdy jej brak: `NO_ACTIVE_GAME`. |
+| `Systems.RankHistogram` | `draws: int[][]` **wym.**; `n: int` **wym.**; `k: int` **wym.**; `order: string = "lex"`; `bucketCount: int = 20` | `{bins: [{rankFrom, rankTo, count, expected}], expectedPerBucket, meanNormalizedRank, chiSquare, degreesOfFreedom, pValue, verdict, drawCount, skippedDraws}`. `rankFrom`/`rankTo` to `string`; `pValue` wg przybliżenia Wilsona–Hilferty'ego; losowania o złej długości lub spoza puli są pomijane (`skippedDraws`). |
+
+```python
+print(appapi.call("Systems.FullSystemCount", n=49, k=6))                         # "13983816"
+rank = appapi.call("Systems.Rank", ticket=[1, 2, 5], n=5, order="colex")         # 4
+print(appapi.call("Systems.Unrank", rank=rank, n=5, k=3, order="colex"))         # [1, 2, 5]
+wynik = appapi.call("Systems.GenerateFull", pool=[1, 2, 3, 4, 5], k=3, maxResults=4)
+print(wynik["total"], wynik["truncated"], wynik["tickets"])                      # "10" True [[1,2,3], ...]
+```
+
+```php
+$ile = $appapi->call('Systems.FullSystemCount', ['n' => 49, 'k' => 6]);
+$rank = $appapi->call('Systems.Rank', ['ticket' => [1, 2, 5], 'n' => 5, 'order' => 'colex']);
+```
 
 ## 3. Praktyczne przykłady
 
@@ -345,6 +426,7 @@ Sql.Query(sql,parameters=None,maxRows=1000) -> {columns,rows,rowCount,truncated}
 Documents.List() -> [{id,title,role,filepath,isDirty}]; Documents.Create(title="Nowy dokument",text="",target=None) -> DTO z id; target to opcjonalnie "master" lub "slave". Editor.GetText(target="source"), Editor.SetText(text,target="source"), Editor.AppendLine(text="",target="source"). Użyj id nowego dokumentu dla wyników; source to dokument skryptu, output nie musi być slave. Linie liczone od 0.
 UI.Prompt(message,title="Wprowadź dane",defaultValue=""), UI.Confirm(message,title="Potwierdzenie"), UI.Select(message,options,title="Wybierz opcję",defaultValue=""), UI.SelectDocument(message="Wybierz dokument:",title="Wybór dokumentu").
 UI.ShowTable(data,title="Tabela danych",format="objects",stateKey="default") otwiera okno niemodalne; wybór dopisywany jest do select.txt, a nie zwracany skryptowi.
+Systems.FullSystemCount(n,k) -> "string"; Systems.ZoneSystemCount(zones) -> "string" (zones=[{pool,pickCount}]); Systems.CompoundSystemBreakdown(poolSize,playSizes) -> {"k":"liczba"}; Systems.ExactHitsInFullSystem(poolSize,ticketSize,hitsInPool,hitTarget) -> "string". Systems.GenerateFull(pool,k,maxResults=100000), Systems.GenerateZones(zones,maxResults=100000), Systems.Substitute(template,userNumbers,oneBasedTemplate=True,maxResults=100000) -> {tickets,total,truncated}. Systems.Rank(ticket,n,order="lex",oneBased=True) -> int od 0; Systems.Unrank(rank,n,k,order="lex",oneBased=True) -> int[]; order to "lex" albo "colex"; n<=100, k<=20. Systems.MhdFilter(tickets,gameId=None) -> {accepted,rejected,rejectedByRule}; Systems.RankHistogram(draws,n,k,order="lex",bucketCount=20) -> {bins,expectedPerBucket,meanNormalizedRank,chiSquare,degreesOfFreedom,pValue,verdict,drawCount,skippedDraws}. Liczności zwracane jako string.
 Aktualny katalog: System.Help(format="text"/"md"/"snippet"). Dobierz pulę do gry; sprawdź dostępność danych, nie zakładaj stałego ID dokumentu.
 ```
 

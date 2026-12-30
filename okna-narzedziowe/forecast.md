@@ -52,7 +52,7 @@ Mapowanie pól na parametry analizy (`ForecastReportRequest.Parse`): `LevelStart
 
 ## Komunikacja HTML/JavaScript ↔ LottoCAD2
 
-Mechanizm wiadomości: patrz [README.md](README.md). Pliki źródłowe: `Forms\ForecastWindow.cs`, `Forms\ForecastReportRequest.cs`, `Forms\MainForm.cs` (`GenerateForecastReport`, `Load/SaveForecastState`), HTML: `AppData\html\forecast\index.html` (kopiowany do `%APPDATA%\LottoCAD2\html\forecast\`; strona jest serwowana spod `https://app.local/forecast/index.html`).
+Mechanizm wiadomości: patrz [README.md](README.md). Pliki źródłowe: `Forms\ForecastWindow.cs`, `Forms\ForecastReportRequest.cs`, `Forms\MainForm.cs` (`GenerateForecastReport`, `Load/SaveForecastState`), HTML: `WebAssets\html\forecast\index.html` (kopiowany do `%APPDATA%\LottoCAD2\html\forecast\`; strona jest serwowana spod `https://app.local/forecast/index.html`).
 
 | Kierunek | `action` | `payload` | Odpowiedź |
 |---|---|---|---|
@@ -106,4 +106,4 @@ sendBridgeMessage("form_ready", { schemaVersion: 1 });
 - Strona nie jest osadzona w programie: jeśli brak pliku `%APPDATA%\LottoCAD2\html\forecast\index.html`, okno pokazuje błąd „Nie znaleziono formularza prognoz” i zamyka się.
 - Etykieta listy `outputTarget` brzmi „Wynik w edytorze Slave”, mimo że dostępne są także cele Master.
 - Dokładny format treści raportu (`PredictPackReport`) nie jest opisywany – to logika analizy poza oknem.
-- W `AppData\html\forecast` leży też `index1.html` (nieużywany przez kod okna); tytuł strony to „Prognozy - Mockup”.
+- W `WebAssets\html\forecast` leży też `index1.html` (nieużywany przez kod okna); tytuł strony to „Prognozy - Mockup”.

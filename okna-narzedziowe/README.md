@@ -16,6 +16,9 @@ Część okien LottoCAD2 to formularze WinForms, w których wnętrze jest stron�
 | Spectrum liczb | [spectrum.md](spectrum.md) | analiza G/Z liczb puli |
 | Statystyka Stock | [num-stock-stat.md](num-stock-stat.md) | wskaźniki giełdowe dla liczb |
 | Baza pokryć La Jolla | [layolla.md](layolla.md) | wyszukiwanie pokryć C(n,k,q) |
+| Generator pokryć | [cover-generator.md](cover-generator.md) | własne systemy skrócone i sprawdzanie gwarancji |
+| Kalkulator systemów | [system-calculator.md](system-calculator.md) | liczba zakładów, koszt, rozpisanie systemu, zakres Rank |
+| Histogram Rank | [rank-histogram.md](rank-histogram.md) | rozkład numerów kombinacji w historii losowań |
 | Wyszukiwanie i zamiana | [search.md](search.md) | Znajdź/Zamień i RegEx w edytorze |
 | Eksplorator plików | [explorer.md](explorer.md) | panel katalogów i plików |
 | LottoTetris | [lotto-tetris.md](lotto-tetris.md) | gra generująca zakłady |
@@ -25,6 +28,11 @@ Część okien LottoCAD2 to formularze WinForms, w których wnętrze jest stron�
 | Asystent AI | [llm-assistant.md](llm-assistant.md) | generowanie i poprawianie skryptów |
 | Bet Poligon | [bet-poligon.md](bet-poligon.md) | wirtualna kolektura i rozliczanie kuponów |
 | Kalkulator Gry Progresywnej | [progression-calc.md](progression-calc.md) | mnożniki stawki w progresji |
+
+## Wspólne cechy okien
+
+- **Położenie, rozmiar i powiększenie** (Ctrl + kółko myszy, 50–250%) są zapamiętywane osobno dla każdej gry. Gdy zapisane miejsce leży poza ekranem, np. po odłączeniu drugiego monitora, okno otwiera się w domyślnym położeniu.
+- **Język**: okna są dostępne po polsku i po angielsku. Zmienisz go w **Widok → Opcje programu... → Język interfejsu**; działa po ponownym uruchomieniu programu. Liczby, daty i dane w skryptach nie zmieniają formatu, a stany liczb w danych pozostają oznaczone G/Z.
 
 ## Jak działa komunikacja HTML/JavaScript ↔ LottoCAD2
 
@@ -78,5 +86,5 @@ Nazwy akcji różnią się między oknami – szczegóły są na stronach poszcz
 
 ## Uwagi
 
-- Strony HTML są wczytywane z `%APPDATA%\LottoCAD2\html`; część okien kopiuje je z zasobów programu, część wymaga, by plik już tam był (opisano przy konkretnych oknach).
+- Strony HTML są wczytywane z `%APPDATA%\LottoCAD2\html`. Instalator kopiuje je tam i aktualizuje razem z programem. Źródła są w repozytorium programu w `WebAssets\html`; zmiany robione bezpośrednio w `%APPDATA%` zostaną nadpisane.
 - Opisy powstały na podstawie kodu LottoCAD2; informacje, których nie dało się potwierdzić, są zebrane w sekcjach „Uwagi” poszczególnych stron.

@@ -27,7 +27,7 @@ Po lewej płótno (`#ticketCanvas`), po prawej panel „inspektora” z sekcjami
 
 **🗂️ Lista Paneli i Wyrównanie** – przyciski: Do lewej, Do góry, Szerokość, Wysokość, Roz. Poz., Roz. Pion. (wzorzec: panel o najmniejszym tagu; wymagane zaznaczenie co najmniej 2 paneli – Drag lub SHIFT), lista obiektów z możliwością blokowania panelu (kłódka 🔒/🔓; zablokowany panel wymaga odblokowania przed edycją), przyciskiem klonowania 📑 (kopia przesunięta o 30 mm w prawo i w dół z unikalnym tagiem `_kopia`; źródło pozostaje zablokowane) i linkiem blokady wszystkich obiektów w nagłówku listy. Zaznaczenie zakresu z Shift pomija panele zablokowane. Tytuł okna pokazuje „powiększenie okna: NNN%”. (Zachowanie według podsumowań z 2026-12-18…20 oraz historii commitów.)
 
-Naniesienie zakładów (`drawBetsOnPanels` w `AppData\html\appapi.js`): dla kolejnych zakładów używane są kolejne panele typu „Panel typowań”; każda liczba (nie większa niż „Ilość pól” panelu) jest rysowana jako czarny prostokąt (marker) w obliczonej komórce, z użyciem wymiarów i skali markera oraz skali mm/px.
+Naniesienie zakładów (`drawBetsOnPanels` w `WebAssets\html\appapi.js`): dla kolejnych zakładów używane są kolejne panele typu „Panel typowań”; każda liczba (nie większa niż „Ilość pól” panelu) jest rysowana jako czarny prostokąt (marker) w obliczonej komórce, z użyciem wymiarów i skali markera oraz skali mm/px.
 
 ## Komunikacja HTML/JavaScript ↔ LottoCAD2
 
@@ -43,7 +43,7 @@ Ogólny mechanizm opisuje [README.md](README.md). Strona korzysta z `../webview-
 
 Dowolna inna akcja → błąd „Nieznana akcja: …”. Po `Editor.SaveCouponLayout` okno zgłasza zdarzenie `LayoutSaved(gameId)`; program odświeża wtedy panel Drukowanie (`PrintConfigDockContent.Reload()`).
 
-Przykład – zapis układu (JS → C#, `AppData\html\BetSlip\index.html`):
+Przykład – zapis układu (JS → C#, `WebAssets\html\BetSlip\index.html`):
 
 ```js
 const payloadData = { name: tplName, layout: buildProjectJson() };
@@ -58,7 +58,7 @@ Przykład – przekazanie zakładów (C# → JS, `BetSlipForm.SendBetsToHtml`):
 { "action": "Editor.RenderBets", "payload": { "bets": [ [3, 11, 19, 25, 37, 44], [1, 8, 15, 22, 30, 41] ] } }
 ```
 
-Pliki źródłowe: `Forms\BetSlipForm.cs`, `AppData\html\BetSlip\index.html` (identyczna kopia: `Api\WebViewPages\BetSlip.html`), `AppData\html\appapi.js`.
+Pliki źródłowe: `Forms\BetSlipForm.cs`, `WebAssets\html\BetSlip\index.html` (identyczna kopia: `Api\WebViewPages\BetSlip.html`), `WebAssets\html\appapi.js`.
 
 ## Zrzuty ekranu
 
@@ -76,11 +76,11 @@ Powiększony fragment z markerem pola „1”:
 
 > 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: aktualny inspektor z sekcją „Projekt (plik / baza gry)”, listą obiektów z przyciskiem klonowania 📑 i uchwytem zmiany szerokości inspektora (bez sekcji drukowania).
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: całe okno „Projektant Kuponów (BetSlip)” z wczytanym skanem kuponu na płótnie, kilkoma panelami typowań i prawym panelem inspektora (sekcje Drukowanie, Baza, Kupon, Zaznaczony Panel, Lista Paneli).
+![Projektant kuponów: osiem pól zaznaczonych na skanie blankietu i lista elementów](../website/assets/images/projektant-kuponow.webp)
 
 > 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: zaznaczony panel typowań z widoczną sekcją „Zaznaczony Panel” (Typ, geometria, Ilość pól/Wierszy/Kolumn, Kierunek, Maska CellMap).
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: kupon z naniesionymi zakładami (czarne markery w polach) po użyciu „Testuj kupon (z aktywnego edytora)”.
+![Kupon z naniesionymi zakładami po użyciu „Testuj kupon”](../website/assets/images/kupon-z-zakladami.webp)
 
 > 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: menu **Plik → Drukowanie** z pozycjami „Projektant kuponów...” i „Testuj kupon (z aktywnego edytora)”.
 

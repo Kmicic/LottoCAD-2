@@ -109,7 +109,7 @@ section { padding: clamp(3rem, 6vw, 5.5rem) 0; }
 .feature + .feature { margin-top: clamp(3rem, 6vw, 5rem); }
 .feature.flip > :first-child { order: 2; }
 .feature.flip { grid-template-columns: 7fr 5fr; }
-.feature h3.more { margin-top: 2.2rem; }
+h3.more { margin-top: 2.2rem; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 2.5rem; align-items: start; }
 .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 2rem; align-items: start; }
 .pair h3, .trio h3 { margin-top: 1.4rem; }
@@ -133,6 +133,7 @@ section { padding: clamp(3rem, 6vw, 5.5rem) 0; }
 .prompt h3 { font-size: 1.12rem; }
 .prompt .btn { padding: .4rem .9rem; font-size: .95rem; }
 .prompt pre { margin: 0; padding: 1.1rem 1.2rem; white-space: pre-wrap; overflow-wrap: anywhere; font: .95rem/1.65 var(--mono); color: #d5dfec; }
+.prompt-note { margin: 0; max-width: none; padding: .9rem 1.2rem; border-top: 1px solid var(--line); color: var(--muted); }
 blockquote { margin: 1.4rem 0 0; padding: 1.1rem 1.3rem; background: var(--surface-2); border-radius: 6px; font-size: 1.08rem; max-width: 60ch; }
 code { font-family: var(--mono); font-size: .93em; color: #ffd166; }
 

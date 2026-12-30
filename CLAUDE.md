@@ -1,13 +1,11 @@
 # LottoCAD2: zasady pracy w repozytorium
 
-Repozytorium zawiera dokumentację programu LottoCAD2 oraz jego stronę promocyjną (`website/`, docelowo https://lottocad.pl). Dokumentację co tydzień aktualizuje osobny agent.
+Repozytorium zawiera dokumentację programu LottoCAD2 oraz jego stronę promocyjną (`website/`, docelowo https://lottocad.pl). Dokumentację aktualizuj w miarę pojawiania się podsumowań w projekcie repozytorium katalogu prokektu C:\Users\wojte\source\repos\LottoCAD2\docs\Codex
 
 ## Zakres zmian
-
-- Pracuj wyłącznie w `website/`.
-- Tylko do odczytu, bez edycji, przenoszenia i usuwania:
-  - dokumentacja `.md` poza `website/` (m.in. `README.md`, `okna-narzedziowe/`, `wiedza/`),
-  - `website/assets/screens/`: linkuje do niego dokumentacja.
+- Pracuj przy rozwoju dokumentacji
+- Pracuj przy rozwoju strony internetowej w `website/`.
+- Tylko do odczytu, bez edycji, przenoszenia i usuwania: `website/assets/screens/` (linkuje do niego dokumentacja).
 - Zrzuty na stronę to wykadrowane kopie w `website/assets/images/`, bez ścieżek z nazwą użytkownika, pulpitu i logotypów gier.
 
 ## Źródło wiedzy o programie
@@ -21,7 +19,7 @@ Fakty o programie bierz z katalogu projektu `%USERPROFILE%\source\repos\LottoCAD
 - Nie przenoś na stronę kodu źródłowego, lokalnych ścieżek ani nazw klas.
 
 ## Technologia
-
+- W dokumentacji format *.md
 - Czysty HTML5, CSS3 i vanilla JS. Bez frameworków, kroku budowania i zasobów z zewnętrznych serwerów.
 - Hosting działa na Linuksie: nazwy plików małymi literami, bez polskich znaków i spacji (używaj myślników).
 - Linki wewnętrzne są względne i nie wychodzą poza `website/`. Strona ma działać także po otwarciu z dysku. Pełny adres domeny tylko w `canonical` i Open Graph.

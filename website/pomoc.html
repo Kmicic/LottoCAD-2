@@ -62,11 +62,13 @@
 <h2>Pierwsze kroki</h2>
 <ol>
 <li><strong>Wybierz grę.</strong> Plik → Menedżer gier → Wybierz grę. Zostaw zaznaczone tylko te gry, których używasz.</li>
+<li><strong>Pobierz losowania.</strong> Plik → Menedżer gier → Uaktualnij losowania. Możesz też wkleić je do edytora i wybrać Baza danych → Importuj losowania z aktywnego edytora.</li>
 <li><strong>Ustaw zakres.</strong> Na dolnym pasku „Zakres losowań” to liczba losowań wstecz, a „Offset losowań” mówi, ile najnowszych pominąć.</li>
 <li><strong>Zrób pierwszą analizę.</strong> Raporty → Tablica odstępów. Kliknij numery liczb, które Cię interesują, i wybierz „Wyślij zaznaczone”.</li>
 <li><strong>Wygeneruj zakłady.</strong> Plik → Generatory → Generator kombinacji. Wpisz liczby do paczki, ustaw wielkość zakładu i naciśnij GO!</li>
 <li><strong>Odfiltruj.</strong> Kliknij dokument z zakładami, otwórz Filtry → Filtr Gaussa i wybierz „Wczytaj z edytora”.</li>
 </ol>
+<p class="note">Okna pamiętają swoje miejsce, rozmiar i powiększenie, osobno dla każdej gry. Tekst powiększysz, kręcąc kółkiem myszy z wciśniętym klawiszem Ctrl.</p>
 <h3>Co gdzie jest w oknie programu</h3>
 <p>Na górze wpisujesz losowanie i uruchamiasz skrypty. Lewy panel to Master, prawy to Slave, a na dole działa konsola skryptów. Kliknij obraz, aby go powiększyć.</p>
 <figure class="shot">
@@ -85,6 +87,8 @@
 <dt>Paczka</dt><dd>Wybrany przez Ciebie zbiór liczb, z którego generator układa zakłady.</dd>
 <dt>AMS</dt><dd>Analiza Mocno Słabych: raport pokazujący, jak wytypowane liczby zachowywały się w kolejnych grupach losowań.</dd>
 <dt>System skrócony (pokrycie)</dt><dd>Zestaw zakładów mniejszy od pełnego systemu, który przy spełnionym warunku nadal gwarantuje określone trafienie.</dd>
+<dt>Tabela gwarancji</dt><dd>Zestawienie, ile zakładów systemu trafi, gdy wylosowana zostanie określona liczba Twoich liczb.</dd>
+<dt>Rank</dt><dd>Numer kombinacji na uporządkowanej liście wszystkich możliwych, liczony od zera. Mówi o położeniu na liście, a nie o szansie.</dd>
 <dt>AppApi</dt><dd>Zbiór poleceń, za pomocą których skrypty w Pythonie i PHP korzystają z danych i okien programu.</dd>
 </dl>
 </section>
@@ -119,6 +123,8 @@
 <details><summary>Czy muszę umieć programować?</summary><p>Nie. Analizy, filtry, generatory i druk obsługujesz w zwykłych oknach. Skrypty są dodatkiem dla osób, które chcą więcej, a pierwszy może przygotować asystent AI.</p></details>
 <details><summary>Czy przez program mogę zagrać?</summary><p>Nie. LottoCAD2 nie przyjmuje zakładów i nie łączy się z kolekturą. Bet Poligon działa wyłącznie wirtualnie, a prawdziwe kupony składasz samodzielnie w punkcie sprzedaży.</p></details>
 <details><summary>Python czy PHP?</summary><p>Na początek poleca się Python: ma bogaty zestaw bibliotek i to w nim pisze asystent AI. PHP to dobry wybór, jeśli znasz go z poprzedniej wersji programu.</p></details>
+<details><summary>Jak zmienić język programu?</summary><p>Wybierz Widok → Opcje programu → Język interfejsu, a potem uruchom program ponownie. Do wyboru jest polski i angielski.</p></details>
+<details><summary>Szukanie systemu trwa bardzo długo. Czy coś się zawiesiło?</summary><p>Raczej nie. Generator pokryć przy większej liczbie liczb może pracować nawet kilka godzin. Kliknij napis „Obliczam...”, aby zobaczyć postęp. Przycisk Stop kończy pracę i zachowuje najlepszy znaleziony system.</p></details>
 <details><summary>Czy asystent AI wymaga internetu?</summary><p>Nie zawsze. Model uruchomiony lokalnie przez Ollamę działa na Twoim komputerze. Zewnętrzny dostawca wymaga połączenia i własnego klucza.</p></details>
 <details><summary>Kiedy będzie można pobrać program?</summary><p>Wkrótce. Daty jeszcze nie podajemy. <a href="kontakt.html?temat=premiera#formularz">Zostaw nam wiadomość</a>, a damy Ci znać.</p></details>
 </section>

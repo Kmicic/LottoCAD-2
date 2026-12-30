@@ -34,7 +34,7 @@ Okno ma minimalny rozmiar 640 × 450, domyślnie 1100 × 720; zapamiętuje poło
 
 ## Komunikacja HTML/JavaScript ↔ LottoCAD2
 
-Mechanizm wiadomości: patrz [README.md](README.md). Pliki: `Forms\GapsTableWindow.cs`, `AppApi\Modules\UiApi.cs`, HTML `AppData\html\gapsmatrix\index.html` (spod `https://app.local/gapsmatrix/index.html`, wymaga też `html\webview-bridge.js`).
+Mechanizm wiadomości: patrz [README.md](README.md). Pliki: `Forms\GapsTableWindow.cs`, `AppApi\Modules\UiApi.cs`, HTML `WebAssets\html\gapsmatrix\index.html` (spod `https://app.local/gapsmatrix/index.html`, wymaga też `html\webview-bridge.js`).
 
 | Kierunek | `action` | `payload` | Odpowiedź |
 |---|---|---|---|

@@ -54,14 +54,14 @@ Przykład – ładowanie listy gier (C# → JS, `GameSelectorWindow.OnNavigation
 }
 ```
 
-Przykład – aktywacja gry (JS → C#, `AppData\html\select_page\game-manager.js`):
+Przykład – aktywacja gry (JS → C#, `WebAssets\html\select_page\game-manager.js`):
 
 ```js
 await sendMessageToHost('setGameEnabled', { id: game.Id, enabled: next });
 await sendMessageToHost('selectGame', { id: game.Id });
 ```
 
-Pliki źródłowe: `Forms\GameSelectorWindow.cs`, `AppData\html\select_page\index.html` (siatka, `onTileClick`) oraz `AppData\html\select_page\game-manager.js` (nadpisuje `renderGames`; dodaje pole „Aktywna” i przycisk „Aktywuj”), `AppData\html\webview-bridge.js`.
+Pliki źródłowe: `Forms\GameSelectorWindow.cs`, `WebAssets\html\select_page\index.html` (siatka, `onTileClick`) oraz `WebAssets\html\select_page\game-manager.js` (nadpisuje `renderGames`; dodaje pole „Aktywna” i przycisk „Aktywuj”), `WebAssets\html\webview-bridge.js`.
 
 ## Zrzuty ekranu
 

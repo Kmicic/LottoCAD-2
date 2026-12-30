@@ -8,11 +8,13 @@ Okno wyszukuje w lokalnej bazie La Jolla system pokryciowy C(n, k, q), pokazuje 
 
 ## Jak otworzyć
 
-Z AppApi: `Analysis.ShortSystem(n, k, q, nums?, docId?)` (patrz [AppApi](../wiedza/AppApi.md)) – zwraca `{System, Text, NumbersValid, ValidationMessage, DocId}`; wymaga n ≥ k ≥ q ≥ 1, błędy: `LAYOLLA_BUSY`, `LAYOLLA_NOT_FOUND`, `DOCUMENT_READ_ONLY`.
+Z AppApi: `Analysis.ShortSystem(n, k, q, nums?, docId?)` (patrz [AppApi](../wiedza/AppApi.md)) – zwraca `{system, text, numbersValid, validationMessage, docId}`; wymaga n ≥ k ≥ q ≥ 1, błędy: `LAYOLLA_BUSY`, `LAYOLLA_NOT_FOUND`, `DOCUMENT_READ_ONLY`.
 
 Menu **Baza danych → Baza pokryć La Jolla...** (`MainForm.ShowLayollaWindow`). Okno jest niemodalne (`Show(this)`); ponowne wywołanie aktywuje już otwarte okno zamiast tworzyć drugie. Tytuł okna: „Baza pokryć La Jolla”.
 
-Strona `%APPDATA%\LottoCAD2\html\layolla\index.html` oraz wspólny mostek `%APPDATA%\LottoCAD2\html\webview-bridge.js` muszą już istnieć – okno ich nie instaluje (brak któregoś pliku kończy się komunikatem o błędzie i zamknięciem okna). Źródłem strony w repozytorium jest `Api\WebViewPages\layolla.html`.
+Strona `%APPDATA%\LottoCAD2\html\layolla\index.html` oraz wspólny mostek `%APPDATA%\LottoCAD2\html\webview-bridge.js` muszą już istnieć – okno ich nie instaluje (brak któregoś pliku kończy się komunikatem o błędzie i zamknięciem okna). Instalator kopiuje je razem z programem. Źródłem strony w repozytorium jest `WebAssets\html\layolla\index.html`.
+
+Instalator oferuje też opcjonalną, przyciętą bazę (pokrycia dla k = 2–10 i v ≤ 64, ok. 323 MB po instalacji) i od razu ją wskazuje. Pełną bazę można wskazać samodzielnie. Gdy w bazie nie ma potrzebnego systemu, można go policzyć w [Generatorze pokryć](cover-generator.md).
 
 ## Funkcje i opcje
 

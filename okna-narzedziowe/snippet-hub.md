@@ -43,7 +43,7 @@ Klawisz **Esc** zamyka okna modalne strony.
 
 ## Komunikacja HTML/JavaScript ↔ LottoCAD2
 
-Pliki: C# – `Forms\SnippetHubForm.cs` (`HandleMessageAsync`) i `Services\SnippetBridge.cs` (operacje na SQLite); HTML – `Api\WebViewPages\Snippet.html`. Strona jest ładowana z adresu `file:///…/html/Snippet/index.html` (zaufany URI to ten adres, nawigacja gdzie indziej jest blokowana).
+Pliki: C# – `Forms\SnippetHubForm.cs` (`HandleMessageAsync`) i `Services\SnippetBridge.cs` (operacje na SQLite); HTML – `WebAssets\html\Snippet\index.html`. Strona jest ładowana z adresu `https://app.local/Snippet/index.html` (zaufany URI to ten adres, nawigacja gdzie indziej jest blokowana).
 
 Wszystkie akcje mają kierunek JS → C#; strona nie obsługuje żądań C# → JS. Odpowiedź każdej akcji ma postać `{ "result": … }` (dla akcji odczytu `result` to **łańcuch JSON**, który strona parsuje przez `JSON.parse`; dla pozostałych – `null`). Błąd odczytu z bazy (`{"error": …}`) jest zamieniany na odpowiedź `ERROR`. Nieznana akcja → `ERROR` „Nieznana akcja: …".
 
@@ -95,5 +95,4 @@ Odpowiedź: `{ "action": "InsertCodeToActiveEditor_RESPONSE", "payload": { "resu
 
 ## Uwagi / czego nie ustalono
 
-- W `csproj` nie znaleziono osadzonego zasobu `Snippet.html` (w odróżnieniu od np. `PrintConfig.html`), a `SnippetHubForm` nie kopiuje go samodzielnie – plik musi istnieć w `%APPDATA%\LottoCAD2\html\Snippet\`. Skąd trafia tam w instalacji, nie ustalono (w repozytorium jest w `AppData\html\Snippet\index.html`).
-- Strona ładowana jest z `file://`, a nie z hosta `app.local`, jak większość pozostałych okien.
+- Strona musi istnieć w `%APPDATA%\LottoCAD2\html\Snippet\`; kopiuje ją instalator programu.

@@ -28,7 +28,7 @@ Wymagane są: aktywna gra oraz aktywny edytor z matrycą zakładów (wiersze lic
 
 ## Komunikacja HTML/JavaScript ↔ LottoCAD2
 
-Mechanizm wiadomości: patrz [README.md](README.md). Pliki: `Forms\GaussianFilterWindow.cs`, `helpers\GaussianFilterSession.cs`, `helpers\StatFilterRegistry.cs`; HTML `AppData\html\gaussian_filter\index.html` i `gaussian_filter.js` (zasoby osadzone `LottoCAD.GaussianFilter.html/.js` kopiowane do `%APPDATA%\LottoCAD2\html\gaussian_filter\`, jeśli brak plików). Wszystkie akcje to JS → C#; C# nie wysyła własnych żądań. Obsługa jest szeregowana (semafor).
+Mechanizm wiadomości: patrz [README.md](README.md). Pliki: `Forms\GaussianFilterWindow.cs`, `helpers\GaussianFilterSession.cs`, `helpers\StatFilterRegistry.cs`; HTML `WebAssets\html\gaussian_filter\index.html` i `gaussian_filter.js` (zasoby osadzone `LottoCAD.GaussianFilter.html/.js` kopiowane do `%APPDATA%\LottoCAD2\html\gaussian_filter\`, jeśli brak plików). Wszystkie akcje to JS → C#; C# nie wysyła własnych żądań. Obsługa jest szeregowana (semafor).
 
 | `action` | `payload` | Odpowiedź |
 |---|---|---|

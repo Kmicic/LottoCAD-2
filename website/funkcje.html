@@ -63,6 +63,7 @@
 <div>
 <h3>Spectrum Liczb: która liczba ma teraz swój okres?</h3>
 <p>Dla każdej liczby widzisz jej obecny stan, długość serii, średni i największy odstęp oraz pasek ostatnich zmian. Tabelę sortujesz po dowolnej kolumnie i ograniczasz do liczb gorących lub zimnych.</p>
+<p>Nie wiesz, co oznacza dana kolumna? Zakładka „Pomoc” w tym samym oknie wyjaśnia każdą z nich prostym językiem.</p>
 <p class="where">W programie: Raporty → Spectrum Liczb</p>
 </div>
 <figure class="shot">
@@ -98,6 +99,9 @@
 <h3 class="more">Co to jest Rank?</h3>
 <p>To numer kombinacji na uporządkowanej liście wszystkich możliwych. W Lotto zestaw 1, 2, 3, 4, 5, 6 ma numer 0, a ostatni, 44, 45, 46, 47, 48, 49, ma numer 13&nbsp;983&nbsp;815.</p>
 <p>Dzięki temu całe losowanie da się zapisać jedną liczbą i zaznaczyć na wykresie. Rank opisuje położenie na liście, a nie szansę: każda kombinacja jest tak samo prawdopodobna.</p>
+<h3 class="more">Zajrzyj do środka przedziału</h3>
+<p>Podwójny klik przybliża wybrany przedział i dzieli go na kolejne. Osobny kolor pokazuje, gdzie wypadły ostatnie losowania.</p>
+<p>Kombinacje z zaznaczonego przedziału wyślesz do <a href="#kalkulator-systemow">Kalkulatora systemów</a> i zamienisz na zakłady.</p>
 </div>
 <figure class="shot">
   <a href="assets/images/histogram-rank.webp"><img src="assets/images/histogram-rank-640.webp" srcset="assets/images/histogram-rank-640.webp 640w, assets/images/histogram-rank.webp 812w" sizes="(max-width: 960px) 94vw, 680px" width="812" height="699" alt="Histogram Rank dla Lotto: wykres słupkowy, wskaźniki i żółty werdykt o słabym odchyleniu" loading="lazy"></a>
@@ -140,18 +144,41 @@
 <h3>Baza pokryć La Jolla: mniej zakładów, znana gwarancja</h3>
 <p>Podajesz, na ile liczb chcesz grać, ile liczb ma zakład i jakie trafienie ma być gwarantowane. Program znajduje najlepszy znany system i podstawia Twoje liczby.</p>
 <p>Przykład: 21 liczb po 6 w zakładzie to 77 zakładów zamiast pełnych 54&nbsp;264. Jeśli wśród Twoich 21 liczb znajdą się co najmniej 3 wylosowane, przynajmniej jeden zakład ma trójkę.</p>
-<p class="where">W programie: Baza danych → Baza pokryć La Jolla. Pliki bazy wskazujesz na swoim dysku.</p>
+<p class="where">W programie: Baza danych → Baza pokryć La Jolla. Przyciętą bazę doda instalator, a pełną możesz wskazać na swoim dysku.</p>
 </div>
 <figure class="shot">
   <a href="assets/images/baza-pokryc.webp"><img src="assets/images/baza-pokryc-640.webp" srcset="assets/images/baza-pokryc-640.webp 640w, assets/images/baza-pokryc.webp 978w" sizes="(max-width: 960px) 94vw, 680px" width="978" height="610" alt="Baza pokryć La Jolla z wynikiem dla 21 liczb, 6 skreśleń i gwarancji 3" loading="lazy"></a>
   <figcaption>System na 21 liczb w 77 zakładach, gotowy do podstawienia własnych liczb.</figcaption>
 </figure>
 </div>
-<div class="feature flip">
+<div class="feature flip" id="generator-pokryc">
+<div>
+<h3>Generator pokryć: policz własny system</h3>
+<p>Gdy gotowy system Ci nie odpowiada, program poszuka nowego na Twoim komputerze. Zaczynasz od szybkiej wersji, a potem próbujesz ją zmniejszyć. Najlepszy wynik jest zapamiętywany i staje się punktem startu następnej próby.</p>
+<p>Obliczenia trwają w tle i możesz je przerwać w każdej chwili, nie tracąc najlepszego systemu. Na koniec program podstawi Twoje liczby i wyśle zakłady do edytora.</p>
+<p class="where">W programie: Baza danych → Generator pokryć</p>
+<h3 class="more">Sprawdź system, który już masz</h3>
+<p>Wklej zakłady z dowolnego źródła. Program wskaże błędy i duplikaty, a potem pokaże tabelę gwarancji: ile zakładów trafi, gdy wylosowane zostaną 3, 4 lub więcej z Twoich liczb.</p>
+</div>
+<div class="prompt">
+<header><h3>7 liczb po 5 w zakładzie: 9 zamiast 21 zakładów</h3></header>
+<pre> 1  2  3  4  7
+ 1  2  3  5  7
+ 1  2  3  6  7
+ 1  2  4  5  7
+ 1  2  4  6  7
+ 1  2  5  6  7
+ 1  3  4  5  6
+ 2  3  4  5  6
+ 3  4  5  6  7</pre>
+<p class="prompt-note">Wybierz dowolne 4 liczby od 1 do 7. Zawsze znajdziesz zakład, w którym są wszystkie cztery.</p>
+</div>
+</div>
+<div class="feature" id="kalkulator-systemow">
 <div>
 <h3>Kalkulator systemów: ile to będzie kosztować?</h3>
 <p>Zanim zagrasz systemem, sprawdzisz liczbę zakładów i ich łączny koszt. Przykład: 10 liczb po 6 w zakładzie to 210 zakładów, czyli 630&nbsp;zł przy cenie 3&nbsp;zł za zakład.</p>
-<p>Zobaczysz też, ile zakładów będzie miało dokładnie 3, 4 czy 5 trafień, jeśli wylosowane zostaną Twoje liczby. Policzysz również system strefowy i składany, na przykład dla Multi Multi i Keno, a także numer dowolnej kombinacji.</p>
+<p>Zobaczysz też, ile zakładów będzie miało dokładnie 3, 4 czy 5 trafień, jeśli wylosowane zostaną Twoje liczby. Policzysz również system strefowy i składany, na przykład dla Multi Multi i Keno, a także numer dowolnej kombinacji. Zakładka „Zakres Rank” rozpisze wszystkie kombinacje o numerach od–do.</p>
 <p class="where">W programie: Baza danych → Kalkulator systemów</p>
 <h3 class="more">Od wyliczenia do gotowych zakładów</h3>
 <p>W systemie pełnym i strefowym wpisujesz własne liczby albo pobierasz je z edytora. Program rozpisuje wszystkie zakłady i wstawia je do nowego lub otwartego dokumentu, najwyżej 200&nbsp;000 naraz.</p>
@@ -162,7 +189,7 @@
   <figcaption>System 10 liczb po 6: 210 zakładów za 630&nbsp;zł, już wstawionych do edytora.</figcaption>
 </figure>
 </div>
-<div class="feature">
+<div class="feature flip">
 <div>
 <h3>LottoTetris: zakłady z klocków</h3>
 <p>Kiedy nie chcesz niczego liczyć, układaj klocki z liczbami wybranej gry. Pełny wiersz bez powtórzeń zamienia się w zakład, a zawartość koszyka wstawiasz do edytora.</p>
@@ -214,6 +241,7 @@
 <h3>Bet Poligon: wirtualna kolektura</h3>
 <p>Zawierasz zakłady na niby, a program rozlicza je z prawdziwymi losowaniami. „Rachunek Prawdy” pokazuje wirtualne wydatki, wygrane i bilans.</p>
 <p>Kupon sprawdzany jest tylko z losowaniami późniejszymi niż chwila jego zawarcia, więc wynik nie jest podkolorowany.</p>
+<p>W trybie Piaskownicy eksperymentujesz swobodnie: zmieniasz liczby, stawkę i datę, a kupon sprawdzasz nawet na kilku tysiącach dawnych losowań. Takie kupony są wyraźnie oznaczone.</p>
 <p class="where">W programie: Baza danych → Bet Poligon</p>
 </div>
 <figure class="shot">

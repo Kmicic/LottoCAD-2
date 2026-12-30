@@ -14,7 +14,7 @@ Menu **Generatory → Generator liczb Tetris...** (`MainForm.ShowTetrisGenerator
 
 Okno otrzymuje nazwę gry, wielkość puli (`NbrsPool1`) i liczbę losowanych liczb (`NbrsDrawn1`). Tytuł okna: „LottoTetris - Wybór liczb dla: <nazwa gry>”. Po zamknięciu z wynikiem OK niepusty tekst zakładów jest wstawiany do aktywnego dokumentu (`InsertTextIntoEditor`).
 
-Strona musi istnieć w `%APPDATA%\LottoCAD2\html\lotto_tetris\index.html` (źródło w repozytorium: `Api\WebViewPages\lotto_tetris.html`, kopiowane ręcznie według `Api\WebViewPages\README.md`); jeśli brak pliku, wyświetlany jest błąd i okno się zamyka. W odróżnieniu od innych okien strona jest ładowana bezpośrednio z adresu `file:///`, a zaufanym URI dispatchera jest ten adres. Mostek `webview-bridge.js` jest dołączany ze ścieżki względnej `../webview-bridge.js`.
+Strona musi istnieć w `%APPDATA%\LottoCAD2\html\lotto_tetris\index.html` (kopiuje ją instalator; źródło: `WebAssets\html\lotto_tetris\index.html`); jeśli brak pliku, wyświetlany jest błąd i okno się zamyka. Strona jest ładowana z adresu `https://app.local/lotto_tetris/index.html`, jak pozostałe okna. Mostek `webview-bridge.js` jest dołączany ze ścieżki względnej `../webview-bridge.js`.
 
 ## Funkcje i opcje
 

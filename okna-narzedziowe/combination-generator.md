@@ -35,7 +35,7 @@ Po stronie C# zakłady są normalizowane (liczby z zakresu 1..pula gry, bez powt
 
 ## Komunikacja HTML/JavaScript ↔ LottoCAD2
 
-Ogólny mechanizm opisuje [README.md](README.md). Kod: `Forms\CombinationGeneratorForm.cs`, `Models\CombinationGeneratorContracts.cs`, `AppData\html\combination_page\index.html`, `AppData\html\webview-bridge.js`.
+Ogólny mechanizm opisuje [README.md](README.md). Kod: `Forms\CombinationGeneratorForm.cs`, `Models\CombinationGeneratorContracts.cs`, `WebAssets\html\combination_page\index.html`, `WebAssets\html\webview-bridge.js`.
 
 | Kierunek | `action` | `payload` | Odpowiedź |
 |---|---|---|---|

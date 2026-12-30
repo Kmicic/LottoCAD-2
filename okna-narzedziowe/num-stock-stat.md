@@ -16,7 +16,7 @@ Menu **Raporty → Statystyka Stock** (`MainForm.ShowNumStockStatWindow`). Tytu�
 
 Przekazywana jest cała historia z bufora (od najnowszego losowania): tylko liczby głównej puli i identyfikator losowania. Okno jest modalne (`ShowDialog`) i nie podąża za zakresem offset/back okna głównego.
 
-Strona `%APPDATA%\num_stock_stat\index.html` jest lokalnym plikiem użytkownika – aplikacja jej nie tworzy ani nie nadpisuje (w repozytorium nie ma jej źródła; testy: `Tests\NumStockStatTests.js`). Brak pliku → komunikat błędu i zamknięcie okna. Strona jest serwowana pod `https://num-stock.local/index.html`.
+Strona `%APPDATA%\LottoCAD2\html\num_stock_stat\index.html` jest kopiowana przez instalator (źródło: `WebAssets\html\num_stock_stat`; testy: `Tests\NumStockStatTests.js`). Brak pliku → komunikat błędu i zamknięcie okna. Strona jest serwowana pod `https://app.local/num_stock_stat/index.html`.
 
 ## Funkcje i opcje
 
@@ -35,7 +35,7 @@ Po wysłaniu zestawu liczby (każda 1…pula, bez powtórzeń, co najmniej jedna
 
 ## Komunikacja HTML/JavaScript ↔ LottoCAD2
 
-Mechanizm opisuje [strona zbiorcza](README.md). Pliki: C# – `Forms\NumStockStatWindow.cs` (`HandleMessageAsync`, `OnClosing`), HTML – `%APPDATA%\num_stock_stat\index.html`. Strona nie korzysta ze wspólnego `webview-bridge.js`; ma własną implementację kopert (timeout 30 s po stronie JS).
+Mechanizm opisuje [strona zbiorcza](README.md). Pliki: C# – `Forms\NumStockStatWindow.cs` (`HandleMessageAsync`, `OnClosing`), HTML – `WebAssets\html\num_stock_stat\index.html`. Strona nie korzysta ze wspólnego `webview-bridge.js`; ma własną implementację kopert (timeout 30 s po stronie JS).
 
 | Kierunek | action | Payload | Odpowiedź |
 |---|---|---|---|

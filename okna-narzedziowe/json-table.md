@@ -26,7 +26,7 @@ Przy wysyłaniu C# zamienia nieujemne liczby całkowite na tekst dopełniony do 
 
 ## Komunikacja HTML/JavaScript ↔ LottoCAD2
 
-Mechanizm wiadomości: patrz [README.md](README.md). Pliki: `Forms\JsonTableWindow.cs`; HTML `AppData\html\json_table\index.html`, `table.js`, `table.css` (zasoby osadzone `LottoCAD.JsonTable.html/.js/.css` – źródła w `Api\WebViewPages\JsonTable.*` – kopiowane do `%APPDATA%\LottoCAD2\html\json_table\`, jeśli brak plików; wymagany `html\webview-bridge.js`).
+Mechanizm wiadomości: patrz [README.md](README.md). Pliki: `Forms\JsonTableWindow.cs`; HTML `WebAssets\html\json_table\index.html`, `table.js`, `table.css` (zasoby osadzone `LottoCAD.JsonTable.html/.js/.css` – źródła w `Api\WebViewPages\JsonTable.*` – kopiowane do `%APPDATA%\LottoCAD2\html\json_table\`, jeśli brak plików; wymagany `html\webview-bridge.js`).
 
 | Kierunek | `action` | `payload` | Odpowiedź |
 |---|---|---|---|
@@ -62,5 +62,5 @@ await _dispatcher!.SendAsync("load_table",
 ## Uwagi / czego nie ustalono
 
 - Konstruktor jest wywoływany tylko z `MainForm.ShowJsonTable`; nie znaleziono pozycji menu ani skryptu w repozytorium, który go używa – dostęp wyłącznie przez `UI.ShowTable`.
-- Kopia `AppData\html\json_table\table.js` (9504 B) różni się rozmiarem od osadzonego źródła `Api\WebViewPages\JsonTable.js` (8144 B); opis oparto na wersji z `AppData\html`.
+- Źródłem strony jest `WebAssets\html\json_table`. Osadzona kopia `Api\WebViewPages\JsonTable.js` może być starsza.
 - Przy braku `window.chrome.webview` strona działa w trybie przeglądarkowym (przycisk Zamknij tylko próbuje zamknąć kartę).

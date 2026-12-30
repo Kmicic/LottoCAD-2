@@ -19,6 +19,7 @@ Na podstawie podsumowania z 2026-12-22 i kodu `Forms\BetPoligonWindow.cs`:
 - Parametry kuponu: liczba losowań, mnożnik stawki, Plus, cena zakładu, notatka, data zawarcia.
 - **Sprawdź losowania** – ręczne rozliczenie; rozliczenie odbywa się też przy starcie programu (komunikat na pasku statusu) i przy `poligon:init`.
 - **Piaskownica** – edycja zawartych kuponów (liczby, stawka, liczba losowań, data wsteczna) z natychmiastowym przeliczeniem; takie kupony są oznaczane „EDYCJA PIASKOWNICY”.
+- **Liczba losowań**: w zwykłym trybie obowiązuje limit gry (np. 1–8). W Piaskownicy górnego limitu nie ma, można wpisać np. kilka tysięcy. Kupon rozlicza się tylko na istniejących losowaniach, lista „Rozliczone losowania” pokazuje ostatnie 200 pozycji, a statystyki obejmują wszystkie.
 - Usuwanie kuponu oraz czyszczenie (tylko zakończone albo wszystkie).
 - Pasek „Rachunek Prawdy”: wydano wirtualnie, wygrano łącznie, bilans netto (ROI), realnie zaoszczędzone pieniądze.
 - Odesłanie zakładów do edytora: Nowy Slave / Nowy Master / Dopisz Slave / Dopisz Master.
@@ -33,7 +34,7 @@ Mechanizm wiadomości: patrz [README.md](README.md). Okno dziedziczy po `Forms\A
 |---|---|---|---|
 | JS → C# | `poligon:init` | – | `game` (z `rules`), `lastDraw`, `slips`, `checkedNewDrawsCount` |
 | JS → C# | `poligon:importFromEditor` | `pickCount` | `lines` (`main`, `extra`), `sourceLabel` |
-| JS → C# | `poligon:placeSlip` | `gameId`, `gameCode`, `createdAt`, `pickCount`, `pickCountExtra`, `drawsCount`, `stakeMultiplier`, `withPlus`, `betPrice`, `note`, `lines` | `slip`, `slips`, `checkedNewDrawsCount` |
+| JS → C# | `poligon:placeSlip` | `gameId`, `gameCode`, `createdAt`, `pickCount`, `pickCountExtra`, `drawsCount`, `stakeMultiplier`, `withPlus`, `betPrice`, `note`, `lines`, `sandbox` | `slip`, `slips`, `checkedNewDrawsCount` |
 | JS → C# | `poligon:updateSlip` | `slipId`, `createdAt`, `drawsCount`, `betPrice`, `note`, `lines` | `slips`, `checkedNewDrawsCount` |
 | JS → C# | `poligon:checkNow` | – | `slips`, `checkedNewDrawsCount`, `lastDraw` |
 | JS → C# | `poligon:deleteSlip` | `slipId` | `slips` |
@@ -53,7 +54,7 @@ Odpowiedź: `{ "success": true, "linesCount": 1, "targetEditor": "new_slave" }`.
 
 ## Zrzuty ekranu
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: całe okno Bet Poligon z aktywną grą, listą wirtualnych kuponów i paskiem „Rachunek Prawdy” (wydano, wygrano, bilans netto).
+![Bet Poligon: rozliczony wirtualny kupon Multi Multi i pasek „Rachunek Prawdy”](../website/assets/images/bet-poligon.webp)
 
 > 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: formularz zawierania kuponu (zakłady, liczba losowań, mnożnik stawki, Plus) dla gry dwupulowej, np. EuroJackpot.
 
@@ -62,4 +63,4 @@ Odpowiedź: `{ "success": true, "linesCount": 1, "targetEditor": "new_slave" }`.
 ## Uwagi / czego nie ustalono
 
 - Baza kuponów: wg podsumowania `%APPDATA%\LottoCAD2\databases\bet_poligon.sqlite` (plik bezpośrednio w `%APPDATA%\LottoCAD2\` ma pierwszeństwo) – nie weryfikowano w `BetPoligonService`.
-- Pliki strony i reguł (`bet_poligon\index.html`, `bet_poligon_rules.json`) leżą w AppData, poza repozytorium kodu; ich zawartość nie była analizowana, a okno UI – według autora podsumowania – nie było testowane wizualnie. Układ ekranu może się więc różnić od opisu.
+- Źródło strony jest w repozytorium programu w `WebAssets\html\bet_poligon`. Reguły gier (`bet_poligon_rules.json`) nie były analizowane.

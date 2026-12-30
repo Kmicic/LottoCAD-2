@@ -16,7 +16,9 @@ Menu **Raporty → Spectrum Liczb** (`MainForm.ShowSpectrumWindow()`). Wymagane 
 
 ## Funkcje i opcje
 
-Plik HTML: `AppData\html\fenceviewer\index.html` w repozytorium; w czasie działania `%APPDATA%\LottoCAD2\html\fenceviewer\index.html`. Okno wymaga istnienia tego pliku oraz `html\webview-bridge.js` – nie są tworzone automatycznie (brak osadzonego zasobu); gdy ich brak, pojawia się komunikat „Nie udało się otworzyć Spectrum Liczb" i okno się zamyka.
+Okno ma dwie zakładki: **Tabela liczb** (analiza opisana niżej) i **Pomoc**. Pomoc wyjaśnia prostym językiem pojęcia G i Z, pasek informacji, każdą kolumnę tabeli i przykładowe zastosowania. Jest dostępna po polsku i po angielsku; w angielskim interfejsie stany liczb są oznaczone H/C zamiast G/Z.
+
+Plik HTML: `WebAssets\html\fenceviewer\index.html` w repozytorium; w czasie działania `%APPDATA%\LottoCAD2\html\fenceviewer\index.html`. Okno wymaga istnienia tego pliku oraz `html\webview-bridge.js` – kopiuje je instalator programu; gdy ich brak, pojawia się komunikat „Nie udało się otworzyć Spectrum Liczb" i okno się zamyka.
 
 **Okno**: tytuł „Spectrum Liczb", minimalny rozmiar 640×450, domyślnie 1100×720 (zapamiętywane są wymiary, pozycja i stan zmaksymalizowania dla każdej gry).
 
@@ -40,7 +42,7 @@ Plik HTML: `AppData\html\fenceviewer\index.html` w repozytorium; w czasie dział
 
 ## Komunikacja HTML/JavaScript ↔ LottoCAD2
 
-Pliki: C# – `Forms\SpectrumWindow.cs` (`HandleMessageAsync`, `RefreshAsync`, `OnClosing`); HTML – `AppData\html\fenceviewer\index.html`. Strona ładowana z `https://app.local/fenceviewer/index.html`.
+Pliki: C# – `Forms\SpectrumWindow.cs` (`HandleMessageAsync`, `RefreshAsync`, `OnClosing`); HTML – `WebAssets\html\fenceviewer\index.html`. Strona ładowana z `https://app.local/fenceviewer/index.html`.
 
 | Kierunek | action | payload | Odpowiedź / skutek |
 |---|---|---|---|
@@ -90,5 +92,5 @@ Zamknięcie okna jest blokowane, dopóki trwa analiza („Poczekaj na zakończen
 ## Uwagi / czego nie ustalono
 
 - Skryptu `gz_dual_fence.py` nie ma w repozytorium (kod odwołuje się do `%APPDATA%\LottoCAD2\scripts_python`) – dokładny algorytm obliczeń nie jest tu opisany.
-- Dla strony `fenceviewer` nie znaleziono osadzonego zasobu ani kodu kopiującego ją do `%APPDATA%`; sposób jej instalacji nie jest ustalony.
-- Znaczenie „Norma" wynika z danych raportu (`meta.norma`); jej wyliczenie jest w skrypcie Pythona.
+- „Norma" to typowy odstęp: co ile losowań średnio wypada pojedyncza liczba (`meta.norma`). Dokładne wyliczenie jest w skrypcie Pythona.
+- Wskaźniki opisują przeszłość. Zaległość liczby nie zwiększa jej szansy w kolejnym losowaniu.

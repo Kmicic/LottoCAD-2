@@ -12,7 +12,9 @@
 - [Filtry, generatory i systemy skrócone](#filtry-generatory-i-systemy-skrócone)
 - [Tabele i prezentacja wyników](#tabele-i-prezentacja-wyników)
 - [Projektowanie i drukowanie kuponów](#projektowanie-i-drukowanie-kuponów)
+- [Wirtualne kupony i progresja](#wirtualne-kupony-i-progresja)
 - [Okna narzędziowe HTML/JavaScript](#okna-narzędziowe-htmljavascript)
+- [Instalacja, dane i język](#instalacja-dane-i-język)
 - [Bezpieczeństwo skryptów](#bezpieczeństwo-skryptów)
 - [Obsługa błędów](#obsługa-błędów)
 - [Ważne zasady pracy z danymi](#ważne-zasady-pracy-z-danymi)
@@ -151,7 +153,20 @@ Dane losowań i funkcje analityczne, w tym:
 - generator ExpGen,
 - analiza odstępów,
 - wskaźniki analityczne,
-- parsowanie liczb z tekstu.
+- parsowanie liczb z tekstu,
+- systemy z bazy La Jolla (`Analysis.ShortSystem`).
+
+### Systems
+
+Obliczenia na systemach i numerach kombinacji, dostępne w Pythonie i PHP:
+
+- liczba zakładów systemu pełnego, strefowego i składanego,
+- rozpisywanie systemów i podstawianie własnych liczb do szablonu,
+- zamiana kombinacji na jej numer (`Rank`) i z powrotem (`Unrank`),
+- przepuszczanie zakładów przez aktywne filtry MultiTwarde,
+- histogram numerów Rank dla podanych losowań.
+
+Bardzo duże liczby wracają jako tekst, aby nie tracić precyzji. Szczegóły: [przewodnik AppApi](wiedza/AppApi.md).
 
 ### Documents i Editor
 
@@ -355,6 +370,31 @@ Własny skrypt może łączyć dane programu z dodatkowymi regułami, biblioteka
 
 Wybrany jest sposób generacji "wykładnicza" tzn szansa na wylosowanie liczby, jest wykładniczo proporcjonalna do wykładnika potęgi (tu: 5). Potęga równa zero daje generację w pełni losową, ponieważ każda liczba podniesiona do potęgi zerowej równa się jeden. Potęgi dodatnie faworyzują liczby gorące, a ujemne wybierają częściej liczby zimne. Widać to w oknie „Wyniki generacji” — przy potędze 5 podświetlenia stają się czerwone...
 
+### Generator pokryć
+
+**Baza danych → Generator pokryć (CoverEngine)...** tworzy na Twoim komputerze własne systemy skrócone. Podajesz, na ile liczb grasz, ile liczb ma zakład, ile z nich ma zostać wylosowanych i jakie trafienie ma być wtedy zagwarantowane.
+
+Przykład: 7 liczb w zakładach po 5 to 9 zakładów zamiast 21. Gdy wylosowane zostaną 4 z Twoich 7 liczb, przynajmniej jeden zakład zawiera wszystkie cztery.
+
+- **Trzy tryby pracy**: Szybki start, Ulepszanie LNS i Bicie rekordu (Anneal). Każdy kolejny zaczyna od najlepszego zapisanego wyniku.
+- **Obliczenia w tle**: widać postęp, a **Stop** zwraca najlepszy dotychczasowy system.
+- **Własne liczby**: program podstawia liczby z głównego pola losowań i wysyła zakłady do panelu Master lub Slave.
+- **Sprawdzanie gwarancji**: tabela gwarancji powstaje także dla systemu wklejonego lub wczytanego z edytora.
+
+Opis okna: [Generator pokryć](okna-narzedziowe/cover-generator.md). Gotowe systemy wyszukuje [Baza pokryć La Jolla](okna-narzedziowe/layolla.md).
+
+### Kalkulator systemów
+
+**Baza danych → Kalkulator systemów...** podaje liczbę zakładów i koszt systemu pełnego, strefowego i składanego (Keno, Multi Multi). System pełny i strefowy można od razu rozpisać z własnych liczb do edytora, najwyżej 200 000 wierszy naraz, z opcjonalnym filtrem MultiTwardym.
+
+Zakładka **Zakres Rank** generuje kombinacje o numerach od X do Y. Opis okna: [Kalkulator systemów](okna-narzedziowe/system-calculator.md).
+
+### Histogram Rank
+
+**Baza danych → Histogram Rank...** pokazuje, jak numery dawnych losowań rozkładają się w przedziałach i czy rozkład odbiega od równomiernego. Podwójny klik przybliża wybrany przedział, a jego zakres można wysłać do Kalkulatora systemów. Opis okna: [Histogram Rank](okna-narzedziowe/rank-histogram.md).
+
+[↑ Wróć na górę](#spis-treści)
+
 ## Tabele i prezentacja wyników
 
 Jeżeli wynik najlepiej przedstawia tabela, skrypt może przekazać dane do osobnego okna `UI.ShowTable`. Możliwe jest także:
@@ -424,7 +464,7 @@ appapi.call(
 
 <!-- ZRZUT 10: tabela JSON lub wyniki w niemodalnym oknie -->
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: tabela danych w LottoCAD2 (plik `10-tabela-wynikow.png` w `website/assets/screens/`).
+![Tabela wyników w LottoCAD2](website/assets/images/tabela-wynikow.webp)
 
 [↑ Wróć na górę](#spis-treści)
 
@@ -461,9 +501,51 @@ Przed drukiem na rzeczywistym kuponie należy sprawdzić:
 
 Każda drukarka może pracować z innymi tolerancjami mechanicznymi. Pomyślny podgląd nie zastępuje próby na papierze ani sprawdzenia zgodności z kuponem.
 
+## Wirtualne kupony i progresja
+
+**[Bet Poligon](okna-narzedziowe/bet-poligon.md)** to wirtualna kolektura: kupony są zawierane na niby i rozliczane z prawdziwymi losowaniami, późniejszymi niż chwila zawarcia. „Rachunek Prawdy” podaje wirtualne wydatki, wygrane i bilans. W trybie Piaskownicy można zmieniać zawarte kupony i sprawdzać je na dowolnej liczbie losowań.
+
+**[Kalkulator Gry Progresywnej](okna-narzedziowe/progression-calc.md)** pokazuje, jak rosną stawki i koszty progresji w Multi Multi i Keno. Symulacja 1000 serii podaje, ile z nich kończy się na limicie strat.
+
+Oba okna otwierasz z menu **Baza danych**. Nie łączą się z kolekturą i nie przyjmują prawdziwych zakładów.
+
+[↑ Wróć na górę](#spis-treści)
+
 ## Okna narzędziowe HTML/JavaScript
 
-Wiele okien LottoCAD2 (filtry, prognozy, tabele, generator kombinacji, asystent AI, projektant kuponów, Bet Poligon, kalkulator gry progresywnej i inne) to strony HTML/JavaScript osadzone w WebView2, które wymieniają z programem komunikaty JSON. Mechanizm komunikacji i opis każdego okna znajdziesz w osobnych stronach: [Okna narzędziowe – przegląd](okna-narzedziowe/README.md).
+Wiele okien LottoCAD2 (filtry, prognozy, tabele, generator kombinacji, asystent AI, projektant kuponów, generator pokryć, Bet Poligon i inne) to strony HTML/JavaScript osadzone w WebView2, które wymieniają z programem komunikaty JSON. Mechanizm komunikacji i opis każdego okna znajdziesz w osobnych stronach: [Okna narzędziowe – przegląd](okna-narzedziowe/README.md).
+
+Okna zapamiętują położenie, rozmiar i powiększenie (Ctrl + kółko myszy) osobno dla każdej gry.
+
+## Instalacja, dane i język
+
+Ta część opisuje instalator wersji testowej. Program nie jest jeszcze publicznie dostępny.
+
+### Wymagania
+
+| Składnik | Kiedy jest potrzebny |
+|---|---|
+| Windows 10/11 (64-bit) | zawsze |
+| Microsoft Edge WebView2 Runtime | do okien narzędziowych; instalator ostrzega, gdy go brakuje |
+| Python 3.12 (64-bit) | tylko do skryptów w Pythonie; PHP jest wbudowane |
+
+Pythona można doinstalować później i wpisać ścieżkę do `python312.dll` w `%APPDATA%\LottoCAD2\config.json` (pole `PythonDllPath`; znak `\` zapisz jako `\\` albo `/`).
+
+### Pierwsze uruchomienie
+
+- Instalator działa dla bieżącego użytkownika Windows i przygotowuje ustawienia, definicje gier, strony okien oraz dwa przykładowe skrypty Pythona.
+- Przyciętą bazę La Jolla (ok. 323 MB) można odznaczyć.
+- **Baza startowa nie zawiera historii losowań.** Wybierz grę, a potem **Plik → Menedżer gier → Uaktualnij losowania** albo **Baza danych → Importuj losowania z aktywnego edytora...**.
+
+### Aktualizacja i odinstalowanie
+
+Ponowna instalacja nie nadpisuje ustawień ani baz. Odinstalowanie usuwa program, ale zostawia dane w `%APPDATA%\LottoCAD2`. Katalog ten można usunąć ręcznie, jeśli dane nie są już potrzebne.
+
+### Język interfejsu
+
+Program działa po polsku i po angielsku. Język zmienisz w **Widok → Opcje programu... → Język interfejsu**, a zmiana zadziała po ponownym uruchomieniu. Ustawienie automatyczne wybiera polski na polskim systemie, a angielski na pozostałych. Liczby, daty i pliki CSV nie zmieniają formatu.
+
+[↑ Wróć na górę](#spis-treści)
 
 ## Bezpieczeństwo skryptów
 

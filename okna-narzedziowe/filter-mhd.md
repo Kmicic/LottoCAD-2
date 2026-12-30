@@ -70,7 +70,7 @@ Przykład – zapis (JS → C#, `FilterMHD.html`):
 
 Przykład – sprawdzanie stanu przy zamykaniu okna (C# → JS), z odpowiedzią strony: `{"idGry":2,"records":[…],"deletedKeys":[],"isDirty":true,"widthWindow":…,"highWindow":…}`.
 
-Pliki źródłowe: `Forms\FilterMhdWindow.cs`, `Services\FilterMhdStore.cs`, `AppData\html\Filtry\MHD\FilterMHD.html` (kopia identyczna: `Api\WebViewPages\FilterMHD.html`).
+Pliki źródłowe: `Forms\FilterMhdWindow.cs`, `Services\FilterMhdStore.cs`, `WebAssets\html\Filtry\MHD\FilterMHD.html` (kopia identyczna: `Api\WebViewPages\FilterMHD.html`).
 
 ## Zrzuty ekranu
 
