@@ -67,7 +67,19 @@ Te same obliczenia są dostępne w skryptach jako moduł `Systems` (patrz [AppAp
 
 ![Kalkulator systemów: 10 liczb po 6, 210 zakładów](../website/assets/images/kalkulator-systemow.webp)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: zakładka „Zakres Rank” z podglądem zakresu przesłanego z Histogramu Rank.
+![Zakres Rank przesłany z Histogramu Rank: 699 191 kombinacji](../website/assets/images/zakres-rank.webp)
+
+Ten zakres przekracza limit 200 000 wierszy na jedną operację, więc trzeba go zawęzić albo podzielić.
+
+![Zakres Rank: trzy kombinacje o numerach 9997–9999 wstawione do nowego edytora Slave](../website/assets/screens/system-calculator-2-rank-range.png)
+
+![System strefowy: trzy strefy, 3 × 2 × 2 = 12 zakładów](../website/assets/screens/system-calculator-zone2.png)
+
+![System składany: 80 liczb, skreślenia od 2 do 10](../website/assets/screens/system-calculator-2-skladany-multi.png)
+
+![Rank ↔ Kombinacja: zamiana w obie strony w porządku koleksykalnym](../website/assets/screens/system-calculator-2-rank-comb.png)
+
+![System pełny z liczbami przygotowanymi do podstawienia](../website/assets/screens/system-calculator-2.png)
 
 > 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: tabela trafień po wypełnieniu pola „Trafienia w puli”.
 

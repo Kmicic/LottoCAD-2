@@ -40,11 +40,11 @@ await window.sendMessageToHost("explorer:openFile", { path: "C:\\Dane\\losowania
 
 ## Zrzuty ekranu
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: panel Eksploratora zadokowany po lewej, z listą katalogów (Pulpit/Dokumenty/%APPDATA%), przyciskami Dodaj/Usuń/Explorer i listą plików.
+![Eksplorator zadokowany po lewej: katalogi programu i przyciski Dodaj, Usuń, Explorer](../website/assets/images/eksplorator.webp)
 
 > 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: okno wyboru „Wybierz sposób otwarcia pliku” z trzema przyciskami.
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: menu kontekstowe na pliku (Otwórz / w edytorze LottoCAD / w programie domyślnym).
+![Menu kontekstowe pliku: Otwórz, w edytorze LottoCAD, w programie domyślnym](../website/assets/images/eksplorator-menu.webp)
 
 ## Uwagi / czego nie ustalono
 

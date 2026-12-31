@@ -103,11 +103,15 @@ Mechanizm wiadomości: patrz [README.md](README.md). Pliki: `Forms\CoverGenerato
 
 ## Zrzuty ekranu
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: zakładka „Generator systemów skróconych” po zakończonych obliczeniach, z listą zakładów i podstawionymi liczbami.
+![Generator pokryć: C(7, 5, 4, 4), wynik 9 zakładów, pokrycie 100%](../website/assets/images/generator-pokryc.webp)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: karta „Raport gwarancji” z tabelą Hit dla niewielkiego systemu.
+Pole losowań zawierało tu 6 liczb, a system wymaga 7, dlatego podstawianie jest wyłączone i zakłady mają numery systemowe 1–7.
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: zakładka „Sprawdzanie gwarancji” z wczytanym systemem i wynikiem.
+![Karta „Raport gwarancji” dla tego samego systemu](../website/assets/images/generator-pokryc-raport.webp)
+
+![Sprawdzanie gwarancji: wklejone 9 zakładów i tabela dla Hit 5 i Hit 4](../website/assets/images/sprawdzanie-gwarancji.webp)
+
+Sekcja „Hit 4”: w 85,714% przypadków dokładnie jeden zakład ma 4 trafienia, a w 14,286% trzy zakłady. Nie ma wiersza bez trafionej czwórki, więc gwarancja jest pełna.
 
 ## Uwagi / czego nie ustalono
 

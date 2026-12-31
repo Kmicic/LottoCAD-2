@@ -69,6 +69,8 @@ Kształt `draws` w żądaniu: `{"id": 123, "numbers": [5, 12, 23, 31, 40, 47]}`.
 
 ![📷 Co pokazać: sekcja „Wybrany zestaw” z kilkoma zaznaczonymi liczbami i komunikatem „Host przyjął zestaw.”, a obok e...](../website/assets/screens/num-stock-stat-l70.png)
 
+![Statystyka Stock: parametry analizy, wybrany zestaw i macierz ostatnich losowań](../website/assets/screens/num-stock-stat-1.png)
+
 ## Uwagi / czego nie ustalono
 
 - Strony `index.html` nie ma w repozytorium; opis UI pochodzi z lokalnej kopii w `%APPDATA%\num_stock_stat` i może różnić się na innych instalacjach.

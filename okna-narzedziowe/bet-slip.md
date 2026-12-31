@@ -74,7 +74,11 @@ Powiększony fragment z markerem pola „1”:
 
 ![Projektant kuponów – marker pola](../website/assets/screens/projektant-kuponow-3.png)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: aktualny inspektor z sekcją „Projekt (plik / baza gry)”, listą obiektów z przyciskiem klonowania 📑 i uchwytem zmiany szerokości inspektora (bez sekcji drukowania).
+![Kopia panelu utworzona przyciskiem klonowania na liście obiektów](../website/assets/screens/bet-slip-1.png)
+
+![Kilka zaznaczonych paneli i narzędzia wyrównania](../website/assets/screens/bet-slip-2.png)
+
+> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: sekcja „Projekt (plik / baza gry)” w inspektorze.
 
 ![Projektant kuponów: osiem pól zaznaczonych na skanie blankietu i lista elementów](../website/assets/images/projektant-kuponow.webp)
 
@@ -82,7 +86,7 @@ Powiększony fragment z markerem pola „1”:
 
 ![Kupon z naniesionymi zakładami po użyciu „Testuj kupon”](../website/assets/images/kupon-z-zakladami.webp)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: menu **Plik → Drukowanie** z pozycjami „Projektant kuponów...” i „Testuj kupon (z aktywnego edytora)”.
+![Menu Plik → Drukowanie z pozycją „Testuj kupon (z aktywnego edytora)”](../website/assets/screens/bet-slip-3.png)
 
 ## Uwagi / czego nie ustalono
 

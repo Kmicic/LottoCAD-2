@@ -52,7 +52,11 @@ Ze skryptu: `Systems.Rank`, `Systems.Unrank` i `Systems.RankHistogram` (patrz [A
 
 ![Histogram Rank dla Lotto: wykres, wskaźniki i werdykt](../website/assets/images/histogram-rank.webp)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: obecna wersja okna z paskiem lupy, zaznaczonym koszykiem, pomarańczowymi koszykami ostatnich losowań i przyciskiem „Wyślij koszyk”. Powyższy zrzut może nie pokazywać wszystkich nowych elementów.
+![Histogram Rank po jednym przybliżeniu: pasek lupy, 432 losowania w 20 koszykach i dymek wskazanego koszyka](../website/assets/screens/rank-histogram-1.png)
+
+Pierwszy zrzut pochodzi z wcześniejszej wersji okna, bez paska lupy.
+
+> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: koszyki ostatnich losowań (pomarańczowe) i zaznaczony koszyk z przyciskiem „Wyślij koszyk #X”, najlepiej w pełnym zakresie.
 
 ## Uwagi / czego nie ustalono
 

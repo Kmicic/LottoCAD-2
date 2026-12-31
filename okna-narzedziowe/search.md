@@ -44,11 +44,13 @@ Odpowiedź (`search:textFindNext_RESPONSE`): `{ "found": true, "status": "Znalez
 
 ## Zrzuty ekranu
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: okno w zakładce „Znajdź / Zamień” z wpisanym wzorcem, rozwiniętą listą historii i widocznym statusem po „Znajdź następny”.
+![Znajdź / Zamień: wpisany wzorzec i status „Znaleziono”](../website/assets/screens/search-1.png)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: zakładka „RegEx” z wzorcem zawierającym grupy, polem „Zamień na” (`$1`) i zaznaczoną opcją „Szukaj w zaznaczeniu”.
+![RegEx: zamiana miejscami dwóch liczb w zaznaczeniu](../website/assets/screens/search-2.png)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: edytor z oznaczonymi trafieniami po „Oznacz wszystko” oraz panel wyników po „Znajdź wszystko”.
+![Panel wyników po „Znajdź wszystko”: 3 trafienia w 3 liniach](../website/assets/screens/search-3.png)
+
+> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: edytor z oznaczonymi trafieniami po „Oznacz wszystko”.
 
 ## Uwagi / czego nie ustalono
 

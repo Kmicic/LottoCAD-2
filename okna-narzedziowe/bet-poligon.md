@@ -56,9 +56,11 @@ Odpowiedź: `{ "success": true, "linesCount": 1, "targetEditor": "new_slave" }`.
 
 ![Bet Poligon: rozliczony wirtualny kupon Multi Multi i pasek „Rachunek Prawdy”](../website/assets/images/bet-poligon.webp)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: formularz zawierania kuponu (zakłady, liczba losowań, mnożnik stawki, Plus) dla gry dwupulowej, np. EuroJackpot.
+![Formularz kuponu Lotto: 6 zakładów z Plusem na 4 losowania, koszt 96 zł](../website/assets/screens/bet-poligon-1.png)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: kupon w trybie Piaskownicy z etykietą „EDYCJA PIASKOWNICY” oraz przyciski odesłania do edytora.
+![Kupon EuroJackpot oczekujący na losowania i przyciski wysyłania do edytora](../website/assets/screens/bet-poligon-2.png)
+
+> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: kupon w trybie Piaskownicy z etykietą „EDYCJA PIASKOWNICY”.
 
 ## Uwagi / czego nie ustalono
 

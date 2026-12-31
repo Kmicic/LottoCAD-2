@@ -98,6 +98,8 @@ Przykład wiadomości JS → C#:
 
 ![📷 Co pokazać: menu Drukowanie → „Drukuj na kuponach (Ctrl+P)" oraz stan panelu przy grze bez kuponu („Brak kuponu dl...](../website/assets/screens/print-config-l99.png)
 
+![Panel z kalibracją w nowszej wersji: skala X i Y oraz kąt obrotu](../website/assets/screens/kupon-wydruk.png)
+
 ## Uwagi / czego nie ustalono
 
 - W `MainForm` istnieje także metoda `ShowPrintConfig()` pokazująca klasyczny, nie-HTML `PrintConfigPanel` (`_printConfigPanel`); w przeszukanych plikach `Forms\*.cs` nie znaleziono jej wywołania z menu – aktualne menu używa wyłącznie panelu dokowanego HTML.

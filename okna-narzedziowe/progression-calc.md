@@ -42,7 +42,11 @@ Pusty tekst kończy się błędem „Brak tekstu do wysłania do edytora.”.
 
 ![Kalkulator Gry Progresywnej: krzywa kosztów, symulacja 1000 serii i tabela kroków](../website/assets/images/kalkulator-progresji.webp)
 
-> 📷 **[ZRZUT EKRANU – do uzupełnienia]** Co pokazać: nowa karta Slave z wynikiem wyeksportowanym z kalkulatora.
+![Komunikat po wysłaniu tabeli progresji do nowego edytora Slave](../website/assets/screens/progression-calc-1.png)
+
+![Symulacja 1000 serii: rozkład trafień i strat oraz harmonogram kroków](../website/assets/screens/progression-calc-3-monte-carlo.png)
+
+![Okno przed uruchomieniem symulacji](../website/assets/screens/progression-calc-2.png)
 
 ## Uwagi / czego nie ustalono
 
